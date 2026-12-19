@@ -80,8 +80,61 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 #author p{margin:14px 0}
 #booknav{border-top:1px solid #d6d1c2;padding-top:18px}
 #prologue{margin-top:24px;padding-top:20px;border-top:1px solid #c5beab}
+
+header nav a{padding:6px 0}
+header nav a:nth-child(4){border-left:1px solid #c9bfa8;padding-left:18px}
+header nav a:nth-child(n+4){color:#8b4023;font-weight:600}
+header nav a[aria-current],header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:880px){
+ header{gap:5px;padding:12px 0}
+ header nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}
+ header nav a:nth-child(4){padding-left:0;border-left:none}
+ header nav a:nth-child(n+4){border-top:1px solid #ded9ca}
+}
+.collection{overflow-wrap:anywhere}
+.collection:not(.art){max-width:860px;margin:auto}
+.collection [hidden]{display:none!important}
+.collection h1{font-size:clamp(30px,4vw,42px);margin:2px 0 8px}
+.collection .intro{margin:0 0 14px;font-size:16px}
+.collection .tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.collection input{width:min(100%,300px);background:#fffdf7;font-size:16px;padding:7px 12px}
+.collection button{padding:8px 15px}
+.collection section{margin:30px 0}
+.collection h2{font-size:21px;padding:0 0 9px;border-bottom:1px solid #acb6a9;margin:0 0 16px}
+.collection h2 a:hover{text-decoration:underline}
+.collection .items{display:grid;gap:22px 20px}
+.art .items{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.hymns-list .items{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.collection article{min-width:0;max-width:none;width:100%;margin:0}
+.collection h3{font-size:21px;margin:8px 0 3px}
+.collection small{letter-spacing:.04em}
+.art .en-name{font:italic 17px/1.4 Georgia,serif;color:#52645d}
+.art .en-name:lang(en){display:block}
+.art .frame{display:block;position:relative;margin-bottom:10px;background:#eee9dc}
+.art img{height:auto;aspect-ratio:3/2;object-fit:contain}
+.art .frame span{position:absolute;right:7px;bottom:7px;background:#18352ee0;color:white;padding:2px 10px;font:13px/1.7 system-ui,sans-serif}
+.art .frame:hover span{background:#893d20}
+.collection .refs{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:9px;font:15px/1.8 system-ui,sans-serif}
+.collection .score-note{margin:0;max-width:none}
+.collection .track-list{margin-top:12px}
+.collection .track-list a{display:flex;gap:9px;align-items:center;border-top:1px solid #d8d0bb;padding:11px 0;text-decoration:none;font-size:16px;line-height:1.5}
+.collection .track-list a:hover{text-decoration:underline}
+.collection .score-note h3{font-size:23px}
+.collection article.score-note{background:#f1eee2;padding:16px 20px;border-left:3px solid #93703c}
+.collection article.score-note small{display:block}
+@media(max-width:580px){.collection article.score-note{padding:14px}}
+.collection .song-card{display:flex;flex-direction:column;background:#f1eee2;padding:17px 20px}
+.collection .song-card h3{margin:6px 0 15px}
+.collection .song-card .refs{margin-top:auto;align-items:center}
+.collection .song-card .go{color:#fff;text-decoration:none;padding:6px 12px;font-size:15px}
+@media(max-width:580px){
+ .collection input{width:100%}
+ .collection section{margin:23px 0}
+ .collection .items{gap:16px}
+ .collection .song-card{padding:16px}
+}
 </style>
-<header><a href="#/">聖經歷史地理圖誌</a><nav><a href="#/books">書卷目錄</a><a href="#/">最近更新</a><a href="#/missions">跨文化宣教</a></nav></header>
+<header><a href="#/">聖經歷史地理圖誌</a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
 <template id="book19"><article class="reading psalm">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/19">詩篇</a>　／　第 1 篇
@@ -115,7 +168,7 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 <section id="verses"><h2>中英文經句</h2><figcaption>中文採《和合本》，英文依經意譯寫，供對照閱讀。</figcaption>
 <div class="verse"><b>以賽亞書 2:4</b><p>他必在列國中施行審判，為許多國民斷定是非。他們要將刀打成犁頭，把槍打成鐮刀。這國不舉刀攻擊那國；他們也不再學習戰事。</p><p lang="en">He will judge between nations and settle disputes among many peoples. They will beat their swords into plowshares and their spears into pruning hooks. No nation will take up the sword against another, and they will no longer train for war.</p></div><div class="verse"><b>以賽亞書 2:5</b><p>雅各家啊，來吧！我們在耶和華的光明中行走。</p><p lang="en">Come, people of Jacob, let us walk in the light of the LORD.</p></div><div class="verse"><b>以賽亞書 2:11</b><p>到那日，眼目高傲的必降為卑；性情狂傲的都必屈膝；惟獨耶和華被尊崇。</p><p lang="en">On that day, those with proud eyes will be humbled, and all who are arrogant will bow down. The LORD alone will be exalted.</p></div><div class="verse"><b>以賽亞書 2:22</b><p>你們休要倚靠世人。他鼻孔裡不過有氣息；他在一切事上可算什麼呢？</p><p lang="en">Stop putting your trust in mortals, whose life depends on the breath in their nostrils. What do they amount to?</p></div>
 </section>
-<section id="song" style="border-block:1px solid #c9bfaa;padding:20px 0;scroll-margin-top:18px">
+<section id="song" data-hymn="zh" data-credit="走窄路進窄門" style="border-block:1px solid #c9bfaa;padding:20px 0;scroll-margin-top:18px">
 <small>相關詩歌　｜　以賽亞書 2:2–5</small>
 <h2 style="margin-top:6px">錫安之光</h2>
 <p>這首詩歌從萬民走向錫安唱起。讀過第 4 節，再聽副歌裡的「光」，可以想起第 5 節以賽亞對雅各家的邀請。</p>
@@ -248,7 +301,7 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 <p lang="en">Isaiah then turns our attention to what was happening inside the city. People still went to the temple to worship. They brought offerings and raised their hands in prayer. Yet the same people who raised their hands in prayer had blood on their hands. The city’s leaders took bribes. When a widow needed someone to hear her case, they turned her away.</p>
 <p lang="en">What did God ask the people to do? Isaiah tells them to stop doing wrong, learn to do good and seek justice. He gives two examples. They were to defend children who had lost their fathers and speak up for widows. The way they treated people who had little power mattered to God as much as what they did in the temple.</p>
 <p lang="en">Isaiah also speaks of forgiveness. He says that even if their sins are as red as scarlet, they can become as white as snow. God offers them a fresh start. He looks forward to the day when the judges will be fair again and Jerusalem will once more be known as a faithful city.</p>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　以賽亞書 1:18　·　經文改寫成聖詩</small><h3>〈你們的罪雖像硃紅〉</h3><div class="work-title">Though Your Sins Be as Scarlet</div><p>英文短文裡的 <i lang="en">scarlet</i>（硃紅）和 <i lang="en">snow</i>（雪），也出現在這首詩歌的第一節。詩人 Fanny Crosby 讓這一紅一白的對照一再出現，接著唱到另一對意象，深紅的染料和雪白的羊毛。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=0iLllroG8I0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 英文歌詞與器樂伴奏</a></div><div class="credit">YouTube　·　Fanny Crosby 作詞　·　William H. Doane 作曲　<a href="https://hymnary.org/hymn/TH1961/465" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note" data-hymn="en" data-credit="Fanny Crosby 作詞 · William H. Doane 作曲" data-play="英文歌詞與伴奏"><small>聖經與音樂　｜　以賽亞書 1:18　·　經文改寫成聖詩</small><h3>〈你們的罪雖像硃紅〉</h3><div class="work-title">Though Your Sins Be as Scarlet</div><p>英文短文裡的 <i lang="en">scarlet</i>（硃紅）和 <i lang="en">snow</i>（雪），也出現在這首詩歌的第一節。詩人 Fanny Crosby 讓這一紅一白的對照一再出現，接著唱到另一對意象，深紅的染料和雪白的羊毛。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=0iLllroG8I0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 英文歌詞與器樂伴奏</a></div><div class="credit">YouTube　·　Fanny Crosby 作詞　·　William H. Doane 作曲　<a href="https://hymnary.org/hymn/TH1961/465" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <h3>單字與常用片語</h3>
 <table><thead><tr><th>英文</th><th>文中意思</th><th>常用搭配</th></tr></thead><tbody><tr><td lang="en">prophet</td><td>先知</td><td lang="en">a prophet in Judah</td></tr><tr><td lang="en">kingdom</td><td>王國</td><td lang="en">the kingdom of Judah</td></tr><tr><td lang="en">capital</td><td>首都、王都</td><td lang="en">the capital of Aram</td></tr><tr><td lang="en">join forces</td><td>聯手、結盟</td><td lang="en">join forces with another country</td></tr><tr><td lang="en">turn to</td><td>向某人求助</td><td lang="en">turn to someone for help</td></tr><tr><td lang="en">empire</td><td>帝國</td><td lang="en">the Assyrian Empire</td></tr><tr><td lang="en">fall to</td><td>被攻陷</td><td lang="en">fall to the enemy</td></tr><tr><td lang="en">threat</td><td>威脅</td><td lang="en">a threat to the city</td></tr><tr><td lang="en">invade</td><td>入侵</td><td lang="en">invade Judah</td></tr><tr><td lang="en">shelter</td><td>遮風避雨的棚子</td><td lang="en">a shelter in a vineyard</td></tr><tr><td lang="en">vineyard</td><td>葡萄園</td><td lang="en">work in a vineyard</td></tr><tr><td lang="en">harvest</td><td>收成、收穫期</td><td lang="en">at harvest time</td></tr><tr><td lang="en">worship</td><td>敬拜</td><td lang="en">worship God</td></tr><tr><td lang="en">offering</td><td>供物、祭物</td><td lang="en">bring an offering</td></tr><tr><td lang="en">prayer</td><td>禱告</td><td lang="en">raise one’s hands in prayer</td></tr><tr><td lang="en">have blood on one’s hands</td><td>對他人的死負有責任</td><td lang="en">have innocent blood on one’s hands</td></tr><tr><td lang="en">bribe</td><td>賄賂、賄款</td><td lang="en">take a bribe</td></tr><tr><td lang="en">hear a case</td><td>審理案件</td><td lang="en">hear a widow’s case</td></tr><tr><td lang="en">turn away</td><td>拒絕接見、打發走</td><td lang="en">turn someone away</td></tr><tr><td lang="en">seek justice</td><td>尋求公平、伸張正義</td><td lang="en">seek justice for the poor</td></tr><tr><td lang="en">speak up for</td><td>為某人發聲</td><td lang="en">speak up for widows</td></tr><tr><td lang="en">forgiveness</td><td>饒恕、赦免</td><td lang="en">ask for forgiveness</td></tr><tr><td lang="en">scarlet</td><td>硃紅色</td><td lang="en">as red as scarlet</td></tr><tr><td lang="en">a fresh start</td><td>重新開始的機會</td><td lang="en">give someone a fresh start</td></tr><tr><td lang="en">faithful</td><td>忠信的、信實的</td><td lang="en">a faithful city</td></tr></tbody></table><h3>人名與地名</h3><p>Isaiah 以賽亞　·　Ahaz 亞哈斯　·　Hezekiah 希西家<br>Judah 猶大　·　Jerusalem 耶路撒冷　·　Israel 北國以色列　·　Samaria 撒馬利亞<br>Aram 亞蘭　·　Damascus 大馬士革　·　Assyria 亞述　·　Assyrian 亞述的、亞述人</p><p><a href="#/books/23/1">回到本章開頭 ↑</a></p></section><h2>史料與延伸閱讀</h2>
 <p><a href="https://bible.usccb.org/bible/isaiah/1">以賽亞書第 1 章及歷史註釋</a> · USCCB<br><a href="https://bible.usccb.org/bible/isaiah/7">亞哈斯與亞蘭、以色列聯軍</a> · USCCB<br><a href="https://www.britishmuseum.org/sites/default/files/2019-09/Arab_World_Resource_Web.pdf#page=27">拉吉攻城浮雕圖版與說明</a> · 大英博物館，頁 27</p>
@@ -368,7 +421,7 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 </ol>
 <p>在<a href="https://www.openstreetmap.org/#map=5/35.2/41.5" target="_blank" rel="noopener">今天的兩河流域地圖</a>上，底格里斯河在東，幼發拉底河在西。比遜和基訓究竟對應哪兩條河，至今沒有定論。單憑這四個河名，還無法在現代地圖上確定伊甸園的位置。</p>
 </section>
-<section id="adam"><small>創世記 2:7　｜　THE CREATION OF ADAM</small>
+<section id="adam" data-art="創造亞當" data-english="The Creation of Adam"><small>創世記 2:7　｜　THE CREATION OF ADAM</small>
 <h2>米開朗基羅〈創造亞當〉</h2>
 <p>神用地上的塵土造人，將生氣吹在他的鼻孔裡。米開朗基羅把這一刻畫在兩隻手之間。</p>
 <figure><a href="creation-adam.webp" target="_blank" rel="noopener" aria-label="放大米開朗基羅的創造亞當"><img src="creation-adam.webp" width="1800" height="839" alt="亞當斜倚在左側地面，上帝從右側伸出手，兩人的食指幾乎相觸。"></a>
@@ -378,11 +431,11 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 <section id="eve"><small>創世記 2:18–24　｜　THE CREATION OF EVE</small>
 <h2>夏娃從亞當身側而出</h2>
 <p>神說那人獨居不好。祂使亞當沉睡，取下他的一條肋骨，將肉合起來，再用那條肋骨造了一個女人，帶她到亞當面前。這一章稱她為「女人」，到第 3 章第 20 節，亞當才給她取名叫夏娃。</p>
-<h3>蒙雷阿萊主教座堂的馬賽克</h3>
+<h3 id="monreale" data-art="創造夏娃" data-english="The Creation of Eve" data-credit="蒙雷阿萊主教座堂｜12 世紀馬賽克">蒙雷阿萊主教座堂的馬賽克</h3>
 <figure><a href="monreale-eve.svg" target="_blank" rel="noopener" aria-label="放大夏娃從亞當身側而出的馬賽克"><img src="monreale-eve.svg" width="678" height="476" alt="金色背景中，亞當在右邊側臥沉睡，夏娃從他身側起身，向左邊的上帝伸出雙手。"></a>
 <figcaption>〈創造夏娃〉，12 世紀，作者不詳。義大利西西里島蒙雷阿萊主教座堂。　<a href="monreale-eve.svg" target="_blank" rel="noopener">放大看圖</a>　<a href="https://commons.wikimedia.org/wiki/File:Monreale_creation_Eva.jpg">圖源</a></figcaption></figure>
 <p>從右邊熟睡的亞當看起。夏娃的上身從他身側升起，兩隻手臂向著上帝伸展。這幅馬賽克把取肋骨、造女人兩個先後發生的動作，合在一個畫面裡。</p>
-<h3>米開朗基羅〈創造夏娃〉</h3>
+<h3 id="michelangelo-eve" data-art="創造夏娃" data-english="The Creation of Eve" data-credit="米開朗基羅（Michelangelo）｜西斯汀禮拜堂天頂畫">米開朗基羅〈創造夏娃〉</h3>
 <figure><a href="creation-eve.svg" target="_blank" rel="noopener" aria-label="放大米開朗基羅的創造夏娃"><img src="creation-eve.svg" width="1080" height="770" alt="亞當靠在樹幹旁沉睡，夏娃在他身旁起身，雙手合攏，望向舉手的上帝。"></a>
 <figcaption>米開朗基羅，〈創造夏娃〉，16 世紀初。梵蒂岡西斯汀禮拜堂天頂濕壁畫。　<a href="creation-eve.svg" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:Michelangelo,_Creation_of_Eve_01.jpg">圖源</a></figcaption></figure>
 <p>米開朗基羅畫的亞當仍在沉睡，夏娃卻已抬起頭來。她雙手合攏，上帝向她舉起手。再看前一幅〈創造亞當〉，兩幅畫都用手勢表現人與神初次相遇的時刻。</p>
@@ -606,7 +659,7 @@ article .score-note a:hover,article .score-note a:focus-visible{text-decoration:
 <aside id="music" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–55　·　拉丁文經文譜曲</small><h3>巴哈《尊主頌》</h3><div class="work-title">J. S. Bach · Magnificat in D major, BWV 243</div><p>讀第 48 節時，可以把手指停在「萬代」這兩個字上。女高音唱神顧念使女的卑微，柔音雙簧管在她的歌聲之間穿梭。等到要唱出「萬代」時，合唱團的五個聲部反覆唱出 <i lang="la">omnes generationes</i>。同一句經文，從馬利亞一個人的聲音，變成一代又一代人的聲音。</p><p lang="en">A single voice sings about Mary’s humble place in life. When she reaches the words “all generations,” the whole choir takes over.</p><div class="track-list"><a href="https://www.youtube.com/watch?v=EsUWG2axB3w" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:46　我心尊主為大 <time>00:00</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=187s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:47　我靈以神我的救主為樂 <time>03:07</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=329s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　使女的卑微 <time>05:29</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=493s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　萬代 <time>08:13</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=579s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:49　為我成就大事 <time>09:39</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=711s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:50　世世代代 <time>11:51</time></a></div><div class="credit">YouTube　·　荷蘭巴哈協會　·　Jos van Veldhoven 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-243" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <aside id="cantata" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–48、52　·　德文經文與改寫</small><h3>巴哈清唱劇《我心尊主為大》</h3><div class="work-title">Meine Seel erhebt den Herren, BWV 10</div><p>同一段經文，巴哈在這首德文清唱劇裡從第一句就讓合唱團一起唱。第一曲唱的是第 46–48 節。第四曲把第 52 節「叫有權柄的失位」寫成男低音詠唱調。聽伴奏一串串音符急速往下走，像有人從高位跌落。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=MrSAMOojQ08" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 開頭合唱</a><a href="https://www.youtube.com/watch?v=MrSAMOojQ08&amp;t=682s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 曲　男低音詠唱調 <time>11:22</time></a></div><div class="credit">YouTube　·　荷蘭巴哈協會　·　Marcus Creed 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-10" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <h3 id="mary-music">聆聽〈尊主頌〉</h3>
-<div class="hymns">
+<div class="hymns" data-anchor="mary-music">
 <a href="https://www.youtube.com/watch?v=eqoj6CJ3N1M" target="_blank" rel="noopener"><small>中文　·　大衛的琴</small><strong>尊主頌</strong>音樂劇《耶穌誕生前傳》插曲<br><span>▶　YouTube 官方歌詞版</span></a>
 <a href="https://www.youtube.com/watch?v=J9t93_fWdj4" target="_blank" rel="noopener"><small>英文　·　索爾茲伯里座堂詩班</small><strong lang="en">Stanford · Magnificat in G</strong>史丹佛作曲，童聲獨唱與詩班、管風琴<br><span>▶　YouTube 聆聽</span></a>
 </div>
@@ -701,22 +754,131 @@ function addCopyButton(nav,url) {
   nav.prepend(btn)
 }
 let lastRendered=''
+
+// The reader and the three indexes use the same chapter templates.
+const readings={'1/1':'book1','1/2':'gen2','1/3':'gen3','19/1':'book19','23/1':'isa','23/2':'isa2','42/1':'book42'}
+const collections=new Map([
+ ['art',['藝術作品','依書卷和章節排列。點圖放大，點章節連結閱讀畫作解說。','搜尋畫家、作品或經文']],
+ ['classical',['古典音樂','依收錄導聆的章節排列。曲名上方標出樂曲取材的經文，點選樂段即可在 YouTube 聆聽。','搜尋作曲家、曲名或經文']],
+ ['hymns',['中英文詩歌','依書卷和章節排列，同一章的中文和英文詩歌放在一起。','搜尋歌名、演唱者或經文']]
+])
+function showCollection(kind){
+ const [title,intro,hint]=collections.get(kind)
+ const languages=kind==='hymns'?'<div role="group" aria-label="詩歌語言"><button aria-pressed="true" class="active" data-lang="">全部</button> <button aria-pressed="false" data-lang="zh">中文</button> <button aria-pressed="false" data-lang="en">英文</button></div>':''
+ page.innerHTML='<div class="collection '+(kind==='hymns'?'hymns-list':kind)+'"><h1>'+title+'</h1><p class="intro">'+intro+'</p><div class="tools">'+languages+'<input type="search" placeholder="'+hint+'" aria-label="'+hint+'"><small role="status"></small></div></div>'
+ const root=page.firstElementChild
+ const pictures=new Map()
+ const order=k=>k.split('/').reduce((a,b)=>a*1000+Number(b),0)
+ for(const key of Object.keys(readings).sort((a,b)=>order(a)-order(b))){
+  const src=document.getElementById(readings[key]).content
+  const [book,ch]=key.split('/').map(Number)
+  const heading=names[book-1]+'第 '+ch+(book===19?' 篇':' 章')
+  const path='#/books/'+key
+  const section=document.createElement('section')
+  section.innerHTML='<h2><a href="'+path+'">'+heading+'</a></h2><div class="items"></div>'
+  const items=section.lastElementChild
+  function add(cls,body,id,label,lang=''){
+   const entry=document.createElement('article')
+   entry.className=cls
+   entry.dataset.lang=lang
+   entry.innerHTML=body
+   const refs=entry.querySelector('.refs')||entry.appendChild(document.createElement('div'))
+   refs.className='refs'
+   refs.insertAdjacentHTML('beforeend','<a href="'+path+'/'+id+'">'+label+' →</a>')
+   items.append(entry)
+   return refs
+  }
+  if(kind==='art'){
+   for(const node of src.querySelectorAll('.painting, [data-art]')){
+    const img=node.querySelector('figure img')||node.nextElementSibling.querySelector('img')
+    const file=img.getAttribute('src')
+    if(pictures.has(file)){
+     pictures.get(file).insertAdjacentHTML('beforeend','<a href="'+path+'/'+node.id+'">'+heading+'解說 →</a>')
+     continue
+    }
+    const h=node.querySelector('h3')
+    const name=node.dataset.art||h.firstChild.textContent
+    const english=h?.querySelector('[lang=en]')?.textContent||node.dataset.english
+    const credit=node.dataset.credit||node.querySelector('figcaption').firstChild.textContent.split('　')[0]
+    const meta=node.querySelector('small')?.textContent||''
+    const photo=img.cloneNode()
+    photo.loading='lazy'
+    const frame='<a class="frame" href="'+file+'" target="_blank" rel="noopener" aria-label="放大欣賞'+name+'">'+photo.outerHTML+'<span>放大 ↗</span></a>'
+    const body=frame+'<small>'+credit+'</small><h3>'+name+'</h3><span lang="en" class="en-name">'+english+'</span>'+(meta?'<small>'+meta+'</small>':'')
+    pictures.set(file,add('picture',body,node.id,heading+'解說'))
+   }
+  }else if(kind==='classical'){
+   for(const note of src.querySelectorAll('.score-note:not([data-hymn])')){
+    const copy=note.cloneNode(true)
+    copy.querySelectorAll('p').forEach(p=>p.remove())
+    const small=copy.querySelector('small')
+    small.textContent=small.textContent.split('｜').pop().trim()
+    add('score-note',copy.innerHTML,note.id,'閱讀本章導聆')
+   }
+  }else{
+   for(const song of src.querySelectorAll('.hymns a, [data-hymn]')){
+    const link=song.matches('a')?song:song.querySelector('a')
+    const en=song.dataset.hymn==='en'||song.querySelector('strong[lang=en]')
+    const title=song.querySelector('strong, .work-title, h2').textContent
+    const credit=song.dataset.credit||song.querySelector('small').textContent.split('·').slice(1).join('·').trim()
+    const id=song.id||song.parentElement.dataset.anchor||song.closest('section').id
+    const play=link.cloneNode()
+    play.className='go'
+    play.removeAttribute('style')
+    play.textContent='▶　'+(song.dataset.play||'YouTube 聆聽')
+    play.setAttribute('aria-label','聆聽 '+title)
+    const body='<small>'+(en?'英文':'中文')+'　·　'+credit+'</small><h3'+(en?' lang="en"':'')+'>'+title+'</h3><div class="refs">'+play.outerHTML+'</div>'
+    add('song-card',body,id,'讀本章解說',en?'en':'zh')
+   }
+  }
+  if(items.childElementCount)root.append(section)
+ }
+ const field=root.querySelector('input')
+ const compact=s=>s.toLowerCase().replace(/[\s第篇章]/g,'').replace(/：/g,':')
+ let lang=''
+ function filter(){
+  const q=compact(field.value)
+  let count=0
+  root.querySelectorAll('section').forEach(section=>{
+   const chapter=section.querySelector('h2').textContent
+   for(const item of section.querySelectorAll('article')){
+    const terms=compact(chapter+' '+item.textContent)
+    item.hidden=(lang&&item.dataset.lang!==lang)||!terms.includes(q)
+    if(!item.hidden)count++
+   }
+   section.hidden=!section.querySelector('article:not([hidden])')
+  })
+  root.querySelector('[role=status]').textContent=count?'共 '+count+({art:' 件作品',classical:' 則導聆',hymns:' 首詩歌'})[kind]:'沒有符合的項目，請換個關鍵字或篩選條件。'
+ }
+ field.oninput=filter
+ root.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+  lang=button.dataset.lang
+  root.querySelectorAll('button').forEach(b=>{
+   b.classList.toggle('active',b===button)
+   b.setAttribute('aria-pressed',b===button)
+  })
+  filter()
+ })
+ filter()
+}
+
 function render(){
 let file=location.pathname.split('/').pop()
 const direct=Object.keys(chapterPaths).find(k=>chapterPaths[k]===file)
 const current=location.hash.startsWith('#/')?location.hash:(direct?'#/books/'+direct:'#/')
 let [,route,num,ch]=current.split('/'),i=Number(num)
 page.innerHTML=''
-if(route==='missions'){
+document.querySelectorAll('header nav a').forEach(a=>{
+ if(a.hash===current)a.setAttribute('aria-current','page')
+ else a.removeAttribute('aria-current')
+})
+if(collections.has(route))showCollection(route)
+else if(route==='missions'){
  const reading=document.getElementById('book1').content.querySelector('#mission').cloneNode(true)
  reading.querySelector('a[href="#/missions"]').remove()
  page.innerHTML='<article><h1>跨文化宣教</h1><p>這個專題為有心宣教的弟兄姊妹預備，也歡迎慕道友一起閱讀。我們從熟悉的聖經經文出發，了解不同信仰的人如何看待同一個問題，也學習聆聽彼此的想法。</p><nav class="jump"><a href="#/books/1/1">閱讀創世記第 1 章</a><a href="#/books/1/1/english">本章英文短文</a><a href="#/books/1/3/islam">創世記第 3 章｜伊斯蘭教的罪與赦免</a><a href="#/books/1/3/judaism">創世記第 3 章｜猶太教與原罪</a><a href="#/books/1/3/messiah">彌賽亞與神的兒子</a></nav>'+reading.outerHTML+'</article>'
 }
-else if((i===1||i===19||i===42)&&ch==='1')page.innerHTML=document.getElementById('book'+i).innerHTML
-else if(i===1&&ch==='3')page.innerHTML=document.getElementById('gen3').innerHTML
-else if(i===1&&ch==='2')page.innerHTML=document.getElementById('gen2').innerHTML
-else if(i===23&&ch==='2')page.innerHTML=document.getElementById('isa2').innerHTML
-else if(i===23&&ch==='1')page.innerHTML=document.querySelector('#isa').innerHTML
+else if(route==='books'&&readings[num+'/'+ch])page.innerHTML=document.getElementById(readings[num+'/'+ch]).innerHTML
 else if(names[i-1]){
 page.innerHTML='<a class="link" href="#/books">← 書卷目錄</a><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+(i===19?psalmHero:i===23?isaHero+peaceHero:[1,42].includes(i)?'<div class="single">'+card(i)+'</div>'+(i===1?gardenHero+fallHero:''):'<p class="line">本卷尚未收錄歷史地理資料。</p>')+'</section><section class="row">'+(i>1?'<a href="#/books/'+(i-1)+'">← '+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'">'+names[i]+' →</a>':'')+'</section>'
 }else{
@@ -734,7 +896,7 @@ page.querySelector('#list').innerHTML=html||'<p>查無符合的書卷，請改�
 field.oninput=filter;buttons.forEach((b,m)=>b.onclick=()=>{mode=m;field.value='';filter()});filter()
 }
 page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/">聖經歷史地理圖誌首頁</a></footer>')
-document.title=route==='missions'?'跨文化宣教｜聖經歷史地理圖誌':(names[i-1]?names[i-1]+(ch==='1'?(i===19?' 第 1 篇':' 第 1 章'):i===1&&ch==='3'?' 第 3 章':[1,23].includes(i)&&ch==='2'?' 第 2 章':'')+' ｜ ':'')+'聖經歷史地理圖誌'
+document.title=collections.has(route)?collections.get(route)[0]+'｜聖經歷史地理圖誌':route==='missions'?'跨文化宣教｜聖經歷史地理圖誌':(names[i-1]?names[i-1]+(ch==='1'?(i===19?' 第 1 篇':' 第 1 章'):i===1&&ch==='3'?' 第 3 章':[1,23].includes(i)&&ch==='2'?' 第 2 章':'')+' ｜ ':'')+'聖經歷史地理圖誌'
 const name=route==='books'&&chapterPaths[num+'/'+ch]
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
 if(rootPage && (name||direct)){
@@ -748,7 +910,7 @@ setupMap()
 const jump=location.hash.split('/')[4];if(i===1&&jump==='mission'&&document.getElementById('mission')){const block=document.getElementById('mission');block.scrollIntoView()}
 else if(i===1&&ch==='1'&&['art','light','land','sun','animals','human','manuscript','sabbath','jesus-sabbath','islam'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='3'&&['original-sin','promise','islam','judaism','messiah','art','titian','sistine','caravaggio'].includes(jump))document.getElementById(jump).scrollIntoView()
-else if(i===1&&ch==='2'&&['rivers','adam','eve'].includes(jump))document.getElementById(jump).scrollIntoView()
+else if(i===1&&ch==='2'&&['rivers','adam','eve','monreale','michelangelo-eve'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(['verses','song','music','response','cantata','handel','son-music'].includes(jump)&&document.getElementById(jump))document.getElementById(jump).scrollIntoView()
 else if(i===42&&['author','luke-sources','gospels','prologue','annunciation','mary','magnificat','mary-music','atlas','family','herod','story','priest'].includes(jump)&&document.getElementById(jump))document.getElementById(jump).scrollIntoView()
 else if(location.hash.endsWith('/conflict')&&document.getElementById('conflict'))document.getElementById('conflict').scrollIntoView()
