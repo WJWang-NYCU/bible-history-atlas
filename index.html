@@ -37,7 +37,7 @@
 <template id="isa2">
 <article class="reading peace"><a href="#/books">書卷目錄</a>　／　<a href="#/books/23">以賽亞書</a>　／　第 2 章
 <h1>他們要將刀打成犁頭</h1>
-<nav class="jump"><a href="#/books/23/2/verses">中英文經句</a><a href="#/books/23/2/english">英文短文與單字表</a><a href="#/books/23/1">回第 1 章</a></nav>
+<nav class="jump"><a href="#/books/23/2/verses">中英文經句</a><a href="#/books/23/2/song">詩歌｜錫安之光</a><a href="#/books/23/2/english">英文短文與單字表</a><a href="#/books/23/1">回第 1 章</a></nav>
 <figure><a href="peace.svg" target="_blank" rel="noopener"><img src="peace.svg" alt="鐵匠把兵器重新鍛打成農具，遠處農夫正在耕田，人們沿山路前往錫安。" width="1536" height="1024" style="height:auto"></a><figcaption>以賽亞書 2:2–4　｜　列國上耶和華的山，兵器改作農具。點圖可放大。</figcaption></figure>
 <h2>列國要來學習的事</h2>
 <p>第 4 節可以讀作神藉先知所賜的和平應許。第 2 節以「末後的日子」開頭，描寫萬民來到錫安，求神教導他們。列國之間仍有需要裁決的爭端，卻願意讓耶和華斷定是非。於是，人們把手中的兵器打成農具。</p>
@@ -46,6 +46,12 @@
 <section id="verses"><h2>中英文經句</h2><figcaption>中文採《和合本》，英文依經意譯寫，供對照閱讀。</figcaption>
 <div class="verse"><b>以賽亞書 2:4</b><p>他必在列國中施行審判，為許多國民斷定是非。他們要將刀打成犁頭，把槍打成鐮刀。這國不舉刀攻擊那國；他們也不再學習戰事。</p><p lang="en">He will judge between nations and settle disputes among many peoples. They will beat their swords into plowshares and their spears into pruning hooks. No nation will take up the sword against another, and they will no longer train for war.</p></div><div class="verse"><b>以賽亞書 2:5</b><p>雅各家啊，來吧！我們在耶和華的光明中行走。</p><p lang="en">Come, people of Jacob, let us walk in the light of the LORD.</p></div><div class="verse"><b>以賽亞書 2:11</b><p>到那日，眼目高傲的必降為卑；性情狂傲的都必屈膝；惟獨耶和華被尊崇。</p><p lang="en">On that day, those with proud eyes will be humbled, and all who are arrogant will bow down. The LORD alone will be exalted.</p></div><div class="verse"><b>以賽亞書 2:22</b><p>你們休要倚靠世人。他鼻孔裡不過有氣息；他在一切事上可算什麼呢？</p><p lang="en">Stop putting your trust in mortals, whose life depends on the breath in their nostrils. What do they amount to?</p></div>
 </section>
+<section id="song" style="border-block:1px solid #c9bfaa;padding:20px 0;scroll-margin-top:18px">
+<small>相關詩歌　｜　以賽亞書 2:2–5</small>
+<h2 style="margin-top:6px">錫安之光</h2>
+<p>這首詩歌從萬民走向錫安唱起。讀過第 4 節，再聽副歌裡的「光」，可以想起第 5 節以賽亞對雅各家的邀請。</p>
+<a class="go" style="color:white;text-decoration:none" href="https://www.youtube.com/watch?v=b5GnGLfrnGQ" target="_blank" rel="noopener">▶　在 YouTube 聆聽《錫安之光》</a>
+<figcaption>頻道　走窄路進窄門</figcaption></section>
 <h2>高聳的山與高傲的人</h2>
 <p>第 2 節說耶和華殿的山要高過諸山。到了第 12 至 17 節，先知一一列出高大的香柏樹、高山、高臺和堅固的城牆。這些令人仰望的事物，襯出第 11、17 節重複的那句話：「惟獨耶和華被尊崇。」</p>
 <p>第 7 節說金銀、馬匹和車輛多得數不清。到了最後一節，先知卻只提到人鼻孔裡的一口氣。擁有這一切的人，自己的生命仍有盡頭。</p>
@@ -345,7 +351,7 @@ page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>�
 document.title=route==='missions'?'跨文化宣教｜聖經歷史地理圖誌':(names[i-1]?names[i-1]+(ch==='1'?' 第 1 章':i===23&&ch==='2'?' 第 2 章':'')+' ｜ ':'')+'聖經歷史地理圖誌'
 setupMap()
 const jump=location.hash.split('/')[4];if(i===1&&jump==='mission'&&document.getElementById('mission')){const block=document.getElementById('mission');block.scrollIntoView()}
-else if(jump==='verses'&&document.getElementById('verses'))document.getElementById('verses').scrollIntoView()
+else if(['verses','song'].includes(jump)&&document.getElementById(jump))document.getElementById(jump).scrollIntoView()
 else if(i===42&&['family','herod','story','priest'].includes(jump)&&document.getElementById(jump))document.getElementById(jump).scrollIntoView()
 else if(location.hash.endsWith('/conflict')&&document.getElementById('conflict'))document.getElementById('conflict').scrollIntoView()
 else if(location.hash.endsWith('/english')&&document.getElementById('english'))document.getElementById('english').scrollIntoView()
