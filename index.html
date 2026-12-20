@@ -250,6 +250,48 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 .book-turn a:last-child{text-align:right}
 .book-turn small{color:#68756d;font-size:14px}
 @media(max-width:480px){.chapter-list a,.chapter-turn a{padding:6px 9px;font-size:15px}.chapter-list span{flex-basis:100%}.chapter-list{gap:6px}}
+
+@media(max-width:520px){.chapter-list:has(a:nth-of-type(5):last-of-type){display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.chapter-list:has(a:nth-of-type(5):last-of-type) a{padding:6px 1px;white-space:nowrap;font-size:clamp(13px,4vw,15px)}.chapter-list span{grid-column:1/-1}}
+.ancestry5{--gold:#90501e;--green:#244e44}
+.ancestry5 .verse5{font-size:clamp(20px,3vw,25px);margin:26px 0 30px;line-height:1.7}
+.verse5 span{display:block;font:italic 19px/1.55 Georgia,serif;color:#485c55;margin:7px 0}
+.ancestry5 .pedigree5{margin:22px auto}
+.pedigree5 figcaption{font:15px/1.7 system-ui,sans-serif;color:#5b665c}
+.pedigree5 ol{padding:0;margin:12px 0 0;list-style:none;border-bottom:1px solid #cbc7b6}
+.pedigree5 li{position:relative;border-top:1px solid #dbd6c7;margin:0;padding:0}
+.pedigree5 li::before{content:"";position:absolute;left:26px;width:1px;top:0;bottom:0;background:#b9b5a5}
+.pedigree5 li:first-child::before{top:50%}
+.pedigree5 details{background:none;margin:0;border:none;padding:0}
+.pedigree5 summary{display:grid;grid-template-columns:53px minmax(96px,1.35fr) 1fr 1.2fr 26px;align-items:center;cursor:pointer;list-style:none;padding:11px 0;line-height:1.4;font-size:17px;font-weight:normal;color:#3c5349}
+.pedigree5 summary::-webkit-details-marker{display:none}
+.pedigree5 summary::after{content:"+";font-size:19px;color:#875835;text-align:center}
+.pedigree5 details[open] summary::after{content:"−"}
+.pedigree5 summary:hover,.pedigree5 details[open]{background:#f2eddf}
+.pedigree5 details>div{padding:0 14px 14px 53px;font-size:16px}
+.pedigree5 .num5{background:#faf8f1;border:1px solid #b9b5a5;border-radius:50%;font:15px/29px Georgia;text-align:center;position:relative;justify-self:center;width:29px}
+.pedigree5 .name5{font-weight:bold;font-size:19px}
+.name5 em{display:block;font:15px/1.35 Georgia;color:#5e6c64}
+.life5{font-variant-numeric:tabular-nums}
+.walk5{background:#f3e5c6}
+.walk5 .num5{background:var(--gold);color:white}
+.walk5 summary span:last-child,.walk5 .name5{color:#844717;font-weight:bold}
+.flood5{background:#e0ebe4}
+.flood5 .num5{background:var(--green);color:white}
+.flood5 summary span:last-child,.flood5 .name5{color:var(--green);font-weight:bold}
+.children5{position:relative;display:flex;justify-content:space-between;text-align:center;gap:6px;padding-top:28px;margin-bottom:12px}
+.children5::before{content:"";position:absolute;left:16%;right:16%;top:14px;height:1px;background:#829586}
+.children5 span{position:relative;width:32%;background:#e0ebe4;padding:9px 0;font-weight:bold}
+.children5 span::before{content:"";position:absolute;left:50%;top:-14px;height:14px;width:1px;background:#829586}
+.children5 span:nth-child(2)::before{height:28px;top:-28px}
+.children5 em{display:block;font:15px/1.4 Georgia}
+.ancestry5 .refs5{font:15px/2 system-ui,sans-serif;padding-top:14px;border-top:1px solid #cbc7b6}
+.ancestry5 .refs5 a{display:inline-block;margin-right:16px}
+.hero.enoch-cover img{object-position:68% 50%}
+@media(max-width:520px){
+.pedigree5 summary{font-size:15px;grid-template-columns:38px 1.18fr .88fr 1.24fr 20px}
+.flood5 .life5{font-size:14px;white-space:nowrap}.pedigree5 .name5{font-size:16px}.name5 em{font-size:13px}
+.pedigree5 li::before{left:19px}.pedigree5 .num5{width:25px;font:14px/25px Georgia}
+.pedigree5 details>div{padding-left:38px;font-size:15px}.ancestry5 .verse5 span{font-size:17px}}
 </style>
 <header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
@@ -494,6 +536,51 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p><a href="https://bible.usccb.org/bible/isaiah/1">以賽亞書第 1 章及歷史註釋</a> · USCCB<br><a href="https://bible.usccb.org/bible/isaiah/7">亞哈斯與亞蘭、以色列聯軍</a> · USCCB<br><a href="https://www.britishmuseum.org/sites/default/files/2019-09/Arab_World_Resource_Web.pdf#page=27">拉吉攻城浮雕圖版與說明</a> · 大英博物館，頁 27</p>
 </article></template>
 <template id="card1"><div><a href="#/books/1/1"><span class="plate top"><img src="readings.svg" alt="水面、天空、飛鳥與陸地上的動物"></span><h2>創世記 第 1 章</h2></a><p>起初，神創造天地。從日月星辰到海裡的魚、空中的鳥，經文最後說到我們每一個人。</p><a class="go" href="#/books/1/1">閱讀全文 →</a><a class="englink" href="#/books/1/1/english">英文短文與單字表</a><a class="englink" href="#/books/1/1/mission">跨文化宣教與安息日</a><a class="englink" href="#/books/1/1/art">章末名畫｜中英導覽</a></div></template>
+<template id="gen5"><article class="reading eden ancestry5">
+<a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 5 章
+<h1>以諾與神同行</h1>
+<nav class="jump" aria-label="創世記第五章導覽"><a href="#/books/1/5/family5">亞當到挪亞的十代家譜</a><a href="#/books/1/5/enoch">以諾的三百年</a><a href="#/books/1/5/noah">挪亞名字裡的盼望</a><a href="#/books/1/5/english">英文短文與單字</a></nav>
+<figure><a href="genesis-5.jpg" target="_blank" rel="noopener"><img src="genesis-5.jpg" width="1200" height="630" alt="晨光照進橄欖樹林，以諾拄著杖走在田間的小路上。"></a><figcaption>以諾與神同行（創 5:22–24）・AI 水彩插畫</figcaption></figure>
+<blockquote class="verse5">以諾與神同行，神將他取去，他就不在世了。<span lang="en">Enoch walked with God. Then he was gone, because God took him away.</span><cite>創世記 5:24　和合本・英文意譯</cite></blockquote>
+<p>從亞當讀到雅列，接連六次，經文在一個人的歲數後面寫下「就死了」。到了第七代以諾，讀者已經知道接下來會讀到哪三個字。可是這一次，經文說的是「神將他取去」。</p>
+<section id="family5"><small>創世記 5:1–32</small><h2>從亞當到挪亞的十代家譜</h2>
+<p>家譜開頭先提到神照自己的樣式造人，賜福給他們。接著，亞當生了塞特，經文也用「樣式」和「形像」來說父親與兒子相像（5:1–3）。順著塞特這一支往下讀，便從神起初所造的人，讀到了洪水前的挪亞一家。</p>
+<figure class="pedigree5"><figcaption>直線相連的是父子。點選人名，可查看經文和生子時的歲數。</figcaption>
+<ol aria-label="塞特一支的十代家譜"><li><details><summary><span class="num5">1</span><span class="name5">亞當<em lang="en">Adam</em></span><span class="life5">930 歲</span><span>就死了</span></summary><div><b>創 5:1–5</b>　亞當 130 歲時生了塞特。</div></details></li>
+<li><details><summary><span class="num5">2</span><span class="name5">塞特<em lang="en">Seth</em></span><span class="life5">912 歲</span><span>就死了</span></summary><div><b>創 5:6–8</b>　塞特 105 歲時生了以挪士。</div></details></li>
+<li><details><summary><span class="num5">3</span><span class="name5">以挪士<em lang="en">Enosh</em></span><span class="life5">905 歲</span><span>就死了</span></summary><div><b>創 5:9–11</b>　以挪士 90 歲時生了該南。</div></details></li>
+<li><details><summary><span class="num5">4</span><span class="name5">該南<em lang="en">Kenan</em></span><span class="life5">910 歲</span><span>就死了</span></summary><div><b>創 5:12–14</b>　該南 70 歲時生了瑪勒列。</div></details></li>
+<li><details><summary><span class="num5">5</span><span class="name5">瑪勒列<em lang="en">Mahalalel</em></span><span class="life5">895 歲</span><span>就死了</span></summary><div><b>創 5:15–17</b>　瑪勒列 65 歲時生了雅列。</div></details></li>
+<li><details><summary><span class="num5">6</span><span class="name5">雅列<em lang="en">Jared</em></span><span class="life5">962 歲</span><span>就死了</span></summary><div><b>創 5:18–20</b>　雅列 162 歲時生了以諾。</div></details></li>
+<li class="walk5"><details><summary><span class="num5">7</span><span class="name5">以諾<em lang="en">Enoch</em></span><span class="life5">365 歲</span><span>神將他取去</span></summary><div><b>創 5:21–24</b>　以諾 65 歲時生了瑪土撒拉。 經文兩次提到他與神同行。</div></details></li>
+<li><details><summary><span class="num5">8</span><span class="name5">瑪土撒拉<em lang="en">Methuselah</em></span><span class="life5">969 歲</span><span>就死了</span></summary><div><b>創 5:25–27</b>　瑪土撒拉 187 歲時生了拉麥。 他的壽數是這份家譜中最長的。</div></details></li>
+<li><details><summary><span class="num5">9</span><span class="name5">拉麥<em lang="en">Lamech</em></span><span class="life5">777 歲</span><span>就死了</span></summary><div><b>創 5:28–31</b>　拉麥 182 歲時生了挪亞。 他的父親是瑪土撒拉，祖父是以諾。</div></details></li>
+<li class="flood5"><details><summary><span class="num5">10</span><span class="name5">挪亞<em lang="en">Noah</em></span><span class="life5">950 歲＊</span><span>生了三子</span></summary><div><b>創 5:29–32</b>　第五章寫到挪亞五百歲，提及他的三個兒子。挪亞的壽數記在創世記 9:29。</div></details></li>
+</ol>
+<div class="children5" aria-label="挪亞的三個兒子"><span>閃<em lang="en">Shem</em></span><span>含<em lang="en">Ham</em></span><span>雅弗<em lang="en">Japheth</em></span></div>
+<figcaption>＊挪亞的壽數出自創世記 9:29。第五章寫到他的三個兒子就告一段落。全圖依《和合本》所載。</figcaption></figure>
+<p>該隱也有一個兒子叫以諾（4:17）。這裡與神同行的以諾是<strong>雅列的兒子、瑪土撒拉的父親、挪亞的曾祖父</strong>。<a href="#/books/1/4/tree">對照第四章的兩支家譜</a></p></section>
+<section id="enoch"><small>創世記 5:21–24　／　希伯來書 11:5–6</small><h2>以諾與神同行的三百年</h2>
+<p>以諾活了 365 歲，是這十代中壽數最短的。他的兒子瑪土撒拉活了 969 歲，卻是壽數最長的。讀到瑪土撒拉，結尾又回到那三個字「就死了」（5:27）。</p>
+<p>再往前看一代。雅列生了以諾以後，經文說他「又活了八百年」（5:19）。換到以諾生了瑪土撒拉以後，同一個位置卻寫著「與神同行三百年」（5:22）。經文用「與神同行」代替了平常的「又活了」。</p>
+<p>「同行」用兩個人一起走路的畫面，形容一個人長久與神親近，照著神的心意生活。經文還提到，這三百年間以諾也生兒養女。他與神同行的歲月，正是他作父親的歲月。</p>
+<p>第五章沒有描述神怎樣把以諾接去。《希伯來書》11:5–6 從「信」來說明這件事，說以諾因著信被接去，沒有經歷死亡，並且在被接去以前，已經得了神的喜悅。</p>
+</section>
+<section id="noah"><small>創世記 5:28–32　／　6:9</small><h2>挪亞名字裡的盼望</h2>
+<p>家譜快結束時，第一次聽見一位父親親口說出給兒子取名的緣由。拉麥抱著怎樣的盼望，從他說的「手中的勞苦」就能聽出來。</p>
+<blockquote>「這個兒子必為我們的操作和手中的勞苦安慰我們……」<cite>創世記 5:29 上半節　和合本</cite></blockquote>
+<p>第三章裡，亞當要從長出荊棘和蒺藜的土地上辛苦耕作，才有飯吃（3:17–19）。到了第九代，拉麥仍說起這塊受咒詛的土地。他盼望兒子挪亞能給一家人帶來安慰。洪水過後，挪亞築壇獻祭，耶和華說不再因人的緣故咒詛地，播種和收割也會繼續（8:20–22）。</p>
+<h3>曾祖父和曾孫</h3>
+<p>第六章介紹挪亞時，又出現那句熟悉的話，「挪亞與神同行」（6:9）。第五章只用幾句話記下以諾的一生，挪亞的故事卻讓讀者看見「同行」可以怎樣落實。神吩咐挪亞造方舟，挪亞就照著所吩咐的去做（6:13–22）。</p>
+<p>《希伯來書》11:5–7 也把兩人連在一起。寫完以諾的信，緊接著寫挪亞因著信，為尚未看見的事預備方舟。</p>
+</section>
+<section id="english"><small>創世記 第 5 章　｜　英文短文</small><h2 lang="en">Enoch and His Great-Grandson Noah</h2>
+<p lang="en">Genesis 5 traces ten generations from Adam to Noah. The first six accounts all end the same way, with the words “and he died.” Then we come to Enoch. We read that he walked with God for three hundred years after his son Methuselah was born. During those years, he also raised a family.</p>
+<p lang="en">What stands out about Enoch is how he lived. He trusted God and stayed close to him. The book of Hebrews tells us that Enoch pleased God and that God took him away without letting him die.</p>
+<p lang="en">Enoch was Noah’s great-grandfather. Noah’s father, Lamech, knew how hard it was to work the land. He hoped his son would bring them comfort. In the next chapter, we learn that Noah, too, walked with God. When God told him to build an ark, Noah did as God asked.</p>
+<h3>單字與常用說法</h3><table><thead><tr><th lang="en">English</th><th>中文</th></tr></thead><tbody><tr><td lang="en">genealogy</td><td>家譜</td></tr><tr><td lang="en">trace a family line</td><td>追溯家族世系</td></tr><tr><td lang="en">ten generations</td><td>十代</td></tr><tr><td lang="en">great-grandfather / great-grandson</td><td>曾祖父／曾孫</td></tr><tr><td lang="en">walk with God</td><td>與神同行</td></tr><tr><td lang="en">raise a family</td><td>養育兒女</td></tr><tr><td lang="en">please God</td><td>蒙神喜悅</td></tr><tr><td lang="en">by faith</td><td>因著信</td></tr><tr><td lang="en">work the land</td><td>耕種土地</td></tr><tr><td lang="en">bring someone comfort</td><td>給人帶來安慰</td></tr><tr><td lang="en">build an ark</td><td>造方舟</td></tr></tbody></table></section>
+<p class="refs5"><a href="https://www.bible.com/zh-TW/bible/46/GEN.5" target="_blank" rel="noopener">創世記 5 章全文 ↗</a><a href="https://www.bible.com/zh-TW/bible/46/GEN.6" target="_blank" rel="noopener">創世記 6 章 ↗</a><a href="https://www.bible.com/zh-TW/bible/46/GEN.8.20-22" target="_blank" rel="noopener">創世記 8:20–22 ↗</a><a href="https://www.bible.com/zh-TW/bible/46/HEB.11.5-7" target="_blank" rel="noopener">希伯來書 11:5–7 ↗</a><a href="https://bible.usccb.org/bible/genesis/5" target="_blank" rel="noopener">家譜的英文註釋（USCCB）↗</a></p>
+<a href="#/books/1/5/family5">回到十代家譜 ↑</a></article></template>
 <template id="gen4"><article class="reading eden cain4">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 4 章
 <h1>該隱與亞伯</h1>
@@ -532,7 +619,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 </div><figcaption>直線表示親子關係。兩欄各自往下讀，橫列不表示同時代。第五章第 4 節也提到亞當另有兒女，這裡只列出兩支家系中的主要人物。</figcaption></figure>
 <h3>兩個以諾，兩個拉麥</h3><p>該隱的兒子以諾與城同名。第五章那位與神同行的以諾，父親是雅列。第四章的拉麥向兩位妻子說起自己殺人的事，第五章的拉麥則是挪亞的父親。</p>
 <p>第四章也寫到該隱後代的生活。雅八和住帳棚、牧養牲畜的人有關，弟弟猶八和彈琴吹簫的人有關。土八‧該隱打造銅鐵器具，拿瑪是他的妹妹（4:20–22）。</p>
-<p><a href="https://www.bible.com/zh-TW/bible/46/GEN.5">對照創世記第五章家譜 ↗</a></p></section>
+<p><a href="#/books/1/5/family5">接讀第五章的十代家譜</a>　·　<a href="https://www.bible.com/zh-TW/bible/46/GEN.5">對照經文 ↗</a></p></section>
 <section id="enosh"><small>創世記 4:25–26</small><h2>以挪士的時代與求告主名</h2>
 <blockquote>塞特也生了一個兒子，起名叫以挪士。那時候，人才求告耶和華的名。<cite>創世記 4:26　和合本</cite></blockquote>
 <p><strong>經文說的是以挪士出生的時候，沒有指名第一個求告的人。</strong>以挪士是塞特的兒子，亞當和夏娃的孫子。希伯來文後半句用被動式，沒有明說誰開始求告。中文和合本用「人」，不少英文譯本用 <i lang="en">people</i>，把這個意思表達出來。</p>
@@ -997,7 +1084,8 @@ const psalmHero='<section class="hero"><div><small>2026.12.19　·　詩篇第 1
 const gardenHero='<section class="hero gardenHero"><div><small>創世記　第 2 章</small><h2>伊甸園的四條河</h2><p>一條河滋潤園子，從那裡分為四道。再看米開朗基羅如何畫出神創造亞當和夏娃的時刻。</p><a class="go" href="#/books/1/2">閱讀第 2 章 →</a><a class="englink" href="#/books/1/2/adam">創造亞當與夏娃的名畫</a></div><a href="#/books/1/2/rivers"><img src="eden-rivers.svg" alt="伊甸園與四條河的示意圖"></a></section>'
 const fallHero='<section class="hero"><div><small>創世記　第 3 章</small><h2>女人的後裔</h2><p>亞當和夏娃躲進園中的樹林。神呼喚亞當，又對蛇說，女人的後裔要傷牠的頭。基督徒從這句話讀到基督得勝的應許。</p><a href="#/books/1/3" class="go">閱讀第 3 章 →</a><a class="englink" href="#/books/1/3/verses">創世記 3:15 中英文</a><a class="englink" href="#/books/1/3/art">章末名畫</a></div><img src="gen3-garden.webp" alt="伊甸園中的亞當、夏娃和蛇"></section>'
 const brothersHero='<section class="hero"><div><small>創世記　第 4 章</small><h2>該隱與亞伯</h2><p>該隱在田間殺了亞伯，後來住在伊甸以東的挪得地。本章也記下該隱的後代，以及塞特和以挪士的出生。</p><a class="go" href="#/books/1/4">閱讀第 4 章 →</a><a class="englink" href="#/books/1/4/east">伊甸以東手繪圖</a><a class="englink" href="#/books/1/4/tree">亞當家譜</a><a class="englink" href="#/books/1/4/art">魯本斯與杜雷</a></div><img src="genesis-4.jpg" alt="該隱的穀物與亞伯的羊群"></section>'
-const hero=brothersHero+psalm2Hero+fallHero+gardenHero+psalmHero+peaceHero+'<section><small>2026.12.18</small><div class="fresh">'+card(1)+card(42)+'</div></section>'+isaHero
+const enochHero='<section class="hero enoch-cover"><div><small>創世記　第 5 章</small><h2>以諾與神同行</h2><p>從亞當到雅列，六代人的記載都以「就死了」作結。到了第七代以諾，經文換了一種說法。三代以後，挪亞也被稱為與神同行的人。</p><a class="go" href="#/books/1/5">閱讀第 5 章 →</a><a class="englink" href="#/books/1/5/family5">從亞當到挪亞的十代家譜</a><a class="englink" href="#/books/1/5/noah">挪亞名字裡的盼望</a><a class="englink" href="#/books/1/5/english">英文短文與單字表</a></div><img src="genesis-5.jpg" alt="以諾走在晨光中的田間小路上"></section>'
+const hero=enochHero+brothersHero+psalm2Hero+fallHero+gardenHero+psalmHero+peaceHero+'<section><small>2026.12.18</small><div class="fresh">'+card(1)+card(42)+'</div></section>'+isaHero
 const page=document.querySelector('main')
 function setupZionMap(){
  const view=page.querySelector('#zion-view')
@@ -1038,6 +1126,7 @@ const chapterPaths={
   "1/2": "genesis-2.html",
   "1/3": "genesis-3.html",
   "1/4": "genesis-4.html",
+  "1/5": "genesis-5.html",
   "19/1": "psalm-1.html",
   "19/2": "psalm-2.html",
   "23/1": "isaiah-1.html",
@@ -1073,7 +1162,7 @@ function addCopyButton(nav,url) {
 let lastRendered=''
 
 // The reader and the three indexes use the same chapter templates.
-const readings={'1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','19/1':'book19','19/2':'psalm2','23/1':'isa','23/2':'isa2','42/1':'book42'}
+const readings={'1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','1/5':'gen5','19/1':'book19','19/2':'psalm2','23/1':'isa','23/2':'isa2','42/1':'book42'}
 const collections=new Map([
  ['art',['藝術作品','依書卷和章節排列。點圖放大，點章節連結閱讀畫作解說。','搜尋畫家、作品或經文']],
  ['classical',['古典音樂','依收錄導聆的章節排列。曲名上方標出樂曲取材的經文，點選樂段即可在 YouTube 聆聽。','搜尋作曲家、曲名或經文']],
@@ -1205,7 +1294,7 @@ function chapterMenu(book,current){
 function bookCards(book){
  const list=chaptersByBook.get(book)
  if(!list)return '<p class="line">本卷尚未收錄讀經筆記。</p>'
- const cards={'1/2':gardenHero,'1/3':fallHero,'1/4':brothersHero,'19/1':psalmHero,'19/2':psalm2Hero,'23/1':isaHero,'23/2':peaceHero}
+ const cards={'1/2':gardenHero,'1/3':fallHero,'1/4':brothersHero,'1/5':enochHero,'19/1':psalmHero,'19/2':psalm2Hero,'23/1':isaHero,'23/2':peaceHero}
  return list.map(n=>{
   if(n===1&&document.getElementById('card'+book))return '<div class="single">'+card(book)+'</div>'
   return cards[book+'/'+n]||'<p><a class="link" href="#/books/'+book+'/'+n+'">'+names[book-1]+' '+chapterLabel(book,n)+' →</a></p>'
@@ -1328,6 +1417,7 @@ if(rootPage && (name||direct)){
 lastRendered=location.href
 const jump=location.hash.split('/')[4];if(i===1&&jump==='mission'&&document.getElementById('mission')){const block=document.getElementById('mission');block.scrollIntoView()}
 else if(i===1&&ch==='1'&&['art','light','land','sun','animals','human','manuscript','sabbath','jesus-sabbath','islam'].includes(jump))document.getElementById(jump).scrollIntoView()
+else if(i===1&&ch==='5'&&['family5','enoch','noah'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='4'&&['field','east','places','augustine','tree','enosh','art','rubens','dore'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='3'&&['original-sin','promise','islam','judaism','messiah','art','titian','sistine','caravaggio'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='2'&&['rivers','adam','eve','monreale','michelangelo-eve'].includes(jump))document.getElementById(jump).scrollIntoView()
