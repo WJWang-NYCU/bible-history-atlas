@@ -33,14 +33,14 @@
 #note{background:#fffaf0;padding:12px;font-size:16px;margin:12px 0 0}
 @media(max-width:580px){.band{grid-template-columns:108px 1fr;font-size:13px}.chrono{padding:10px 16px 10px 10px}.axis{font-size:10px}.axis span:nth-child(even){visibility:hidden}.band small{font-size:11px}}
 .jump{margin-top:18px;justify-content:flex-start;gap:6px}.jump button:hover{background:#efe6d1}.jump button{padding:7px 10px}#modern,#faith{border-top:1px solid #beae92}#faith h3{margin-top:30px;color:#804727}
-#english{border-top:3px solid #326459;padding-top:24px;scroll-margin-top:18px}
-#english h3{margin:30px 0 10px;color:#834526;font-size:22px}
-#english p[lang=en]{font:20px/1.7 Georgia,serif;max-width:66ch}
-#english table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
-#english td,#english th{border-bottom:1px solid #d6d1c2;padding:10px 8px;text-align:left;vertical-align:top}
-#english th{background:#e9e7d9}
-#english td:first-child{color:#824323}
-@media(max-width:540px){#english td,#english th{padding:8px 4px;font-size:14px}#english p[lang=en]{font-size:18px}}
+:is(#english,.part-english){border-top:3px solid #326459;padding-top:24px;scroll-margin-top:18px}
+:is(#english,.part-english) h3{margin:30px 0 10px;color:#834526;font-size:22px}
+:is(#english,.part-english) p[lang=en]{font:20px/1.7 Georgia,serif;max-width:66ch}
+:is(#english,.part-english) table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+:is(#english,.part-english) td,:is(#english,.part-english) th{border-bottom:1px solid #d6d1c2;padding:10px 8px;text-align:left;vertical-align:top}
+:is(#english,.part-english) th{background:#e9e7d9}
+:is(#english,.part-english) td:first-child{color:#824323}
+@media(max-width:540px){:is(#english,.part-english) td,:is(#english,.part-english) th{padding:8px 4px;font-size:14px}:is(#english,.part-english) p[lang=en]{font-size:18px}}
 .englink{display:block;font:16px system-ui;margin-top:15px;color:#804727}
 #warMap figure{max-width:590px;margin:auto}#warMap svg{font-family:system-ui,sans-serif}.pin{cursor:pointer}.pin rect{fill:#214d48}.pin[aria-pressed=true] rect,.pin:hover rect,.pin:focus rect{fill:#9b4120}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}.zones button{flex:1;white-space:nowrap}.zones [aria-pressed=true]{background:#9b4120;color:white}.report{background:#f0ecdf;padding:6px 16px 16px}.report .year{border:0}.report>a{font-size:15px}@media(max-width:620px){.zones{display:grid;grid-template-columns:1fr 1fr}.zones button{padding:8px 4px}}@media print{.report[hidden]{display:block}.zones{display:none}}.plate{display:block;aspect-ratio:2/1;overflow:hidden;width:100%}.plate img{width:100%;height:200%;object-fit:cover}.bottom img{transform:translateY(-50%)}.fresh{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fresh h2{font-size:24px}.fresh p{margin:8px 0}.fresh>div{border-bottom:1px solid #bcb59f;padding-bottom:18px}.fresh .englink{display:inline-block;margin:12px}.single{max-width:690px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #cdcabc;padding:12px 0}.pair b{display:block;color:#8a4726}.reading h2{font-size:26px}.reading h1{font-size:clamp(30px,4vw,44px)}@media(max-width:680px){.fresh{grid-template-columns:1fr}.reading h2{font-size:23px}.pair{font-size:16px}} 
 #booknav{margin:18px 0;gap:8px 19px;justify-content:flex-start}.lk{border-top:1px solid #c5beab;padding-top:18px;margin:38px 0}.lk h2{margin-top:5px}.lk h3{margin-top:25px;font-size:21px}.lk small{letter-spacing:1px}
@@ -48,12 +48,12 @@
 .lineage{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;background:#f0ebdc;padding:16px 10px}.lineage>strong,.lineage>small{grid-column:1/-1}.lineage div{padding:10px 4px;background:#fcfbf6}.lineage b{color:#844924}.lineage em{display:block;font-style:normal;color:#886442;font-size:15px}
 .divs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:15px}.divs span{background:#efeadd;padding:6px}.divs strong{color:#92522d;font-size:12px;margin-right:6px}.divs span:nth-child(8),.divs span:nth-child(8) strong{background:#25544d;color:white}
 @media(max-width:620px){.divs{grid-template-columns:repeat(3,1fr);font-size:14px}.royal .year{grid-template-columns:1fr}.lineage{font-size:15px;gap:7px}.divs span{padding:5px 2px}}
-#mission,#topics{scroll-margin-top:16px;background:#f0ecdf;padding:20px;margin:26px 0}#mission h2{margin:6px 0 12px;color:#234f43}#mission{background:transparent;padding:0;border-top:2px solid #a97843}#topics{border-left:4px solid #94502a;margin:12px 0;padding:12px 18px}#topics h2{font-size:23px;margin:3px 0}#mission p[lang=en]{font:19px/1.65 Georgia,serif}#mission dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:16px}#mission dd{margin:0}#mission dt{color:#88452c}#topics a{display:block;text-decoration:underline;text-underline-offset:5px}#mission small{display:block;margin:12px 0}.welcome{max-width:820px;margin:18px 0 26px}.welcome h1{font-size:24px}.welcome p{margin:8px 0}.welcome a{color:#914627;text-decoration:underline;text-underline-offset:4px}.peace figure{margin:22px 0}.peace .verse{border-left:3px solid #ab7649;margin:21px 0;padding:6px 15px;background:#f3eee1}.verse b{color:#894829;font-size:15px}.verse p[lang=en]{font:19px/1.55 Georgia,serif;margin:6px 0 10px}.verse p{margin:8px 0}.peace #verses{scroll-margin-top:16px}.peace .jump{justify-content:flex-start}.peace .verse p:not([lang]){font-size:19px}.psalm figure{margin:24px 0}.psalm img{height:auto;aspect-ratio:3/2;object-fit:cover}.psalm .jump{justify-content:flex-start}.psalm section{scroll-margin-top:18px}:is(.psalm,.bilingual) .stanza{border-bottom:1px solid #d6d1c2;padding:20px 0;display:grid;grid-template-columns:28px 1fr 1.08fr;gap:12px}.stanza b{color:#9a5529;font:italic 23px Georgia}:is(.psalm,.bilingual) .stanza p{margin:0;font-size:19px;line-height:1.95}:is(.psalm,.bilingual) .stanza p[lang=en]{font:19px/1.57 Georgia,serif;color:#395554}.hymns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hymns a{display:flex;flex-direction:column;padding:18px;background:#f0ebdd;text-decoration:none}.hymns strong{color:#244942;font-size:19px;line-height:1.4;padding:9px 0 16px}.hymns span{margin-top:auto;font:15px system-ui}.psalm #english td{overflow-wrap:anywhere}@media(max-width:680px){:is(.psalm,.bilingual) .stanza{grid-template-columns:19px 1fr;gap:10px}:is(.psalm,.bilingual) .stanza p{grid-column:2;font-size:17px}.hymns{grid-template-columns:1fr}.psalm h2 span{font-size:18px}:is(.psalm,.bilingual) .stanza p[lang=en]{font-size:18px}}#atlas{scroll-margin-top:20px}.luke-atlas h3{color:#804727;margin:28px 0 10px;font-size:clamp(19px,4.4vw,23px)}.luke-atlas figure>a{display:block;cursor:zoom-in}.luke-atlas figure img{height:auto;width:100%;display:block}.luke-atlas figcaption a{white-space:nowrap}.luke-atlas .map-credit{color:#596963;font:14px/1.7 system-ui,sans-serif;margin-top:14px}
+#mission,#topics{scroll-margin-top:16px;background:#f0ecdf;padding:20px;margin:26px 0}#mission h2{margin:6px 0 12px;color:#234f43}#mission{background:transparent;padding:0;border-top:2px solid #a97843}#topics{border-left:4px solid #94502a;margin:12px 0;padding:12px 18px}#topics h2{font-size:23px;margin:3px 0}#mission p[lang=en]{font:19px/1.65 Georgia,serif}#mission dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:16px}#mission dd{margin:0}#mission dt{color:#88452c}#topics a{display:block;text-decoration:underline;text-underline-offset:5px}#mission small{display:block;margin:12px 0}.welcome{max-width:820px;margin:18px 0 26px}.welcome h1{font-size:24px}.welcome p{margin:8px 0}.welcome a{color:#914627;text-decoration:underline;text-underline-offset:4px}.peace figure{margin:22px 0}.peace .verse{border-left:3px solid #ab7649;margin:21px 0;padding:6px 15px;background:#f3eee1}.verse b{color:#894829;font-size:15px}.verse p[lang=en]{font:19px/1.55 Georgia,serif;margin:6px 0 10px}.verse p{margin:8px 0}.peace :is(#verses,.part-verses){scroll-margin-top:16px}.peace .jump{justify-content:flex-start}.peace .verse p:not([lang]){font-size:19px}.psalm figure{margin:24px 0}.psalm img{height:auto;aspect-ratio:3/2;object-fit:cover}.psalm .jump{justify-content:flex-start}.psalm section{scroll-margin-top:18px}:is(.psalm,.bilingual) .stanza{border-bottom:1px solid #d6d1c2;padding:20px 0;display:grid;grid-template-columns:28px 1fr 1.08fr;gap:12px}.stanza b{color:#9a5529;font:italic 23px Georgia}:is(.psalm,.bilingual) .stanza p{margin:0;font-size:19px;line-height:1.95}:is(.psalm,.bilingual) .stanza p[lang=en]{font:19px/1.57 Georgia,serif;color:#395554}.hymns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hymns a{display:flex;flex-direction:column;padding:18px;background:#f0ebdd;text-decoration:none}.hymns strong{color:#244942;font-size:19px;line-height:1.4;padding:9px 0 16px}.hymns span{margin-top:auto;font:15px system-ui}.psalm :is(#english,.part-english) td{overflow-wrap:anywhere}@media(max-width:680px){:is(.psalm,.bilingual) .stanza{grid-template-columns:19px 1fr;gap:10px}:is(.psalm,.bilingual) .stanza p{grid-column:2;font-size:17px}.hymns{grid-template-columns:1fr}.psalm h2 span{font-size:18px}:is(.psalm,.bilingual) .stanza p[lang=en]{font-size:18px}}#atlas{scroll-margin-top:20px}.luke-atlas h3{color:#804727;margin:28px 0 10px;font-size:clamp(19px,4.4vw,23px)}.luke-atlas figure>a{display:block;cursor:zoom-in}.luke-atlas figure img{height:auto;width:100%;display:block}.luke-atlas figcaption a{white-space:nowrap}.luke-atlas .map-credit{color:#596963;font:14px/1.7 system-ui,sans-serif;margin-top:14px}
 #mary,#magnificat,#mary-music{scroll-margin-top:18px}#mary .mary-note{font-size:16px;line-height:1.85;margin:16px 0 22px}#mary .hymns a{font-size:15px;line-height:1.6;color:#3d564d}#mary .hymns span{padding-top:14px;color:#914627}#mary .hymns strong{padding-bottom:6px}#mary .stanza b{font-size:19px}#mary .stanza{column-gap:14px}#mary .stanza p{overflow-wrap:break-word;text-wrap:balance}#magnificat span{font:italic 22px Georgia,serif;color:#914627}
-.gardenHero>a{display:block}.gardenHero img{min-height:0;height:auto;object-fit:contain}.eden .jump{gap:8px 20px;margin:18px 0 26px}.eden section{scroll-margin-top:15px;border-top:1px solid #cbc7b6;padding-top:21px;margin:34px 0}.eden h2{margin:6px 0 14px}.eden h3{margin:26px 0 14px;color:#794226}.eden blockquote{border-left:3px solid #a58045;margin:18px 0;padding:6px 0 6px 19px;font-size:20px}.eden cite{display:block;font:14px/1.8 system-ui;color:#6c654e}.eden figure{margin:18px auto 24px}.eden figure img{width:100%;height:auto;cursor:zoom-in}.eden figure>a{display:block}.eden #rivers figure{max-width:655px}.eden #eve figure{max-width:678px}.eden figcaption a{white-space:nowrap}.eden .waterways{margin:18px 0;padding:0;list-style:none;counter-reset:stream;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px}.waterways li{display:flex;gap:12px;border-top:1px solid #ddd2ba;padding:14px 0;counter-increment:stream}.waterways li:before{content:counter(stream);display:inline-grid;place-items:center;flex:none;color:#fff5d7;background:#8f4624;border-radius:50%;width:25px;height:25px;margin-top:4px;font:17px Georgia}.waterways b{color:#284e47}.waterways i{font-weight:400}.eden-source{font:15px/2 system-ui}.eden #english td{overflow-wrap:anywhere}@media(max-width:760px){.eden .waterways{grid-template-columns:1fr;gap:0}.eden blockquote{font-size:18px}}
-#art{border-top:3px solid #326459;padding:24px 0 0}#art,.painting{scroll-margin-top:16px}#art h2{margin:6px 0 12px}#art .painting{border-top:1px solid #c5beab;padding-top:20px;margin:34px 0}#art h3{margin:7px 0 16px;font-size:24px}#art h3 span{display:block;margin-top:4px;font:italic 20px/1.35 Georgia,serif;color:#794226}#art figure{margin:0 auto 18px}#art figure img{height:auto;display:block;cursor:zoom-in}#art figcaption a{white-space:nowrap}#art .art-en{font:20px/1.65 Georgia,serif;padding-left:18px;border-left:3px solid #bc995e;margin-top:12px}#art .art-note{font:15px/1.8 system-ui;color:#51625e}#art #manuscript figure{max-width:400px}#art #light figure,#art #land figure{max-width:650px}.gallery-index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.gallery-index a{display:block;text-decoration:none;text-align:center}.gallery-index img{height:auto;aspect-ratio:1.5;object-fit:cover}.gallery-index span{display:block;margin-top:5px;font-size:15px}.gallery-index a:hover span{text-decoration:underline}@media(max-width:680px){.gallery-index{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#art .art-en{font-size:18px;padding-left:13px}#art h3{font-size:22px}#art h3 span{font-size:18px}}
-.study-links{display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;justify-content:flex-start}.study-links a{color:#874422;text-decoration:underline;text-underline-offset:4px}.rest-bridge{border-left:3px solid #99562b;padding:15px 18px;background:#f0ecdf}.rest-bridge>strong{color:#804428;font-size:19px}.rest-bridge p:last-child{margin-bottom:0}#art .art-words{margin:32px 0}#art .art-words table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}#art .art-words :is(th,td){text-align:left;padding:8px;border-bottom:1px solid #d6d1c2}#art .art-words th{background:#e9e7d9}#art .art-words td:first-child{color:#824323}#mission .sabbath-study{border-top:1px solid #ccbfa9;scroll-margin-top:12px;margin:28px 0;padding-top:6px}#mission .sabbath-study h2{margin-bottom:18px}#mission .sabbath-study h3{margin:24px 0 8px;color:#814626;font-size:21px}#mission .shabbat-day{padding:0;list-style:none;border-left:2px solid #b79257;margin:18px 0 22px 6px}#mission .shabbat-day li{margin:18px 0 0;padding-left:22px;position:relative}#mission .shabbat-day li:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#94622e;top:11px;left:-6px}.shabbat-day b{display:block;color:#79401e}#mission .context-note{font-size:16px;background:#f0ecdf;padding:16px}#mission blockquote{border-left:3px solid #b79257;margin:20px 0;padding:4px 0 4px 18px;font-size:20px}#mission blockquote span{display:block;font:italic 20px/1.55 Georgia,serif;margin:8px 0}#mission cite{font:14px/1.7 system-ui;color:#635947}.study-sources{margin:24px 0}.study-sources p{font-size:16px}#mission dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-wrap:anywhere}@media(max-width:500px){.study-links{gap:8px 14px;font-size:15px}#mission .sabbath-study h2{font-size:23px}}
-.fall .promise-text p[lang=en]{font:italic 21px/1.6 Georgia,serif;margin:1.2em 0 .35em}.fall .promise-text p{margin:0 0 .35em}.fall .promise-text cite{font-size:15px;font-style:normal;color:#546866}.fall .portrait{max-width:510px;margin-inline:auto}.fall #islam p[lang=en],.fall #messiah p[lang=en],.fall #english p[lang=en]{font:20px/1.65 Georgia,serif}.fall .year b{color:#854325}.fall h3 span{display:block;font:italic 19px/1.5 Georgia,serif;color:#596b66}.fall .painting{margin-top:2.8em}.fall .painting,.fall section{scroll-margin-top:24px}.fall summary{cursor:pointer;color:#854325}.fall table{width:100%;overflow-wrap:anywhere}@media(max-width:500px){.fall .promise-text{margin-inline:0;padding-inline:12px}.fall .promise-text p,.fall .promise-text p[lang=en]{font-size:18px}.fall .year{display:block}.fall .year b{display:block;margin-bottom:.4em}}
+.gardenHero>a{display:block}.gardenHero img{min-height:0;height:auto;object-fit:contain}.eden .jump{gap:8px 20px;margin:18px 0 26px}.eden section{scroll-margin-top:15px;border-top:1px solid #cbc7b6;padding-top:21px;margin:34px 0}.eden h2{margin:6px 0 14px}.eden h3{margin:26px 0 14px;color:#794226}.eden blockquote{border-left:3px solid #a58045;margin:18px 0;padding:6px 0 6px 19px;font-size:20px}.eden cite{display:block;font:14px/1.8 system-ui;color:#6c654e}.eden figure{margin:18px auto 24px}.eden figure img{width:100%;height:auto;cursor:zoom-in}.eden figure>a{display:block}.eden #rivers figure{max-width:655px}.eden #eve figure{max-width:678px}.eden figcaption a{white-space:nowrap}.eden .waterways{margin:18px 0;padding:0;list-style:none;counter-reset:stream;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px}.waterways li{display:flex;gap:12px;border-top:1px solid #ddd2ba;padding:14px 0;counter-increment:stream}.waterways li:before{content:counter(stream);display:inline-grid;place-items:center;flex:none;color:#fff5d7;background:#8f4624;border-radius:50%;width:25px;height:25px;margin-top:4px;font:17px Georgia}.waterways b{color:#284e47}.waterways i{font-weight:400}.eden-source{font:15px/2 system-ui}.eden :is(#english,.part-english) td{overflow-wrap:anywhere}@media(max-width:760px){.eden .waterways{grid-template-columns:1fr;gap:0}.eden blockquote{font-size:18px}}
+:is(#art,.part-art){border-top:3px solid #326459;padding:24px 0 0}:is(#art,.part-art),.painting{scroll-margin-top:16px}:is(#art,.part-art) h2{margin:6px 0 12px}:is(#art,.part-art) .painting{border-top:1px solid #c5beab;padding-top:20px;margin:34px 0}:is(#art,.part-art) h3{margin:7px 0 16px;font-size:24px}:is(#art,.part-art) h3 span{display:block;margin-top:4px;font:italic 20px/1.35 Georgia,serif;color:#794226}:is(#art,.part-art) figure{margin:0 auto 18px}:is(#art,.part-art) figure img{height:auto;display:block;cursor:zoom-in}:is(#art,.part-art) figcaption a{white-space:nowrap}:is(#art,.part-art) .art-en{font:20px/1.65 Georgia,serif;padding-left:18px;border-left:3px solid #bc995e;margin-top:12px}:is(#art,.part-art) .art-note{font:15px/1.8 system-ui;color:#51625e}:is(#art,.part-art) #manuscript figure{max-width:400px}:is(#art,.part-art) #light figure,:is(#art,.part-art) #land figure{max-width:650px}.gallery-index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.gallery-index a{display:block;text-decoration:none;text-align:center}.gallery-index img{height:auto;aspect-ratio:1.5;object-fit:cover}.gallery-index span{display:block;margin-top:5px;font-size:15px}.gallery-index a:hover span{text-decoration:underline}@media(max-width:680px){.gallery-index{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}:is(#art,.part-art) .art-en{font-size:18px;padding-left:13px}:is(#art,.part-art) h3{font-size:22px}:is(#art,.part-art) h3 span{font-size:18px}}
+.study-links{display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;justify-content:flex-start}.study-links a{color:#874422;text-decoration:underline;text-underline-offset:4px}.rest-bridge{border-left:3px solid #99562b;padding:15px 18px;background:#f0ecdf}.rest-bridge>strong{color:#804428;font-size:19px}.rest-bridge p:last-child{margin-bottom:0}:is(#art,.part-art) .art-words{margin:32px 0}:is(#art,.part-art) .art-words table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}:is(#art,.part-art) .art-words :is(th,td){text-align:left;padding:8px;border-bottom:1px solid #d6d1c2}:is(#art,.part-art) .art-words th{background:#e9e7d9}:is(#art,.part-art) .art-words td:first-child{color:#824323}#mission .sabbath-study{border-top:1px solid #ccbfa9;scroll-margin-top:12px;margin:28px 0;padding-top:6px}#mission .sabbath-study h2{margin-bottom:18px}#mission .sabbath-study h3{margin:24px 0 8px;color:#814626;font-size:21px}#mission .shabbat-day{padding:0;list-style:none;border-left:2px solid #b79257;margin:18px 0 22px 6px}#mission .shabbat-day li{margin:18px 0 0;padding-left:22px;position:relative}#mission .shabbat-day li:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#94622e;top:11px;left:-6px}.shabbat-day b{display:block;color:#79401e}#mission .context-note{font-size:16px;background:#f0ecdf;padding:16px}#mission blockquote{border-left:3px solid #b79257;margin:20px 0;padding:4px 0 4px 18px;font-size:20px}#mission blockquote span{display:block;font:italic 20px/1.55 Georgia,serif;margin:8px 0}#mission cite{font:14px/1.7 system-ui;color:#635947}.study-sources{margin:24px 0}.study-sources p{font-size:16px}#mission dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-wrap:anywhere}@media(max-width:500px){.study-links{gap:8px 14px;font-size:15px}#mission .sabbath-study h2{font-size:23px}}
+.fall .promise-text p[lang=en]{font:italic 21px/1.6 Georgia,serif;margin:1.2em 0 .35em}.fall .promise-text p{margin:0 0 .35em}.fall .promise-text cite{font-size:15px;font-style:normal;color:#546866}.fall .portrait{max-width:510px;margin-inline:auto}.fall :is(#islam,.part-islam) p[lang=en],.fall #messiah p[lang=en],.fall :is(#english,.part-english) p[lang=en]{font:20px/1.65 Georgia,serif}.fall .year b{color:#854325}.fall h3 span{display:block;font:italic 19px/1.5 Georgia,serif;color:#596b66}.fall .painting{margin-top:2.8em}.fall .painting,.fall section{scroll-margin-top:24px}.fall summary{cursor:pointer;color:#854325}.fall table{width:100%;overflow-wrap:anywhere}@media(max-width:500px){.fall .promise-text{margin-inline:0;padding-inline:12px}.fall .promise-text p,.fall .promise-text p[lang=en]{font-size:18px}.fall .year{display:block}.fall .year b{display:block;margin-bottom:.4em}}
 
 article .score-note{margin:30px auto;padding:20px 22px 19px;border-left:3px solid #93703c;background:#f1eee2;scroll-margin-top:16px;color:#263f39;max-width:790px;box-sizing:border-box;overflow-wrap:anywhere}
 article .score-note small{display:block;text-wrap:balance;line-height:1.7;letter-spacing:.04em;font-size:14px;color:#87512d}
@@ -140,18 +140,18 @@ header nav a[aria-current],header nav a:hover{text-decoration:underline;text-und
 .psalm-two .voices b{font:600 15px/1.6 system-ui;color:#824323}
 .psalm-two .voices p{font:19px/1.72 Georgia,"Songti TC",serif;color:#203e39;margin:8px 0}
 .psalm-two .voices em{font-style:normal;color:#8f3c20;font-weight:bold}
-.psalm-two #art img{aspect-ratio:auto;object-fit:contain}
-.psalm-two #art figure{max-width:599px}
+.psalm-two :is(#art,.part-art) img{aspect-ratio:auto;object-fit:contain}
+.psalm-two :is(#art,.part-art) figure{max-width:599px}
 .psalm-two .source-note{font:15px/1.9 system-ui,sans-serif}
 .psalm-two h3{margin-top:26px}
 .psalm-two #lewis{margin-top:36px;padding-top:14px;border-top:1px solid #c5beab}
-.psalm-two #verses{margin:32px 0}
+.psalm-two :is(#verses,.part-verses){margin:32px 0}
 .psalm-two .stanza strong{color:#743819}
 @media(max-width:620px){.psalm-two .voices{grid-template-columns:1fr}.psalm-two .voices div+div{border-left:none;border-top:1px solid #d6d1c2}.psalm-two .voices div{padding:14px 16px}.psalm-two .voices p{font-size:18px}}
 .psalm-two section>small+h2{margin-top:8px}
-.psalm-two #verses small a{display:inline-block;letter-spacing:normal}
-.psalm-two #verses small{letter-spacing:.03em}
-.psalm-two #verses .stanza strong{font-weight:600}
+.psalm-two :is(#verses,.part-verses) small a{display:inline-block;letter-spacing:normal}
+.psalm-two :is(#verses,.part-verses) small{letter-spacing:.03em}
+.psalm-two :is(#verses,.part-verses) .stanza strong{font-weight:600}
 .psalm .psalm-author{margin:0 0 18px;color:#425750;font-size:16px;line-height:1.8}
 .psalm-author b{color:#884422;margin-right:.75em}
 .psalm-author a,.psalm-author strong{white-space:nowrap}
@@ -232,8 +232,24 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 .branches4 li+li:before{height:12px;margin:3px auto}
 .wives4{font:16px/1.7 system-ui}
 .wives4 b{display:block;font-size:14px;color:#784824;margin:13px 0 3px}
-.family4 figcaption{text-align:left}.cain4 #art figure{max-width:530px}
+.family4 figcaption{text-align:left}.cain4 :is(#art,.part-art) figure{max-width:530px}
 @media(max-width:430px){.branches4{gap:6px}.wives4{font-size:14px}.sons4>div{font-size:14px}.east4keys span{padding:3px 5px}}
+
+.chapter-picker{margin:16px 0}
+.chapter-picker summary{cursor:pointer;min-height:44px}
+.chapter-list,.chapter-turn{font:16px/1.5 system-ui,sans-serif;gap:8px}
+.chapter-list{justify-content:flex-start;margin:16px 0 22px}
+.chapter-list a,.chapter-turn a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:6px 12px;color:#244c43;background:#f4f2e8;border:1px solid #c9c7b5;border-radius:5px;text-decoration:none}
+.chapter-list a[aria-current],.chapter-turn a[rel=next],.chapter-list a:hover,.chapter-turn a:hover{background:#244c43;color:white;border-color:#244c43}
+.chapter-list span{color:#63736a;font-size:14px}
+.chapter-turn{border-top:1px solid #cbc7b6;margin-top:30px;padding-top:18px}
+.chapter-turn a[rel=next]{margin-left:auto}
+.chapter-turn a:last-child:not([rel]){background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid #244c43;padding-top:34px}
+.book-turn a{display:grid;gap:2px;min-height:44px}
+.book-turn a:last-child{text-align:right}
+.book-turn small{color:#68756d;font-size:14px}
+@media(max-width:480px){.chapter-list a,.chapter-turn a{padding:6px 9px;font-size:15px}.chapter-list span{flex-basis:100%}.chapter-list{gap:6px}}
 </style>
 <header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
@@ -305,7 +321,7 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <p class="art-en" lang="en">Inside the letter Q, the artist shows Jesus facing Herod and Pilate. The tiny picture connects the opening lines of Psalm 2 with a prayer in Acts 4.</p>
 <a href="https://libwww.freelibrary.org/digital/item/3027" target="_blank" rel="noopener">費城公共圖書館藏頁與解說 ↗</a>　<a href="https://libwww.freelibrary.org/digital/item/zoom/3027" target="_blank" rel="noopener">放大看右頁的 Q ↗</a>
 </div></section>
-<a href="#/books/19/1">← 詩篇第一篇</a>　·　<a href="#/books/19/2/verses">回到中英文經文 ↑</a></article></template>
+<a href="#/books/19/2/verses">回到中英文經文 ↑</a></article></template>
 <template id="book19"><article class="reading psalm">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/19">詩篇</a>　／　第 1 篇
 <h1>詩篇第一篇</h1>
@@ -327,10 +343,10 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <p lang="en">The first psalm describes a person who loves God’s teaching and thinks about it day and night. The poet compares this person to a tree planted by a stream. Its roots draw water every day, and when the season comes, the tree bears fruit.</p>
 <p lang="en">Then the poet takes us to a field at harvest time. The wind blows the chaff away, but the tree stands firm.</p>
 <h3>單字與片語</h3><table><tr><th>經文用語</th><th>中文</th><th>日常英文</th></tr><tr><td lang="en">counsel</td><td>勸告、計謀</td><td lang="en">advice</td></tr><tr><td lang="en">the scornful</td><td>褻慢人</td><td lang="en">people who mock others</td></tr><tr><td lang="en">his delight is in</td><td>他喜愛</td><td lang="en">he takes joy in</td></tr><tr><td lang="en">meditate on</td><td>默想、反覆思想</td><td lang="en">think deeply about</td></tr><tr><td lang="en">bringeth forth fruit</td><td>結果子</td><td lang="en">bears fruit</td></tr><tr><td lang="en">in his season</td><td>按時候</td><td lang="en">in its season</td></tr><tr><td lang="en">wither</td><td>枯乾</td><td lang="en">dry up</td></tr><tr><td lang="en">prosper</td><td>順利、興盛</td><td lang="en">do well</td></tr></table></section>
-<a href="#/books/19/1/verses">回到中英文經文 ↑</a>　·　<a href="#/books/19/2">詩篇第二篇 →</a></article></template><template id="isa2">
+<a href="#/books/19/1/verses">回到中英文經文 ↑</a></article></template><template id="isa2">
 <article class="reading peace"><a href="#/books">書卷目錄</a>　／　<a href="#/books/23">以賽亞書</a>　／　第 2 章
 <h1>他們要將刀打成犁頭</h1>
-<nav class="jump"><a href="#/books/23/2/verses">中英文經句</a><a href="#/books/23/2/song">詩歌｜錫安之光</a><a href="#/books/23/2/music">佛漢威廉斯《求賜和平》</a><a href="#/books/23/2/english">英文短文與單字表</a><a href="#/books/23/1">回第 1 章</a></nav>
+<nav class="jump"><a href="#/books/23/2/verses">中英文經句</a><a href="#/books/23/2/song">詩歌｜錫安之光</a><a href="#/books/23/2/music">佛漢威廉斯《求賜和平》</a><a href="#/books/23/2/english">英文短文與單字表</a></nav>
 <figure><a href="peace.svg" target="_blank" rel="noopener"><img src="peace.svg" alt="鐵匠把兵器重新鍛打成農具，遠處農夫正在耕田，人們沿山路前往錫安。" width="1536" height="1024" style="height:auto"></a><figcaption>以賽亞書 2:2–4　｜　列國上耶和華的山，兵器改作農具。點圖可放大。</figcaption></figure>
 <h2>列國要來學習的事</h2>
 <p>第 4 節可以讀作神藉先知所賜的和平應許。第 2 節以「末後的日子」開頭，描寫萬民來到錫安，求神教導他們。列國之間仍有需要裁決的爭端，卻願意讓耶和華斷定是非。於是，人們把手中的兵器打成農具。</p>
@@ -356,7 +372,7 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <p lang="en">Isaiah then speaks to his own people. They can begin to walk in God’s light even while they wait for that day of peace.</p>
 <h3>單字與片語</h3><table><tr><th>英文</th><th>中文</th></tr><tr><td lang="en">settle a dispute</td><td>裁決爭端</td></tr><tr><td lang="en">beat swords into plowshares</td><td>把刀劍鍛打成犁頭</td></tr><tr><td lang="en">spear</td><td>長矛，和合本譯為「槍」</td></tr><tr><td lang="en">pruning hook</td><td>修剪枝條的彎刀，和合本譯為「鐮刀」</td></tr><tr><td lang="en">train for war</td><td>接受作戰訓練</td></tr><tr><td lang="en">be exalted</td><td>被尊崇</td></tr><tr><td lang="en">put one’s trust in</td><td>倚靠、信賴</td></tr><tr><td lang="en">mortals</td><td>生命有限的世人</td></tr></table></section>
 <p>對照閱讀　<a href="https://bible.usccb.org/bible/isaiah/2">以賽亞書第 2 章</a>　·　<a href="https://bible.usccb.org/bible/micah/4">彌迦書 4:1–4</a></p>
-<a href="#/books/23/1">← 第 1 章　猶大山地與孤立的耶路撒冷</a></article></template><template id="isa">
+</article></template><template id="isa">
 <article><a href="#/books">書卷目錄</a>　/　<a href="#/books/23">以賽亞書</a>　/　第 1 章
 <h1>猶大山地與孤立的耶路撒冷</h1>
 <small>公元前八世紀　｜　以賽亞書 1:1–9</small>
@@ -544,7 +560,7 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <figure><a href="g4-dore.webp" target="_blank" rel="noopener"><img src="g4-dore.webp" loading="lazy" width="800" height="1007" alt="杜雷的黑白版畫，亞伯倒在前景，該隱在岩石旁回頭，光線穿過雲層。"></a><figcaption>古斯塔夫・杜雷（Gustave Doré）　·　《聖經》版畫插圖。<a href="https://commons.wikimedia.org/wiki/File:Death_of_Abel.png">公版圖像與出處 ↗</a></figcaption></figure>
 <p>杜雷在兄弟之間留下一片被光照亮的土地。亞伯已經無法開口，接下來，神卻說祂聽見了從地裡發出的哀告。回頭讀第 10 節，這片空地就格外引人注意。</p>
 <p class="art-en" lang="en">Light falls on the ground between the brothers. Abel can no longer speak, yet God hears his blood crying out from the ground. The empty space in Doré’s picture draws our eyes to that part of the story.</p></div></section>
-<nav class="row"><a href="#/books/1/3">← 創世記第 3 章</a><a href="#/books/1/4">回到本章開頭 ↑</a></nav></article></template>
+<a href="#/books/1/4">回到本章開頭 ↑</a></article></template>
 <template id="gen3"><article class="reading eden fall">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 3 章
 <h1>創世記 第 3 章</h1>
@@ -639,7 +655,7 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <section id="art"><small>章末名畫　｜　<span lang="en">The Fall in Art</span></small><h2>從樹上的蛇到腳下的蛇</h2>
 <p>看這三幅畫時，可以先找蛇。第一幅，蛇藏在樹葉間。第二幅，蛇盤在畫面正中央。到了第三幅，畫家的目光已經從伊甸園的樹移到耶穌和馬利亞的腳下。</p><div id="titian" class="painting"><h3>提香〈亞當與夏娃〉<span lang="en">Adam and Eve</span></h3><figure class="portrait"><a href="gen3-titian.webp" target="_blank" rel="noopener" aria-label="放大提香〈亞當與夏娃〉"><img width="1002" height="1304" src="gen3-titian.webp" alt="亞當坐在左側，夏娃向樹上的果子伸手，葉間露出帶著孩子面孔的蛇。"></a><figcaption>提香，16 世紀。西班牙馬德里普拉多美術館。　<a href="gen3-titian.webp" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:Titian_-_Adam_and_Eve_-_WGA22816.jpg">圖源</a></figcaption></figure><p>順著夏娃高舉的手臂往上看，樹葉之間有一張孩子的臉。提香把引誘人的蛇畫得像個孩子。再看亞當，他一隻手伸向夏娃，目光卻朝著樹上。</p><p class="art-en" lang="en">Follow Eve’s arm up to the fruit. A child’s face looks out from the leaves. Titian gives the serpent a human face. Adam reaches toward Eve while looking up at the tree.</p></div>
 <div id="sistine" class="painting"><h3>米開朗基羅〈原罪與逐出伊甸園〉<span lang="en">Original Sin and Banishment from the Garden of Eden</span></h3><figure><a href="gen3-fall.webp" target="_blank" rel="noopener" aria-label="放大米開朗基羅〈原罪與逐出伊甸園〉"><img width="1758" height="770" src="gen3-fall.webp" alt="畫面中央的蛇盤繞樹幹，左邊是亞當和夏娃取果子，右邊是兩人被逐出伊甸園。"></a><figcaption>米開朗基羅，16 世紀初。梵蒂岡西斯汀禮拜堂天頂畫。　<a href="gen3-fall.webp" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:Michelangelo,_Fall_and_Expulsion_from_Garden_of_Eden_00.jpg">圖源</a>　<a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/peccato-originale-e-cacciata-dal-paradiso-terrestre.html">梵蒂岡博物館</a></figcaption></figure><p>同一對男女出現了兩次。樹左邊，夏娃把手伸向蛇，亞當伸手攀向枝葉。樹右邊，亞當舉起雙手遮擋，夏娃低頭縮起身子。畫家用一棵樹隔開前後兩個時刻。</p><p class="art-en" lang="en">Adam and Eve appear twice. On the left, they reach up toward the tree. On the right, Adam raises his hands to shield himself, and Eve bows her head. The tree separates the two moments.</p></div>
-<div id="caravaggio" class="painting"><h3>卡拉瓦喬〈聖母子與聖安娜〉<span lang="en">Madonna and Child with Saint Anne</span></h3><figure class="portrait"><a href="gen3-caravaggio.webp" target="_blank" rel="noopener" aria-label="放大卡拉瓦喬〈聖母子與聖安娜〉"><img width="697" height="923" src="gen3-caravaggio.webp" alt="馬利亞扶著幼年耶穌，兩人的腳疊在一起踏住蛇頭，聖安娜在右邊注視。"></a><figcaption>卡拉瓦喬，17 世紀初。義大利羅馬博爾蓋塞美術館。　<a href="gen3-caravaggio.webp" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:CaravaggioSerpent.jpg">圖源</a>　<a href="https://www.collezionegalleriaborghese.it/en/opere/madonna-and-child-with-saint-anne-madonna-dei-palafrenieri">館藏解說</a></figcaption></figure><p>順著三人的視線往下看，幼年耶穌的小腳疊在馬利亞的腳上，一同踏住蛇頭。卡拉瓦喬把基督徒讀創世記 3:15 時所想到的得勝畫了出來。福音書沒有記載耶穌童年曾發生這件事。</p><p class="art-en" lang="en">Look at the feet of Mary and the child. Jesus places his foot on his mother’s as they press down on the serpent’s head. Caravaggio uses this image to show how Christians have read the promise in Genesis 3:15.</p></div></section><nav class="row"><a href="#/books/1/2">← 創世記第 2 章</a><a href="#/books/1/3/verses">回到創世記 3:15 ↑</a><a href="#/books/1/4">創世記第 4 章 →</a></nav></article></template>
+<div id="caravaggio" class="painting"><h3>卡拉瓦喬〈聖母子與聖安娜〉<span lang="en">Madonna and Child with Saint Anne</span></h3><figure class="portrait"><a href="gen3-caravaggio.webp" target="_blank" rel="noopener" aria-label="放大卡拉瓦喬〈聖母子與聖安娜〉"><img width="697" height="923" src="gen3-caravaggio.webp" alt="馬利亞扶著幼年耶穌，兩人的腳疊在一起踏住蛇頭，聖安娜在右邊注視。"></a><figcaption>卡拉瓦喬，17 世紀初。義大利羅馬博爾蓋塞美術館。　<a href="gen3-caravaggio.webp" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:CaravaggioSerpent.jpg">圖源</a>　<a href="https://www.collezionegalleriaborghese.it/en/opere/madonna-and-child-with-saint-anne-madonna-dei-palafrenieri">館藏解說</a></figcaption></figure><p>順著三人的視線往下看，幼年耶穌的小腳疊在馬利亞的腳上，一同踏住蛇頭。卡拉瓦喬把基督徒讀創世記 3:15 時所想到的得勝畫了出來。福音書沒有記載耶穌童年曾發生這件事。</p><p class="art-en" lang="en">Look at the feet of Mary and the child. Jesus places his foot on his mother’s as they press down on the serpent’s head. Caravaggio uses this image to show how Christians have read the promise in Genesis 3:15.</p></div></section><a href="#/books/1/3/verses">回到創世記 3:15 ↑</a></article></template>
 <template id="gen2"><article class="reading eden">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 2 章
 <h1>創世記 第 2 章</h1>
@@ -684,8 +700,8 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <p lang="en">God sees that it is not good for the man to be alone. He puts the man into a deep sleep, takes one of his ribs, and makes a woman from it. When God brings her to him, the man calls her “bone of my bones and flesh of my flesh.”</p>
 <h3>單字與片語</h3><table><thead><tr><th>英文</th><th>中文</th></tr></thead><tbody><tr><td lang="en">water the garden</td><td>澆灌園子</td></tr><tr><td lang="en">divide into four branches</td><td>分成四道支流</td></tr><tr><td lang="en">the dust of the ground</td><td>地上的塵土</td></tr><tr><td lang="en">breathe life into</td><td>將生命的氣息吹入</td></tr><tr><td lang="en">take care of</td><td>照料、看顧</td></tr><tr><td lang="en">a deep sleep</td><td>沉睡</td></tr><tr><td lang="en">a rib</td><td>一根肋骨</td></tr><tr><td lang="en">bone of my bones</td><td>我骨中的骨</td></tr></tbody></table></section>
 <p class="eden-source">延伸閱讀　<a href="https://bible.usccb.org/bible/genesis/2">創世記第二章與經文註釋</a>　<a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html">梵蒂岡博物館的畫作解說</a></p>
-<nav class="row"><a href="#/books/1/1">← 創世記第 1 章</a><a href="#/books/1/2/rivers">回到四河圖 ↑</a><a href="#/books/1/3">創世記第 3 章 →</a></nav></article></template>
-<template id="book1"><article class="reading"><a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a><h1>創世記 第 1 章</h1><p>「起初，神創造天地。」（1:1）</p><nav class="jump" style="gap:8px 18px"><a href="#/books/1/1/music">海頓《創世紀》</a><a href="#/books/1/1/english">英文短文與單字表 ↓</a><a href="#/books/1/1/mission">跨文化宣教與安息日 ↓</a><a href="#/books/1/1/art">章末名畫 ↓</a><a href="#/books/1/2">第 2 章 →</a></nav><figure style="margin-top:20px"><span class="plate top"><img src="readings.svg" alt="水面、天空、飛鳥與陸地上的動物"></span><figcaption>水面、天空、飛鳥與陸地上的動物。情境插畫。</figcaption></figure>
+<a href="#/books/1/2/rivers">回到四河圖 ↑</a></article></template>
+<template id="book1"><article class="reading"><a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a><h1>創世記 第 1 章</h1><p>「起初，神創造天地。」（1:1）</p><nav class="jump" style="gap:8px 18px"><a href="#/books/1/1/music">海頓《創世紀》</a><a href="#/books/1/1/english">英文短文與單字表 ↓</a><a href="#/books/1/1/mission">跨文化宣教與安息日 ↓</a><a href="#/books/1/1/art">章末名畫 ↓</a></nav><figure style="margin-top:20px"><span class="plate top"><img src="readings.svg" alt="水面、天空、飛鳥與陸地上的動物"></span><figcaption>水面、天空、飛鳥與陸地上的動物。情境插畫。</figcaption></figure>
 <p><b>1:1–25</b>　「神說」在這一章反覆出現。神說要有光，就有了光。祂使旱地露出，讓地長出各樣植物，又造了日月星辰、水中的魚、空中的鳥和地上的動物。</p>
 <p><b>1:26–30</b>　寫到人的時候，經文特別說，神照著自己的形像造男造女。神賜福給他們，也把管理地上各樣活物的責任交給他們。</p>
 <p><b>1:31</b>　前面幾次說「神看著是好的」。到了第六日，神看著所造的「一切」，經文多了一個「甚」字，說「都甚好」。</p>
@@ -788,7 +804,7 @@ header.home+main .welcome,header.home+main #topics{margin-inline:auto}
 <p class="art-note">延伸閱讀　<a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali.html">梵蒂岡博物館的天頂畫導覽</a>　<a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-degli-astri-e-delle-piante.html">創造日月與植物</a></p>
 <div class="art-words"><h3>介紹畫作常用的英文</h3><table><tr><th>英文</th><th>中文</th></tr><tr><td lang="en">in the same painting</td><td>在同一幅畫中</td></tr><tr><td lang="en">on the left / on the right</td><td>在左邊／在右邊</td></tr><tr><td lang="en">reach toward</td><td>伸手朝向</td></tr><tr><td lang="en">point to</td><td>指向</td></tr><tr><td lang="en">focus on</td><td>把焦點放在</td></tr><tr><td lang="en">in the same direction</td><td>朝同一個方向</td></tr></table></div><nav><a href="#/books/1/1/art">回到畫作目錄 ↑</a><a href="#/books/1/1">回到第一章開頭 ↑</a></nav></section>
 
-<a href="#/books/1/2">下一章　伊甸園的四條河與創造亞當、夏娃 →</a></article></template><template id="card42"><div><a href="#/books/42/1"><span class="plate bottom"><img src="readings.svg" alt="古代文士以蘆葦筆在紙草卷上書寫，背景取材自地中海港口"></span><h2>路加福音 第 1 章</h2></a><p>大希律在位時，撒迦利亞輪到在聖殿供職。從亞比雅班的香壇，到加利利的拿撒勒，路加交替敘述兩個家庭的故事。</p><a class="go" href="#/books/42/1">閱讀全文 →</a><a class="englink" href="#/books/42/1/english">英文短文與單字表</a></div></template>
+</article></template><template id="card42"><div><a href="#/books/42/1"><span class="plate bottom"><img src="readings.svg" alt="古代文士以蘆葦筆在紙草卷上書寫，背景取材自地中海港口"></span><h2>路加福音 第 1 章</h2></a><p>大希律在位時，撒迦利亞輪到在聖殿供職。從亞比雅班的香壇，到加利利的拿撒勒，路加交替敘述兩個家庭的故事。</p><a class="go" href="#/books/42/1">閱讀全文 →</a><a class="englink" href="#/books/42/1/english">英文短文與單字表</a></div></template>
 <template id="book42"><article class="reading"><a href="#/books">書卷目錄</a>　／　<a href="#/books/42">路加福音</a><h1 class="chapter-title-cover"><a href="luke-1.jpg?v=anew" target="_blank" rel="noopener" title="放大路加福音第一章封面"><img src="luke-1.jpg?v=anew" width="1200" height="630" fetchpriority="high" alt="路加福音第一章｜Luke 1" aria-describedby="luke-cover-caption"></a></h1><p id="luke-cover-caption">古代文士以蘆葦筆在紙草卷上書寫，背景取材自地中海港口。情境插畫。</p><section id="author" aria-label="路加與他的著作">
 <p>路加是一位醫生，也是保羅的同工。<strong>《路加福音》和《使徒行傳》</strong>的正文都沒有署名。早在公元第二世紀末，教父愛任紐就已在<a href="#/books/42/1/luke-sources">《反異端》</a>中指出，這兩卷書的作者是路加。</p>
 <p id="gospels">路加特別留意耶穌對窮人和受排斥之人的憐憫。第一章裡，馬利亞在〈尊主頌〉中唱到，神顧念她的卑微，也使飢餓的人得飽足。</p>
@@ -1166,7 +1182,107 @@ function showCollection(kind){
  filter()
 }
 
+// The chapter registry drives the book menu, previous/next links and continuous reading.
+const chaptersByBook=new Map()
+for(const key of Object.keys(readings)){
+ const [book,n]=key.split('/').map(Number)
+ if(!chaptersByBook.has(book))chaptersByBook.set(book,[])
+ chaptersByBook.get(book).push(n)
+}
+for(const list of chaptersByBook.values())list.sort((a,b)=>a-b)
+const chapterLabel=(book,n)=>'第 '+n+(book===19?' 篇':' 章')
+const chapterTitle=(book,n)=>names[book-1]+' '+chapterLabel(book,n)+' ｜ 重讀聖經'
+function chapterMenu(book,current){
+ const list=chaptersByBook.get(book)||[]
+ if(list.length<2)return ''
+ const links=list.map(n=>'<a href="#/books/'+book+'/'+n+'"'+(n===current?' aria-current="page"':'')+'>'+chapterLabel(book,n)+'</a>')
+ const unit=book===19?'篇':'章'
+ const hint=current?(list.includes(current+1)?'往下滑，接著讀下一'+unit:''):'選一'+unit+'開始閱讀，滑到文末可接著讀下一'+unit
+ const menu='<nav class="chapter-list" aria-label="'+names[book-1]+'選'+unit+'">'+links.join('')+(hint?'<span>'+hint+'</span>':'')+'</nav>'
+ if(list.length<=8)return menu
+ return '<details class="chapter-picker"><summary>'+(current?chapterLabel(book,current)+'　':'')+'選'+unit+'（已收錄 '+list.length+' '+unit+'）</summary>'+menu+'</details>'
+}
+function bookCards(book){
+ const list=chaptersByBook.get(book)
+ if(!list)return '<p class="line">本卷尚未收錄讀經筆記。</p>'
+ const cards={'1/2':gardenHero,'1/3':fallHero,'1/4':brothersHero,'19/1':psalmHero,'19/2':psalm2Hero,'23/1':isaHero,'23/2':peaceHero}
+ return list.map(n=>{
+  if(n===1&&document.getElementById('card'+book))return '<div class="single">'+card(book)+'</div>'
+  return cards[book+'/'+n]||'<p><a class="link" href="#/books/'+book+'/'+n+'">'+names[book-1]+' '+chapterLabel(book,n)+' →</a></p>'
+ }).join('')
+}
+function chapterTurn(book,n){
+ const prev=readings[book+'/'+(n-1)],next=readings[book+'/'+(n+1)]
+ const back=prev?'<a rel="prev" href="#/books/'+book+'/'+(n-1)+'">← '+chapterLabel(book,n-1)+'</a>':''
+ const forward=next?'<a rel="next" href="#/books/'+book+'/'+(n+1)+'">接讀'+names[book-1]+chapterLabel(book,n+1)+' →</a>':'<a href="#/books/'+book+'">'+names[book-1]+'目錄</a>'
+ return '<nav class="chapter-turn" aria-label="章末導覽">'+back+forward+'</nav>'
+}
+let stopReading=()=>{}
+function readBook(book,first){
+ const articles=[]
+ const rootPage=/^https?:$/.test(location.protocol)
+ let current=first,frame=0
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting||!entry.target.isConnected)continue
+   observer.unobserve(entry.target)
+   appendChapter(Number(entry.target.closest('article').dataset.chapter)+1)
+  }
+ },{rootMargin:'0px 0px 520px 0px'}):null
+ function appendChapter(n){
+  const key=book+'/'+n
+  const article=document.getElementById(readings[key]).content.querySelector('article').cloneNode(true)
+  article.dataset.chapter=n
+  // Section IDs such as "english" recur in successive chapters.
+  for(const el of article.querySelectorAll('[id]')){
+   if(!document.getElementById(el.id))continue
+   const id=el.id
+   el.classList.add('part-'+id)
+   el.id='ch-'+book+'-'+n+'-'+id
+   for(const ref of article.querySelectorAll('[aria-labelledby],[aria-controls],[aria-describedby],[for]')){
+    for(const attr of ['aria-labelledby','aria-controls','aria-describedby','for']){
+     if(ref.getAttribute(attr)===id)ref.setAttribute(attr,el.id)
+    }
+   }
+  }
+  article.querySelector('h1').insertAdjacentHTML('beforebegin',chapterMenu(book,n))
+  article.insertAdjacentHTML('beforeend',chapterTurn(book,n))
+  const jump=article.querySelector('nav.jump')
+  if(jump&&chapterPaths[key])addCopyButton(jump,new URL(chapterPaths[key],rootPage?siteRoot:'https://wjwang-nycu.github.io/bible-history-atlas/').href)
+  page.insertBefore(article,page.querySelector('footer'))
+  articles.push(article)
+  if(article.querySelector('#warMap'))setupMap()
+  if(article.querySelector('#zion-view'))setupZionMap()
+  if(readings[book+'/'+(n+1)])observer?.observe(article.lastElementChild)
+ }
+ // Keep the address and the share target aligned when scrolling in either direction.
+ function trackChapter(){
+  frame=0
+  if(lastRendered!==location.href)return
+  let active=first
+  for(const el of articles){
+   if(el.getBoundingClientRect().top>innerHeight*.25)break
+   active=Number(el.dataset.chapter)
+  }
+  if(active===current)return
+  current=active
+  const key=book+'/'+active
+  const path=rootPage&&chapterPaths[key]?new URL(chapterPaths[key],siteRoot):'#/books/'+key
+  history.replaceState(null,'',path)
+  lastRendered=location.href
+  document.title=chapterTitle(book,active)
+ }
+ function onScroll(){if(!frame)frame=requestAnimationFrame(trackChapter)}
+ appendChapter(first)
+ window.addEventListener('scroll',onScroll,{passive:true})
+ stopReading=()=>{
+  observer?.disconnect()
+  window.removeEventListener('scroll',onScroll)
+  cancelAnimationFrame(frame)
+ }
+}
 function render(){
+stopReading()
 let file=location.pathname.split('/').pop()
 const direct=Object.keys(chapterPaths).find(k=>chapterPaths[k]===file)
 const current=location.hash.startsWith('#/')?location.hash:(direct?'#/books/'+direct:'#/')
@@ -1183,9 +1299,9 @@ else if(route==='missions'){
  reading.querySelector('a[href="#/missions"]').remove()
  page.innerHTML='<article><h1>跨文化宣教</h1><p>這個專題為有心宣教的弟兄姊妹預備，也歡迎慕道友一起閱讀。我們從熟悉的聖經經文出發，了解不同信仰的人如何看待同一個問題，也學習聆聽彼此的想法。</p><nav class="jump"><a href="#/books/1/1">閱讀創世記第 1 章</a><a href="#/books/1/1/english">本章英文短文</a><a href="#/books/1/3/islam">創世記第 3 章｜伊斯蘭教的罪與赦免</a><a href="#/books/1/3/judaism">創世記第 3 章｜猶太教與原罪</a><a href="#/books/1/3/messiah">彌賽亞與神的兒子</a></nav>'+reading.outerHTML+'</article>'
 }
-else if(route==='books'&&readings[num+'/'+ch])page.innerHTML=document.getElementById(readings[num+'/'+ch]).innerHTML
+else if(route==='books'&&readings[num+'/'+ch])readBook(i,Number(ch))
 else if(names[i-1]){
-page.innerHTML='<a class="link" href="#/books">← 書卷目錄</a><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+(i===19?psalmHero+psalm2Hero:i===23?isaHero+peaceHero:[1,42].includes(i)?'<div class="single">'+card(i)+'</div>'+(i===1?gardenHero+fallHero+brothersHero:''):'<p class="line">本卷尚未收錄歷史地理資料。</p>')+'</section><section class="row">'+(i>1?'<a href="#/books/'+(i-1)+'">← '+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'">'+names[i]+' →</a>':'')+'</section>'
+page.innerHTML='<a class="link" href="#/books">← 書卷目錄</a><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
 }else{
 page.innerHTML=(route?'':welcome+topics+hero)+'<section id="directory"><small>BOOKS　 /　66 卷</small><h2>聖經書卷目錄</h2><div class="row"><div><button class="active">全部</button> <button>舊約 39</button> <button>新約 27</button> <button>已收錄</button></div><input aria-label="搜尋書卷" placeholder="搜尋書卷名稱"></div><div id="list"></div></section>'
 let mode=0,field=page.querySelector('input'),buttons=page.querySelectorAll('button')
@@ -1194,14 +1310,14 @@ let html=''
 buttons.forEach((b,m)=>b.classList.toggle('active',m===mode))
 groups.forEach((g,k)=>{
 let links=''
-names.forEach((n,j)=>{let a=j+1;if(a>(ends[k-1]||0)&&a<=ends[k]&&[true,a<=39,a>39,[1,19,23,42].includes(a)][mode]&&n.includes(field.value.trim()))links+='<a href="#/books/'+a+'"><small>'+String(a).padStart(2,'0')+'</small>'+n+([1,19,23,42].includes(a)?'<b>●</b>':'')+'</a>'})
+names.forEach((n,j)=>{let a=j+1;if(a>(ends[k-1]||0)&&a<=ends[k]&&[true,a<=39,a>39,chaptersByBook.has(a)][mode]&&n.includes(field.value.trim()))links+='<a href="#/books/'+a+'"><small>'+String(a).padStart(2,'0')+'</small>'+n+(chaptersByBook.has(a)?'<b>●</b>':'')+'</a>'})
 if(links)html+='<div class="group"><h3>'+(k<5?'舊約':'新約')+'　／　'+g+'</h3><div class="grid">'+links+'</div></div>'
 })
 page.querySelector('#list').innerHTML=html||'<p>查無符合的書卷，請改用其他書名或切換至全部。</p>'}
 field.oninput=filter;buttons.forEach((b,m)=>b.onclick=()=>{mode=m;field.value='';filter()});filter()
 }
 page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/">重讀聖經 首頁</a></footer>')
-document.title=!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':(names[i-1]?names[i-1]+(ch==='1'?(i===19?' 第 1 篇':' 第 1 章'):i===19&&ch==='2'?' 第 2 篇':i===1&&ch==='4'?' 第 4 章':i===1&&ch==='3'?' 第 3 章':[1,23].includes(i)&&ch==='2'?' 第 2 章':'')+' ｜ ':'')+'重讀聖經'
+document.title=!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
 const name=route==='books'&&chapterPaths[num+'/'+ch]
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
 if(rootPage && (name||direct)){
@@ -1210,9 +1326,6 @@ if(rootPage && (name||direct)){
  if(clean.href!==location.href)history.replaceState(null,'',clean.href)
 }
 lastRendered=location.href
-if(name&&page.querySelector('article nav.jump'))addCopyButton(page.querySelector('article nav.jump'),new URL(name,rootPage?siteRoot:'https://wjwang-nycu.github.io/bible-history-atlas/').href)
-setupMap()
-setupZionMap()
 const jump=location.hash.split('/')[4];if(i===1&&jump==='mission'&&document.getElementById('mission')){const block=document.getElementById('mission');block.scrollIntoView()}
 else if(i===1&&ch==='1'&&['art','light','land','sun','animals','human','manuscript','sabbath','jesus-sabbath','islam'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='4'&&['field','east','places','augustine','tree','enosh','art','rubens','dore'].includes(jump))document.getElementById(jump).scrollIntoView()
