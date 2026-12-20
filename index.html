@@ -339,31 +339,21 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 .reading .book-opening summary{cursor:pointer;color:#714528;line-height:1.8;font-size:1.04rem}
 .reading .book-opening p{font-size:1rem;margin:10px 0 0}
 .genesis-opening .continue-creation{display:inline-block;margin:0 0 16px}
-.ark6 [id]{scroll-margin-top:16px}
-.ark6 .ark-ref{color:#535f56;font-size:.9em}
-.ark6 blockquote div[lang=en],.ark6 .art-en{font:1.14rem/1.65 Georgia,serif;margin-top:9px}
-.ark6 .ark-drawing svg{display:block;width:100%;height:auto}
-.ark6 .ark-extra{border-block:1px solid #c7b99e;padding:13px 0;margin-block:24px}
-.ark6 .ark-extra summary{cursor:pointer;font-size:1.06em;color:#794226;font-weight:600}
-.ark6 .ark-lab{margin:25px auto;padding:clamp(14px,4vw,30px);background:#f4edde;border-top:3px solid #886641}
-.ark6 .ark-lab h3{margin:0 0 10px}
-.ark6 .ark-lab p{margin:.7em 0 1em}
-.ark6 .ark-lab label{display:block;font-weight:bold;margin-top:1.15em}
-.ark6 .ark-lab input{display:block;width:100%;min-width:0;box-sizing:border-box;accent-color:#235648;margin:6px 0 10px}
-.ark6 .ark-lab input[type=number]{border:1px solid #aa987c;color:#20463c;background:#fffcf4;padding:8px 11px;font:20px/1.4 system-ui;border-radius:3px}
-.ark6 .ark-lab input[type=range]{height:32px;padding:0;border:0;background:none;cursor:pointer}
-.ark6 .ark-presets{display:flex;gap:7px;flex-wrap:wrap}
-.ark6 .ark-lab button{color:#285046;background:#fffaf0;border:1px solid #aaa18a;padding:7px 12px;line-height:1.5;min-height:40px;font-size:16px;border-radius:4px}
-.ark6 .ark-lab button:hover,.ark6 .ark-lab button[aria-pressed=true]{color:#fff;background:#285046}
-.ark6 .ark-bar{height:18px;background:#b67a48}.ark6 .ark-bar div{height:100%;background:#286257;width:60%}
-.ark6 .ark-legend{display:flex;justify-content:space-between;font-size:15px;margin-top:4px;color:#205247}
-.ark6 .ark-legend span+span{color:#854a26}.ark6 .ark-answer{font-size:1.08em;font-weight:600}
-.ark6 .ark-lab .ark-ref{margin-bottom:0}.ark6 .painting h3 span{display:block;font:1.13rem/1.5 Georgia,serif;margin-top:.35em}
-.ark6 #ark-bedford figure{max-width:385px}.ark6 table{table-layout:fixed;overflow-wrap:anywhere}
-.ark6 .score-note a{white-space:normal;overflow-wrap:anywhere}
-@media(max-width:480px){.ark6 .ark-lab button{padding:6px 8px;font-size:15px}.ark6 .ark-presets{gap:5px}.ark6 .ark-drawing{margin-inline:-7px}}
-.ark6 .ark-example{white-space:normal;background:#f5edde;color:#664122;border:1px solid #b7976c;cursor:pointer;font-size:16px;padding:9px 12px}
-.ark6 .ark-example:hover{background:#f1dfc1}
+.faith6 [id]{scroll-margin-top:16px}
+.faith6 .faith-opening{display:grid;grid-template-columns:1fr 32%;align-items:center;background:#f2ecdf;margin-top:16px}
+.faith6 .faith-opening>div{padding:clamp(14px,3.7vw,38px)}
+.faith6 .faith-opening p{margin:0 0 12px;font-size:clamp(18px,3.25vw,26px);line-height:1.87}
+.faith6 .faith-opening a,.faith6 .faith-opening img{display:block;width:100%;height:auto}
+.faith6 .faith-ref{color:#535f56;font-size:.88em}
+.faith6 blockquote p[lang=en],.faith6 .art-en{font:1.15rem/1.65 Georgia,serif;margin:10px 0 2px}
+.faith6 table{table-layout:fixed;overflow-wrap:anywhere}
+.faith6 .painting h3 span{display:block;font:1.15rem/1.55 Georgia,serif;margin-top:.35em}
+.faith6 .painting figure{max-width:292px}
+.faith6 .painting figcaption{margin:0 auto 20px;white-space:normal}
+.faith6 .faith-latin{border-left:2px solid #a58045;padding-left:16px;font-size:1.05em;line-height:1.8}
+.faith6 .score-note a{white-space:normal;overflow-wrap:anywhere}
+.hero.ark-cover img{width:100%;height:auto;object-fit:contain;min-height:0}
+@media(max-width:480px){.faith6 .faith-opening{grid-template-columns:1fr 34%}.faith6 .faith-opening p{line-height:1.75}.faith6 .faith-opening cite{font-size:13px}}
 </style>
 <header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
@@ -747,144 +737,99 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 </details>
 <a href="#/books/18/1/verses">回到約伯記 1:21–22 ↑</a>
 </article></template>
-<template id="gen6"><article class="reading eden ark6">
+<template id="gen6"><article class="reading eden faith6">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 6 章
-<h1>挪亞造方舟</h1>
-<figure><a href="genesis-6.jpg" target="_blank" rel="noopener"><img src="genesis-6.jpg" width="1200" height="630" alt="挪亞俯身在長木上量尺寸，身後的工人把木料送上高大的方舟骨架。"></a><figcaption>挪亞量木備料。畫中的工地和工具是對造船情景的想像。AI 水彩情境插畫</figcaption></figure>
-<p>第五章的家譜裡，以諾「與神同行」。到了第六章，同樣的話用在他的曾孫挪亞身上。這一次，經文還寫下了他身邊的人怎樣生活。</p>
-<p>人漸漸多起來，耶和華看見人在地上罪惡很大，心裡所想的盡都是惡，便心中憂傷（創 6:5–6）。第 11 節和第 13 節兩次提到地上滿了「強暴」。人在心裡所想的，已經成了彼此傷害的行為。</p>
-<blockquote>唯有挪亞在耶和華眼前蒙恩。<cite>創世記 6:8　和合本</cite><div lang="en">But Noah found favor in the eyes of the Lord.</div></blockquote>
-<p>神告訴挪亞，洪水將要來到。祂應許與挪亞立約，吩咐他為一家人和各樣活物造方舟，還要儲備人和動物吃的食物。這一家共有八口，挪亞夫婦、閃、含、雅弗和三位兒婦（創 6:10、18–21）。</p>
-<blockquote>挪亞就這樣行。凡神所吩咐的，他都照樣行了。<cite>創世記 6:22　和合本</cite><div lang="en">Noah did everything God had told him to do.</div></blockquote>
-<p class="ark-ref">英文為本站意譯。<a href="https://www.biblegateway.com/passage/?search=Genesis.6&amp;version=CUVMPT" target="_blank" rel="noopener">閱讀創世記第六章全文</a></p>
-<nav class="jump" aria-label="創世記第六章導覽"><a href="#/books/1/6/ark-plan">方舟比例圖</a><a href="#/books/1/6/ark-space">動物與糧食的空間</a><a href="#/books/1/6/english">英文短文與單字</a><a href="#/books/1/6/music">詩歌與歌劇</a><a href="#/books/1/6/art">建造方舟的畫作</a></nav>
-<section id="ark-plan"><small>創世記 6:14–16</small>
-<h2>三百肘長的方舟</h2>
-<p>伸出前臂，從手肘量到中指尖，這段長度就是古人所說的「一肘」（<span lang="en">a cubit</span>）。各地各時期的肘長不盡相同，這裡用一肘約 45 公分換算。方舟長三百肘、寬五十肘、高三十肘，換成今天的單位，約<strong>長 135 公尺、寬 22.5 公尺、高 13.5 公尺</strong>。</p>
-<figure class="ark-drawing">
-<svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ark-title ark-desc">
-<title id="ark-title">挪亞方舟側面與單層平面比例圖</title>
-<desc id="ark-desc">以每肘四十五公分換算，長一百三十五公尺，寬二十二點五公尺，高十三點五公尺。側面分三層，俯視圖裡放了四座二十八公尺長的籃球場，首尾相接後還剩二十三公尺。</desc>
-<defs>
-<pattern id="ark-boards" width="36" height="7.2" patternUnits="userSpaceOnUse"><path d="M0 0H36M0 3.6H36M9 0v3.6M27 3.6v3.6" fill="none" stroke="#815934" stroke-opacity=".32" stroke-width=".6"/></pattern>
-<g id="ark-court" stroke="#f9f4e5" stroke-width="1.1" fill="none"><rect width="89.6" height="48" fill="#34695e"/><path d="M44.8 0v48M0 16.16H18.56v15.68H0M89.6 16.16H71.04v15.68H89.6"/><circle cx="44.8" cy="24" r="5.76"/><path d="M0 2.88h9a22 22 0 0 1 0 42.24H0M89.6 2.88h-9a22 22 0 0 0 0 42.24h9"/></g>
-</defs>
-<rect width="540" height="340" fill="#f5edde"/>
-<g fill="#24463e" font-family="system-ui,sans-serif" font-size="19">
-<text x="22" y="31" font-weight="bold">側面</text><text x="238" y="54" text-anchor="middle">長 135 公尺</text>
-<path d="M22 63H454M22 57v13M454 57v13M468 79v43.2M462 79h12M462 122.2h12" stroke="#805532" fill="none" stroke-width="1.5"/>
-<g transform="translate(22 79)" stroke="#79512f">
-<rect width="432" height="43.2" fill="#dcb382"/><rect width="432" height="43.2" fill="url(#ark-boards)"/>
-<path d="M0 14.4H432M0 28.8H432" stroke-width="1.4"/>
-<path d="M0 1.4H432" stroke="#fff9ed" stroke-width="1.44"/>
-<path d="M150 43.2V17h27v26.2M150 17l27 26.2M177 17l-27 26.2" fill="#95663e" stroke="#593f28" stroke-width="1.5"/>
-</g>
-<text x="503" y="95" text-anchor="middle" font-size="16">高</text><text x="503" y="115" text-anchor="middle" font-size="16">13.5 m</text>
-<path d="M185 111v24M395 94v41" stroke="#7e4729" stroke-width="1.4"/><g fill="#7e4729"><circle cx="185" cy="111" r="3"/><circle cx="395" cy="94" r="3"/></g>
-<text x="185" y="156" text-anchor="middle" font-size="17">側門示意</text><text x="395" y="156" text-anchor="middle" font-size="17">上、中、下三層</text>
-<line x1="22" y1="175" x2="518" y2="175" stroke="#cfc0a4"/>
-<text x="22" y="205" font-weight="bold">單層俯視</text><text x="454" y="205" text-anchor="end" font-size="17">每座球場 28 × 15 公尺</text>
-<rect x="22" y="220" width="432" height="72" fill="#e9d5b6" stroke="#79512f"/>
-<g transform="translate(22 232)"><use href="#ark-court"/><use href="#ark-court" x="89.6"/><use href="#ark-court" x="179.2"/><use href="#ark-court" x="268.8"/></g>
-<path d="M468 220v72M462 220h12M462 292h12M380.4 220v72" fill="none" stroke="#805532" stroke-width="1.5"/>
-<text x="503" y="251" text-anchor="middle" font-size="16">寬</text><text x="503" y="273" text-anchor="middle" font-size="16">22.5 m</text>
-<text x="201" y="320" text-anchor="middle" font-size="18">四座籃球場共長 112 公尺</text><text x="419" y="320" text-anchor="middle" font-size="17">餘 23 公尺</text>
-</g></svg>
-<figcaption>兩圖使用相同比例。圖中假設船體呈長方形，三層等高。側門位置、大小及分層高度均為示意。球場用來比對長度，沒有計入場外緩衝區。</figcaption></figure>
-<h3>木料、隔間和防水</h3>
-<p>第 14 節指定用「歌斐木」，但這個名稱指哪一種樹，今天仍無法確定。經文吩咐挪亞把內部分成一間一間，裡外都要塗抹防水材料。《和合本》譯作「松香」，英文譯本常用 <i lang="en">pitch</i>。</p>
-<p>第 16 節寫明側面開門，內部分上、中、下三層。《和合本》把上方的構造譯作「透光處，高一肘」，另有譯本理解為屋頂下的開口。經文沒有留下船底的曲線、木樑的接法、每間的大小或完整施工圖。</p>
-<details class="ark-extra"><summary>從木工的角度看一艘 135 公尺長的船</summary>
-<p>把幾根短木樑接成一根長樑，再把重物放在接縫附近，接頭就要承受很大的力量。船在水面上，波浪有時托住中段，有時托住兩端，船身彎曲的方向也會改變。木樑之間如何接合、板縫受力後如何維持水密，都會影響船體能否承受風浪。</p>
-<p>試讀第 14–16 節，能找到材料、比例和防水的指示，卻找不到木材強度、接合方式和載重資料。因此，今天畫出的方舟都包含設計者自己的推想。</p><p class="ark-ref"><a href="https://usna.edu/NAOE/_files/documents/Courses/EN400/02.06%20Chapter%206.pdf#page=8" target="_blank" rel="noopener">美國海軍官校講義〈波浪中的船體受力圖〉（PDF）</a></p></details>
-<p class="ark-ref">資料　<a href="https://bible.usccb.org/bible/genesis/6" target="_blank" rel="noopener">歌斐木與肘長</a>　·　<a href="https://www.biblegateway.com/passage/?search=Genesis%206%3A15-17&amp;version=NET" target="_blank" rel="noopener">NET 譯註</a>　·　<a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf#page=6" target="_blank" rel="noopener">國際籃球總會球場規格</a></p>
+<h1>挪亞的信心</h1>
+<div class="faith-opening" id="ark-faith">
+<div><p>挪亞因著信，既蒙神指示他未見的事，動了敬畏的心，預備了一隻方舟，使他全家得救。</p><cite>希伯來書 11:7 上半節</cite></div>
+<a href="#/books/1/6/art" aria-label="欣賞提索的《神向挪亞顯現》"><img src="noah-tissot.jpg" width="292" height="600" alt="提索筆下的挪亞背向觀者，獨自站在光中。"></a>
+</div>
+<p class="faith-ref">詹姆斯・提索〈神向挪亞顯現〉　<a href="#/books/1/6/art">欣賞全畫與解說 ↓</a></p>
+<p>第六章結束時，挪亞已經照著神的吩咐做了。翻到第七章，才讀到洪水來臨。</p>
+<p>耶穌後來提起挪亞的日子，說人們照常吃喝、嫁娶，直到挪亞進方舟的那一天（路 17:26–27）。在別人忙著籌備婚事、張羅飯食的日子裡，挪亞也在為家人做預備。他所預備的，卻是一隻方舟。</p>
+<nav class="jump" aria-label="創世記第六章導覽"><a href="#/books/1/6/noah-word">神的話與挪亞的回應</a><a href="#/books/1/6/noah-readers">金口約翰與加爾文</a><a href="#/books/1/6/english">英文短文與單字</a><a href="#/books/1/6/music">中英文詩歌</a><a href="#/books/1/6/noah-oratorio">巴洛克清唱劇</a><a href="#/books/1/6/art">提索的畫</a></nav>
+<section id="noah-word">
+<small>創世記 6:5–22</small>
+<h2>挪亞與神同行</h2>
+<p>上一章的家譜裡，以諾與神同行。這一章，同樣的話用在他的曾孫挪亞身上。挪亞所處的世代，人在地上罪惡很大，心裡終日所想的盡都是惡。神看見地上滿了強暴，心中憂傷。</p>
+<blockquote>唯有挪亞在耶和華眼前蒙恩。<cite>創世記 6:8</cite></blockquote>
+<p>神告訴挪亞，祂要使洪水臨到地上。緊接著，神又對他說，「我卻要與你立約」（6:18）。神提到挪亞的妻子、兒子和兒婦，也吩咐他帶各樣活物進方舟，保全牠們的生命。</p>
+<p>神吩咐他造的方舟長三百肘，有上、中、下三層。從備木、分隔艙房，到為家人和動物儲糧，這樣大的工程需要長久投入。這一章沒有記下挪亞說過一句話，記下的是他聽完之後所做的事。</p>
+<blockquote>挪亞就這樣行。凡神所吩咐的，他都照樣行了。<cite>創世記 6:22</cite><p lang="en">Noah did exactly as God had told him to do.</p></blockquote>
+<h3>「他未見的事」</h3>
+<p>《創世記》寫下挪亞怎樣行，《希伯來書》則用「因著信」三個字，說明他為何這樣行。洪水還沒有來，挪亞已經相信神給他的警告，也相信神要保全他一家的應許。</p>
+<blockquote>挪亞因著信，既蒙神指示他未見的事，動了敬畏的心，預備了一隻方舟，使他全家得救；因此就定了那世代的罪，自己也承受了那從信而來的義。<cite>希伯來書 11:7</cite>
+<p lang="en">By faith Noah took God’s warning to heart, even though he had not yet seen what God had told him about. In reverence for God, he built an ark to save his family. His faith showed that the world was in the wrong, and he became an heir to the righteousness that comes through faith.</p></blockquote>
+<p class="faith-ref">中文經文採《和合本》，英文為本站意譯。<br><a href="https://www.biblegateway.com/passage/?search=Genesis.6&amp;version=CUVMPT" target="_blank" rel="noopener">創世記第六章</a>　·　<a href="https://www.biblegateway.com/passage/?search=Luke.17.26-27&amp;version=CUVMPT" target="_blank" rel="noopener">路加福音 17:26–27</a>　·　<a href="https://www.biblegateway.com/passage/?search=Hebrews.11.1-7&amp;version=CUVMPT" target="_blank" rel="noopener">希伯來書 11:1–7</a></p>
 </section>
-<section id="ark-space"><small>創世記 6:19–21　·　7:2–3</small>
-<h2>動物、糧食與人共用的空間</h2>
-<p>如果三層地板都是完整的長方形，每層有 135 × 22.5 ＝ 3,037.5 平方公尺。三層合計約 <strong>9,113 平方公尺</strong>，相當於將近 22 座籃球場的面積。單看長度只能排進四座，這裡把球場兩側的空間和另外兩層都算進來了。</p>
-<p>第 21 節提到一項容易漏算的工作。挪亞得把全家和各種動物吃的食物收集起來，存在船上。就算把一層全用來放糧食，其餘兩層也得留出人能走過去餵食、清理的通道。</p>
-<div class="ark-lab" id="ark-lab" data-ark-lab>
-<h3>方舟空間試算</h3>
-<p>先假設有 1,000 對動物，並把總面積的四成留給人、木構件、走道、糧食和用水。可以改變這兩個假設，看看每對動物平均分到多少面積。</p>
-<label for="ark-pairs">假設的動物對數</label>
-<input id="ark-pairs" type="number" inputmode="numeric" min="1" max="10000000" step="1" value="1000">
-<div class="ark-presets"><button type="button" data-pairs="500">500 對</button><button type="button" data-pairs="1000">1,000 對</button><button type="button" data-pairs="5000">5,000 對</button></div>
-<label for="ark-reserve">其他用途預留 <output for="ark-reserve" data-ratio>40%</output></label>
-<input id="ark-reserve" type="range" min="0" max="90" step="5" value="40">
-<div class="ark-bar" aria-hidden="true"><div data-bar></div></div>
-<div class="ark-legend"><span>動物使用</span><span>其他用途</span></div>
-<p class="ark-answer" aria-live="polite" aria-atomic="true" data-answer></p>
-<button type="button" data-reset>恢復初始設定</button>
-<p class="ark-ref">計算方式為 9,112.5 平方公尺 × 動物使用比例 ÷ 動物對數。每對都按相同面積分配，沒有考慮物種、體型和多層籠架。預設數字只供試算。</p></div>
-<h3>「各從其類」與今天的物種</h3>
-<p>第六章提到飛鳥、牲畜和地上爬行的動物，沒有列出一份逐種點名的清單。到了第七章，《和合本》記載潔淨的畜類和飛鳥各帶七公七母，不潔淨的畜類帶一公一母。把所有動物一律算成每種一對，會漏掉這個分別。</p>
-<p>拿鳥類來看。2025 年版全球鳥類名錄 AviList 收錄 11,131 種鳥。若暫時把每個現代物種都當作經文的一「類」，每種帶七對，光是鳥就有 <strong>77,917 對</strong>。即使三層地板全給鳥類，每對平均也只有約 0.12 平方公尺。鴕鳥和麻雀顯然不能用同一個數字安排。</p>
-<button class="ark-example" type="button" data-birds>把鳥類的假設帶入試算 ↑</button>
-<p>這個例子顯示，若按今天全球的陸生動物物種逐種計算，要在船上長期容納、餵養和照料牠們，會遇到很大的困難。<strong>經文沒有把「類」定義為現代生物學的「種」，也沒有提供足以算出實際載運量的資料。</strong></p>
-<details class="ark-extra"><summary>基督徒對方舟動物數量的不同看法</summary>
-<p>主張全球洪水的 Answers in Genesis 把「類」理解為能涵蓋多個現代物種的群體，認為大致相當於現代分類學中的「科」。這樣估出的動物數會少很多。讀這類估算時，要留意作者怎樣劃分一「類」。</p>
-<p>另一個基督徒團體 BioLogos 從文學角度讀洪水敘事，認為「全地」和所有活物的描寫帶有誇張的修辭，用來表達審判與保全生命的廣度。</p>
-<p class="ark-ref"><a href="https://answersingenesis.org/media/audio/answers-with-ken-ham/volume-160/how-many-animals-were-on-ark/" target="_blank" rel="noopener">Answers in Genesis 的估算</a>　·　<a href="https://biologos.org/common-questions/how-should-we-interpret-the-genesis-flood-account" target="_blank" rel="noopener">BioLogos 的解讀</a></p></details>
-<p class="ark-ref"><a href="https://www.biblegateway.com/passage/?search=Genesis.7.1-7.5&amp;version=CUVMPT" target="_blank" rel="noopener">創世記 7:1–5</a>　·　<a href="https://www.avilist.org/avilist-paper/" target="_blank" rel="noopener">AviList 2025 年版鳥類名錄說明</a></p>
-</section>
-<section id="ark-faith"><small>創世記 6:22　·　希伯來書 11:7</small>
-<h2>洪水還沒有來的時候</h2>
-<p>《創世記》第六章結束時，讀者已經知道方舟有多長、門開在哪裡，卻還沒有讀到第一滴雨。到了第七章，雨才落下。</p>
-<p>《希伯來書》11:7 回顧這段往事，把挪亞列在信心的見證人當中。挪亞聽到警告時，洪水還是他沒有看見的事。他對神的信任，從那時就表現在一件件具體的工作上，從預備木料、分隔艙房，到為一家人和動物儲糧。</p>
+<section id="noah-readers">
+<small>歷代講章與聖經註釋　·　希伯來書 11:7</small>
+<h2>從聽見警告到洪水來臨</h2>
+<h3>金口約翰筆下的晴空</h3>
+<p>四世紀末，約翰曾任君士坦丁堡的主教。他以講道聞名，後人稱他為「金口約翰」（John Chrysostom）。在《希伯來書》第 23 篇講道中，他把「未見的事」講得很具體。他請聽眾想像，天空晴朗，天色看不出變化，周圍的人照常嫁娶。就在這樣的日子裡，挪亞聽見神的警告，心生敬畏，預備方舟。</p>
+<p>晴朗的天空是金口約翰講道時描繪的情景。《創世記》沒有記載挪亞接到吩咐那天的天氣。</p>
+<p class="faith-ref"><a href="https://www.newadvent.org/fathers/240223.htm" target="_blank" rel="noopener">金口約翰《希伯來書講道》第 23 篇，第 1 段（英譯）</a></p>
+<h3>加爾文談漫長的等待</h3>
+<p>十六世紀宗教改革家約翰・加爾文（John Calvin，1509–1564）在《希伯來書註釋》中，留意到時間對人的影響。人初聽警告時或許會警醒，日子久了，若事情遲遲沒有發生，周圍的人也毫不在意，起初的警覺就容易消退。</p>
+<p>加爾文尤其看重挪亞在等待中仍然肯付出辛勞。他相信神會照所說的行，甚至在那封閉如墳墓的方舟裡，仍然相信自己會得著生命。</p>
+<p class="faith-ref"><a href="https://ccel.org/ccel/calvin/calcom44/calcom44.xvii.iv.html" target="_blank" rel="noopener">加爾文《希伯來書註釋》11:7（英譯）</a></p>
 </section>
 <section id="english"><small>READING IN ENGLISH　·　GENESIS 6</small>
-<h2>用英文介紹挪亞和方舟</h2>
-<h3 lang="en">Noah and the world around him</h3>
-<p lang="en">Noah lived at a time when the earth was full of violence. God saw how people treated one another, and it grieved him. Noah found favor with God. Like his great-grandfather Enoch, he walked with God.</p>
-<p lang="en">God told Noah that a flood was coming. He promised to make a covenant with Noah and told him to build an ark to keep his family and the animals alive. Noah also had to gather enough food for everyone on board. Hebrews 11:7 describes this as an act of faith. Noah began to build before he could see the flood.</p>
-<h3 lang="en">How big the ark was</h3>
-<p lang="en">Imagine standing at one end of a basketball court. Now picture four courts laid end to end. The ark would still be about 23 meters longer. It had three decks, a door in the side and separate compartments inside.</p>
-<p lang="en">The Bible gives us the dimensions of the ark, but it leaves out many details a shipbuilder would need. To work out how many animals could live on board, we would need to know their size, how much food they ate and how long the supplies had to last.</p>
+<h2>用英文談挪亞的信心</h2>
+<h3 lang="en">Before the flood came</h3>
+<p lang="en">When Jesus spoke about the days of Noah, he mentioned ordinary things. People were eating, drinking and getting married. Life went on as usual. Yet Noah was getting ready for a flood he had never seen.</p>
+<p lang="en">God had warned Noah about the flood and promised to make a covenant with him. Noah took God at his word. He began to build an ark and gathered food for his family and the animals.</p>
+<p lang="en">Building the ark took time. Each day Noah had to decide what to do with the day ahead of him. Hebrews tells us what kept him going. He trusted the God who had spoken to him.</p>
 <h3>單字與常用說法</h3>
 <table><thead><tr><th scope="col">English</th><th scope="col">中文</th></tr></thead><tbody>
-<tr><td lang="en">violence</td><td>暴力，經文譯為「強暴」</td></tr>
-<tr><td lang="en">it grieved him</td><td>這使他心裡憂傷</td></tr>
-<tr><td lang="en">find favor with God</td><td>在神面前蒙恩</td></tr>
-<tr><td lang="en">walk with God</td><td>與神同行</td></tr>
+<tr><td lang="en">life went on as usual</td><td>日子照常過</td></tr>
+<tr><td lang="en">warn someone about something</td><td>預先提醒某人有危險</td></tr>
+<tr><td lang="en">take a warning to heart</td><td>把警告放在心上</td></tr>
+<tr><td lang="en">take God at his word</td><td>相信神會照祂所說的行</td></tr>
 <tr><td lang="en">make a covenant with</td><td>與……立約</td></tr>
-<tr><td lang="en">an act of faith</td><td>出於信心的行動</td></tr>
-<tr><td lang="en">Noah’s ark</td><td>挪亞方舟</td></tr>
-<tr><td lang="en">lay end to end</td><td>首尾相接地排列</td></tr>
-<tr><td lang="en">dimensions</td><td>尺寸，這裡指長、寬、高</td></tr>
-<tr><td lang="en">a deck / a compartment</td><td>一層甲板／一個隔間</td></tr>
-<tr><td lang="en">on board</td><td>在船上</td></tr>
-<tr><td lang="en">work out how many</td><td>算出有多少</td></tr>
-<tr><td lang="en">supplies</td><td>糧食、飲水等補給品</td></tr>
-</tbody></table></section>
-<section id="music"><small>創世記 6:14–22</small><h2>中英文詩歌</h2>
-<div id="ark-zh" data-hymn="zh" data-credit="CGN 中文台"><h3><strong>挪亞方舟</strong></h3>
-<p>CGN 中文台的兒童詩歌用整齊的節奏唱出一天又一天造船的情景。歌裡唱到旁人嘲笑挪亞，這是創作者加進去的情節。第六章沒有記下旁人的反應，只在結尾交代挪亞照神吩咐的去做。</p>
-<a href="https://www.youtube.com/watch?v=8rdcRs0kvWU" target="_blank" rel="noopener">▶ 聽中文兒童詩歌</a></div>
-<div id="ark-en" data-hymn="en" data-credit="Cedarmont Kids"><h3><strong lang="en">Rise and Shine (Arky, Arky)</strong></h3>
-<p>Cedarmont Kids 演唱的英文兒歌從洪水的警告唱起，一路唱到動物上船。歌名裡的 <i lang="en">arky</i> 把 <i lang="en">ark</i> 唱得俏皮，平常介紹這個故事時用 <i lang="en">Noah’s ark</i> 就可以了。</p>
-<a href="https://www.youtube.com/watch?v=56QWeYtHW0k" target="_blank" rel="noopener">▶ 聽英文兒童詩歌</a></div>
-<p class="ark-ref"><a href="#/hymns">瀏覽中英文詩歌 →</a></p>
-<div class="score-note" id="ark-opera"><small>古典音樂　｜　創世記 6–9 章　·　1957–1958 年</small>
-<h3>布瑞頓《挪亞洪水》</h3><div lang="en" class="work-title">Benjamin Britten · Noye’s Fludde, Op. 59</div>
-<p>英國作曲家班傑明・布瑞頓（1913–1976）把英格蘭切斯特的中世紀聖經劇改編成歌劇。作品寫於 1957 年 10 月至 1958 年 3 月，1958 年 6 月 18 日在英國奧福德教堂首演。</p>
-<p>布瑞頓讓職業樂手、學生和當地居民一起演出，當年有八十多名孩子獲選扮演動物。開頭由說話的聲音傳達神的吩咐，接著挪亞一家動手造船。到了動物登船的場面，孩子們扮演各種動物，成群進場。洪水來臨前，樂手還用一組懸掛起來的杯子模擬雨滴聲。</p>
-<a href="https://www.youtube.com/watch?v=RqKezabmMTM" target="_blank" rel="noopener">▶ 洛杉磯歌劇院演出片段</a><br>
-<a href="https://www.youtube.com/watch?v=6902y4eC_30" target="_blank" rel="noopener">▶ Decca 錄音選段〈Noye, Noye, Take Thou Thy Company〉</a>
+<tr><td lang="en">build an ark</td><td>建造方舟</td></tr>
+<tr><td lang="en">out of reverence for God</td><td>出於對神的敬畏</td></tr>
+<tr><td lang="en">what kept him going</td><td>使他能堅持下去的原因</td></tr>
+<tr><td lang="en">righteousness by faith</td><td>從信而來的義</td></tr>
+</tbody></table>
+</section>
+<section id="music"><small>中英文詩歌　·　希伯來書 11:7</small><h2>唱出挪亞的信心</h2>
+<div id="ark-zh" data-hymn="zh" data-credit="撒冷泉音樂事工 · 李育群詞曲">
+<h3><strong>信心</strong></h3>
+<p>李育群為撒冷泉音樂事工創作的〈信心〉，開頭先唱以諾與神同行，再唱挪亞憑信造方舟。從《創世記》第五章讀到第六章，正好遇見這兩個人。到了副歌，歌詞把兩人的經歷連回《希伯來書》所說的「未見之事」。</p>
+<a href="https://www.youtube.com/watch?v=33iRR9OMmm8" target="_blank" rel="noopener">▶ 聽撒冷泉音樂事工〈信心〉</a></div>
+<div id="ark-en" data-hymn="en" data-credit="Reavo">
+<h3><strong lang="en">Noah’s Faith: Before the Rain</strong></h3>
+<p>〈挪亞的信心：雨還沒下的時候〉是 Reavo 以《希伯來書》11:7 為靈感的作品。歌名把時間停在第一滴雨落下之前。可以一邊聽，一邊想起金口約翰講道中那片晴朗的天空。</p>
+<a href="https://www.youtube.com/watch?v=dKyb6NC3oEs" target="_blank" rel="noopener">▶ 聽 Reavo 的英文詩歌</a></div>
+<p class="faith-ref"><a href="#/hymns">瀏覽其他中英文詩歌 →</a></p></section>
+<section><h2>古典音樂裡的呼喚與回答</h2>
+<div class="score-note" id="noah-oratorio"><small>古典音樂　｜　創世記 6:13–18　·　十七世紀</small>
+<h3>卡里西米《大洪水》</h3><div class="work-title" lang="en">Giacomo Carissimi · Diluvium universale</div>
+<p>義大利巴洛克作曲家賈科莫・卡里西米（1605–1674）把洪水的故事寫成拉丁文清唱劇。《創世記》第六章記下神對挪亞說的話，清唱劇還為挪亞寫了答詞。</p>
+<p>在第二段〈挪亞，挪亞，你在哪裡？〉中，神兩次叫他的名字。挪亞答道，「主啊，我在這裡。」當神吩咐他留心聽，挪亞又唱出下面這句話。</p>
+<p class="faith-latin"><i lang="la">Loquere, Domine, quia audit servus tuus.</i><br>主啊，請說，祢的僕人正在聽。</p>
+<p>這句答詞讓人想起撒母耳記上 3:9–10。聽到這裡，可以留意挪亞的聲音怎樣從回應呼喚，轉為聆聽神的吩咐。</p>
+<a href="https://music.apple.com/tw/song/diluvium-universale-noe-noe-ubi-es/700319063" target="_blank" rel="noopener">▶ Apple Music 聆聽〈Noe, Noe, ubi es?〉</a>
+<p class="faith-ref">Flavio Colusso 指揮。完整播放可能需訂閱。<a href="https://www.brilliantclassics.com/media/445937/94491-Carissimi-Complete-Oratorios-Sung-Texts-Additional-Notes.pdf#page=10" target="_blank" rel="noopener">唱片公司拉丁文與英文歌詞（PDF）</a></p>
 </div>
-<p class="ark-ref"><a href="https://www.brittenpearsarts.org/music/noyes-fludde" target="_blank" rel="noopener">Britten Pears Arts 作品導讀</a>　·　<a href="#/classical">瀏覽古典音樂 →</a></p></section>
-<section id="art"><h2>畫家筆下的造船工地</h2>
-<div class="painting" id="ark-bedford"><small>創世記 6:14–16　·　約 1423 年</small>
-<h3>貝德福德大師〈建造方舟〉<span lang="en">Bedford Master · Building of the Ark</span></h3>
-<figure><a href="g6-bedford.jpg" target="_blank" rel="noopener"><img src="g6-bedford.jpg" loading="lazy" width="385" height="567" alt="彩繪手抄本中，三層木架像一棟打開牆面的房子，工人分布在屋頂、梯子和地面上。"></a><figcaption>羊皮紙彩繪手抄本，大英圖書館藏。公共領域。<a href="https://commons.wikimedia.org/wiki/File:Building_of_the_ark_(Bedford_Master).jpg" target="_blank" rel="noopener">圖像來源</a></figcaption></figure>
-<p>十五世紀的手抄本畫家把方舟畫得像一座正在搭建的木屋。人站在地面上，抬頭就能一層一層數出橫樑。沿著梯子往上看，還能看見有人跨坐在頂端的木架上。畫家把牆面留空，讓讀者看清楚裡面的構造。</p>
-<p class="art-en" lang="en">The artist leaves the sides open so we can see all three levels. Follow the ladder up from the ground to the workers on the roof.</p></div>
-<div class="painting" id="ark-tissot"><small>創世記 6:22　·　約 1896–1902 年</small>
-<h3>詹姆斯・提索〈建造方舟〉<span lang="en">James Tissot · Building the Ark</span></h3>
-<figure><a href="g6-tissot.webp" target="_blank" rel="noopener"><img src="g6-tissot.webp" loading="lazy" width="1280" height="960" alt="提索畫中，一名工人扛著長木走上斜板，另一人從下方仰望，背後密布著支架與木樑。"></a><figcaption>詹姆斯・提索（1836–1902）　·　板上不透明水彩，紐約猶太博物館藏。公共領域。<a href="https://commons.wikimedia.org/wiki/File:Tissot_Building_the_Ark.jpg" target="_blank" rel="noopener">圖像來源</a></figcaption></figure>
-<p>法國畫家提索把觀看的位置移到工人腳下。畫中央的人肩上扛著長木，雙腳踏在一塊傾斜的窄板上。畫面只露出船身的一部分，巨大的木架一直延伸到畫框外。讀到「挪亞就這樣行」，這幅畫讓人想到，每一根木料都得有人從地面搬到高處。</p>
-<p class="art-en" lang="en">Tissot brings us close to the workers. A man balances a long timber on his shoulder as he walks up a narrow plank. We see only part of the ark, yet we get a sense of its size.</p></div>
+<div class="score-note" id="ark-opera"><small>古典音樂　｜　創世記 6–9 章　·　1957–1958 年</small>
+<h3>布瑞頓《挪亞洪水》</h3><div class="work-title" lang="en">Benjamin Britten · Noye’s Fludde, Op. 59</div>
+<p>英國作曲家布瑞頓（1913–1976）把中世紀的切斯特聖經劇改編成歌劇，1958 年在英國奧福德教堂首演。舞台上，神的吩咐由演員用說話的聲音傳達，挪亞則用歌聲回應。全劇從神的警告演到洪水過後的彩虹。</p>
+<a href="https://www.youtube.com/watch?v=RqKezabmMTM" target="_blank" rel="noopener">▶ YouTube 欣賞洛杉磯歌劇院演出片段</a>
+<p class="faith-ref"><a href="https://www.brittenpearsarts.org/music/noyes-fludde" target="_blank" rel="noopener">Britten Pears Arts 作品導讀</a></p>
+</div>
+<a href="#/classical">瀏覽古典音樂 →</a></section>
+<section id="art"><h2>提索筆下的挪亞</h2>
+<div class="painting" id="ark-tissot"><small>創世記 6:13　·　約 1896–1902 年</small>
+<h3>神向挪亞顯現<span lang="en">God Appears to Noah</span></h3>
+<figure><a href="noah-tissot.jpg" target="_blank" rel="noopener"><img src="noah-tissot.jpg" width="292" height="600" alt="提索筆下，一道亮光從上方灑下，挪亞背向觀者，左手遮在額前，右手舉起。"></a>
+<figcaption>詹姆斯・提索（James Tissot，1836–1902）　·　板上不透明水彩，紐約猶太博物館藏，X1952-77。<a href="https://collections.thejewishmuseum.org/collection/26673-god-appears-to-noah-apparition-de-dieu-a-noe" target="_blank" rel="noopener">館藏原作</a>　·　<a href="https://commons.wikimedia.org/wiki/File:Tissot_God_Appears_to_Noah.jpg" target="_blank" rel="noopener">公共領域圖像</a></figcaption></figure>
+<p>法國畫家提索為《舊約》畫過許多插圖。這一幅畫得很窄，觀者彷彿就站在挪亞身後。他抬起一隻手遮在額前，另一隻手掌朝向亮光。從他的腳邊往上看，四周的顏色愈來愈淡，到了畫面上方，幾乎只剩下白色。</p>
+<p>畫裡還看不到方舟，也沒有洪水。提索選擇畫下神向挪亞說話的那一刻。再讀第 22 節，就知道畫中這個人聽完以後，怎樣用行動回答了神。</p>
+<p lang="en" class="art-en">Tissot places us just behind Noah. One hand shields his eyes. The other is raised toward the light. There is no ark in sight yet. We see Noah at the moment God speaks to him.</p></div>
 <a href="#/art">瀏覽其他章節的藝術作品 →</a></section>
-<a href="#/books/1/6/ark-plan">回到方舟比例圖 ↑</a>
+<a href="#/books/1/6/ark-faith">回到挪亞的信心 ↑</a>
 </article></template>
 <template id="gen5"><article class="reading eden ancestry5">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/1">創世記</a>　／　第 5 章
@@ -1506,7 +1451,7 @@ const fallHero='<section class="hero"><div><small>創世記　第 3 章</small><
 const brothersHero='<section class="hero"><div><small>創世記　第 4 章</small><h2>該隱與亞伯</h2><p>該隱在田間殺了亞伯，後來住在伊甸以東的挪得地。本章也記下該隱的後代，以及塞特和以挪士的出生。</p><a class="go" href="#/books/1/4">閱讀第 4 章 →</a><a class="englink" href="#/books/1/4/east">伊甸以東手繪圖</a><a class="englink" href="#/books/1/4/tree">亞當家譜</a><a class="englink" href="#/books/1/4/art">魯本斯與杜雷</a></div><img src="genesis-4.jpg" alt="該隱的穀物與亞伯的羊群"></section>'
 const enochHero='<section class="hero enoch-cover"><div><small>創世記　第 5 章</small><h2>以諾與神同行</h2><p>從亞當到雅列，六代人的記載都以「就死了」作結。到了第七代以諾，經文換了一種說法。三代以後，挪亞也被稱為與神同行的人。</p><a class="go" href="#/books/1/5">閱讀第 5 章 →</a><a class="englink" href="#/books/1/5/family5">從亞當到挪亞的十代家譜</a><a class="englink" href="#/books/1/5/noah">挪亞名字裡的盼望</a><a class="englink" href="#/books/1/5/english">英文短文與單字表</a><a class="englink" href="#/books/1/5/art">布萊克筆下的以諾</a></div><img src="genesis-5.jpg" alt="以諾走在晨光中的田間小路上"></section>'
 const jobHero='<section class="hero job-cover"><div><small>約伯記　第 1 章　·　詩歌與智慧書</small><h2>約伯在悲痛中敬拜</h2><p>約伯的七個兒子輪流作東，請三個姊妹同席。這一天，兒女正在長兄家裡吃飯喝酒，四個報信的人接連來到約伯面前。</p><a class="go" href="#/books/18/1">閱讀第 1 章 →</a><a class="englink" href="#/books/18/1/verses">約伯記 1:21–22 中英對照</a><a class="englink" href="#/books/18/1/suffering">阿奎那與路易斯談苦難</a><a class="englink" href="#/books/18/1/english">英文短文與單字表</a><a class="englink" href="#/books/18/1/music">詩歌、舞劇與布萊克的版畫</a></div><img src="job-1.jpg" alt="約伯一家設宴，遠方是成群的牲畜"></section>'
-const arkHero='<section class="hero ark-cover"><div><small>創世記　第 6 章</small><h2>挪亞造方舟</h2><p>地上滿了強暴，挪亞卻與神同行。神吩咐他造一艘三百肘長的方舟，為家人和動物預備食物。</p><a class="go" href="#/books/1/6">閱讀第 6 章 →</a><a class="englink" href="#/books/1/6/ark-plan">方舟比例圖與建造方法</a><a class="englink" href="#/books/1/6/ark-space">動物與糧食的空間試算</a><a class="englink" href="#/books/1/6/english">英文短文與單字表</a><a class="englink" href="#/books/1/6/music">中英文詩歌與布瑞頓的歌劇</a><a class="englink" href="#/books/1/6/art">兩幅建造方舟的畫作</a></div><img src="genesis-6.jpg" alt="挪亞量木造方舟，身後是高大的木架"></section>'
+const arkHero='<section class="hero ark-cover"><div><small>創世記　第 6 章</small><h2>挪亞的信心</h2><p>人們照常吃喝、嫁娶，挪亞卻已為全家預備方舟。《希伯來書》用「因著信」三個字，說明他為何這樣行。</p><a class="go" href="#/books/1/6">閱讀第 6 章 →</a><a class="englink" href="#/books/1/6/noah-readers">金口約翰與加爾文</a><a class="englink" href="#/books/1/6/english">英文短文與單字表</a><a class="englink" href="#/books/1/6/music">中英文詩歌與清唱劇</a><a class="englink" href="#/books/1/6/art">提索〈神向挪亞顯現〉</a></div><img src="genesis-6.jpg?v=faith" alt="挪亞的信心，提索畫中的挪亞站在光中"></section>'
 const hero=arkHero+jobHero+enochHero+brothersHero+psalm2Hero+fallHero+gardenHero+psalmHero+peaceHero+'<section><small>2026.12.18</small><div class="fresh">'+card(1)+card(42)+'</div></section>'+isaHero
 const page=document.querySelector('main')
 function setupZionMap(){
@@ -1589,7 +1534,7 @@ let lastRendered=''
 const readings={'18/1':'job1','1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','1/5':'gen5','1/6':'gen6','19/1':'book19','19/2':'psalm2','23/1':'isa','23/2':'isa2','42/1':'book42'}
 const collections=new Map([
  ['art',['藝術作品','依書卷和章節排列。點圖放大，點章節連結閱讀畫作解說。','搜尋畫家、作品或經文']],
- ['classical',['古典音樂','依收錄導聆的章節排列。曲名上方標出樂曲取材的經文，點選樂段即可在 YouTube 聆聽。','搜尋作曲家、曲名或經文']],
+ ['classical',['古典音樂','依收錄導聆的章節排列。曲名上方標出樂曲取材的經文，點選樂段可前往 YouTube 或 Apple Music 聆聽。','搜尋作曲家、曲名或經文']],
  ['hymns',['中英文詩歌','依書卷和章節排列，同一章的中文和英文詩歌放在一起。','搜尋歌名、演唱者或經文']]
 ])
 function showCollection(kind){
@@ -1731,38 +1676,6 @@ function chapterTurn(book,n){
  return '<nav class="chapter-turn" aria-label="章末導覽">'+back+forward+'</nav>'
 }
 let stopReading=()=>{}
-function setupArk(article){
- const lab=article.querySelector('[data-ark-lab]')
- if(!lab)return
- const pairs=lab.querySelector('#ark-pairs'),reserve=lab.querySelector('#ark-reserve')
- const result=lab.querySelector('[data-answer]'),choices=lab.querySelectorAll('[data-pairs]')
- const area=135*22.5*3
- function refresh(){
-  const pct=reserve.valueAsNumber, num=pairs.valueAsNumber,space=area*(100-pct)/100
-  lab.querySelector('[data-ratio]').textContent=pct+'%'
-  lab.querySelector('[data-bar]').style.width=(100-pct)+'%'
-  choices.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pairs)===num)))
-  if(!pairs.validity.valid||!Number.isInteger(num)||num<1){
-   result.textContent='請輸入 1 到 10,000,000 之間的整數對數。'
-   return
-  }
-  const per=space/num
-  const size=per<0.01?Math.round(per*10000)+' 平方公分':per.toLocaleString('zh-TW',{maximumFractionDigits:2})+' 平方公尺'
-  result.textContent='可分給動物的面積約 '+space.toLocaleString('zh-TW',{maximumFractionDigits:1})+' 平方公尺，每對平均約 '+size+'。'
- }
- article.querySelector('[data-birds]').addEventListener('click',()=>{
-  pairs.value=String(11131*7)
-  reserve.value='0'
-  refresh()
-  lab.setAttribute('tabindex','-1')
-  lab.focus({preventScroll:true})
-  lab.scrollIntoView({block:'start'})
- })
- lab.addEventListener('input',refresh)
- choices.forEach(b=>b.addEventListener('click',()=>{pairs.value=b.dataset.pairs;refresh()}))
- lab.querySelector('[data-reset]').addEventListener('click',()=>{pairs.value='1000';reserve.value='40';refresh()})
- refresh()
-}
 function readBook(book,first){
  const articles=[]
  const rootPage=/^https?:$/.test(location.protocol)
@@ -1797,7 +1710,6 @@ function readBook(book,first){
   if(jump&&chapterPaths[key])addCopyButton(jump,new URL(chapterPaths[key],rootPage?siteRoot:'https://wjwang-nycu.github.io/bible-history-atlas/').href)
   page.insertBefore(article,page.querySelector('footer'))
   articles.push(article)
-  if(key==="1/6")setupArk(article)
   if(article.querySelector('#warMap'))setupMap()
   if(article.querySelector('#zion-view'))setupZionMap()
   if(readings[book+'/'+(n+1)])observer?.observe(article.lastElementChild)
@@ -1880,7 +1792,7 @@ else if(ch==='1'&&((i===18&&jump==='job-uz')||(i===1&&jump==='pentateuch'))){
 }
 else if(i===18&&ch==='1'&&['overview','news','suffering','job-zh','job-en','job-masque','art','job-blake'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='1'&&['art','light','land','sun','animals','human','manuscript','sabbath','jesus-sabbath','islam'].includes(jump))document.getElementById(jump).scrollIntoView()
-else if(i===1&&ch==='6'&&['ark-plan','ark-space','ark-lab','ark-faith','ark-zh','ark-en','ark-opera','art','ark-bedford','ark-tissot'].includes(jump))document.getElementById(jump).scrollIntoView()
+else if(i===1&&ch==='6'&&['ark-faith','noah-word','noah-readers','ark-zh','ark-en','noah-oratorio','ark-opera','art','ark-tissot'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='5'&&['family5','enoch','noah','art','blake-watercolor','blake-print'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='4'&&['field','east','places','augustine','tree','enosh','art','rubens','dore'].includes(jump))document.getElementById(jump).scrollIntoView()
 else if(i===1&&ch==='3'&&['lewis','lewis-audio','original-sin','promise','islam','judaism','messiah','art','titian','sistine','caravaggio'].includes(jump))document.getElementById(jump).scrollIntoView()
