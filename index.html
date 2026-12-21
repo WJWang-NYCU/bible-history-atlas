@@ -67,6 +67,25 @@ article .score-note p[lang=en]{font:18px/1.5 Georgia,serif}
 @media(max-width:520px){.score-note .recording-links a:first-child{flex-basis:100%}}
 .score-note .recording-links a{display:inline-flex;align-items:center;min-height:44px;font:16px/1.5 system-ui,sans-serif;color:#823f22;text-decoration:underline;text-underline-offset:4px}
 .score-note .track-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:0 18px}
+/* Singers and text cues follow the same order as the recording links. */
+.score-note .sung{margin:14px 0 12px;padding:0;border:1px solid #d7d0bc;background:#fcfaf4;color:#243e39;line-height:1.65}
+.score-note .sung summary{padding:11px 14px;color:#244c43;font:600 17px/1.5 system-ui,sans-serif}
+.score-note .sung summary::marker{color:#935129}
+.score-note .sung summary span{display:inline-block;color:#606c62;font:14px/1.6 system-ui,sans-serif;margin-left:10px}
+.score-note .sung-line{border-top:1px solid #e2dccd;padding:12px 0;margin:0 15px}
+.score-note .cue-label,.score-note a.cue-link,.score-note a.libretto{color:#874520;font:15px/1.55 system-ui,sans-serif;white-space:normal}
+.score-note a.cue-link,.score-note a.libretto{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.score-note a.cue-link{margin-top:-6px}
+.score-note a.libretto{margin:0 15px 8px}
+.score-note .sung-original{font:italic 18px/1.45 Georgia,"Times New Roman",serif;margin:4px 0 3px;color:#233f39;overflow-wrap:anywhere}
+.score-note .sung-zh{font:17px/1.7 "Songti TC","Noto Serif TC",serif;color:#263e39}
+.score-note .cue-note{font:15px/1.7 system-ui,sans-serif;color:#53645c;margin:8px 0}
+.score-note .sung .cue-note{margin:0 15px 12px}
+.collection .score-note .faith-ref{font-size:14px;line-height:1.7}
+@media(max-width:500px){
+ .score-note .sung summary span{display:block;margin:3px 0 0 19px}
+ .score-note .sung-line{margin:0 12px}
+}
 article .score-note .track-list a{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid #cfc8b4;color:#823f22;font-size:16px;text-decoration:none;line-height:1.45}
 .score-note .track-list span{font-size:12px}.score-note time{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
 .score-note .credit{color:#52645d;font-size:14px;line-height:1.75;margin-top:5px}
@@ -463,6 +482,13 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <aside class="score-note" id="music"><small>聖經與音樂　｜　詩篇 2:1–4、7、9　·　希伯來書 1:5</small><h3>韓德爾《彌賽亞》第二部</h3><div class="work-title">G. F. Handel · Messiah, HWV 56 · He that dwelleth in heaven</div>
 <p>先聽合唱團唱列國要掙脫束縛的呼聲。合唱一停，只剩男高音用短短十幾秒唱出第 4 節「那坐在天上的必發笑」。第 7 節則出現在較早的一段宣敘調裡，唱的是希伯來書引用的那句話。</p>
 <div class="track-list"><a href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=5336s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 7 節　你是我的兒子 <time>1:28:56</time></a><a href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=5933s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 1–2 節　列國爭鬧 <time>1:38:53</time></a><a href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6018s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 3 節　掙脫束縛 <time>1:40:18</time></a><a href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6132s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 節　坐在天上的必發笑 <time>1:42:12</time></a><a href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6147s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 9 節　鐵杖 <time>1:42:27</time></a></div>
+<details class="sung" open><summary>主要歌詞<span>英文選句與中文大意</span></summary>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=5336s"><span aria-hidden="true">▶ </span>1:28:56　男高音・詩篇 2:7</a><div class="sung-original" lang="en">Thou art my Son …</div><div class="sung-zh">神曾對哪一位天使說過「你是我的兒子，我今日生你」呢？這段宣敘調唱的是希伯來書 1:5。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=5933s"><span aria-hidden="true">▶ </span>1:38:53　男低音・詩篇 2:1–2</a><div class="sung-original" lang="en">Why do the nations so furiously rage together …</div><div class="sung-zh">列國為何如此憤怒？眾民為何謀劃虛妄的事？君王和首領聚在一起，敵對主和祂的受膏者。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6018s"><span aria-hidden="true">▶ </span>1:40:18　合唱・詩篇 2:3</a><div class="sung-original" lang="en">Let us break their bonds asunder …</div><div class="sung-zh">合唱團唱出列國的心聲。「讓我們掙斷他們的捆綁，甩掉他們加在身上的軛！」</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6132s"><span aria-hidden="true">▶ </span>1:42:12　男高音・詩篇 2:4</a><div class="sung-original" lang="en">He that dwelleth in heaven …</div><div class="sung-zh">那坐在天上的必發笑，主必嗤笑他們。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2-QV_I-xseA&amp;t=6147s"><span aria-hidden="true">▶ </span>1:42:27　男高音・詩篇 2:9</a><div class="sung-original" lang="en">Thou shalt break them with a rod of iron …</div><div class="sung-zh">你要用鐵杖擊破他們，像打碎陶匠的瓦器一樣。</div></div>
+</details>
 <div class="credit">YouTube　·　American Bach Soloists　·　Grace Cathedral　<a href="https://handelandhaydn.org/app/uploads/2019/03/Handel-Messiah-Texts.pdf" target="_blank" rel="noopener">歌詞與經文出處 ↗</a></div></aside>
 <section id="english"><small>用英文介紹詩篇第二篇</small><h2 lang="en">The King on Mount Zion</h2>
 <p lang="en">In Psalm 2, the rulers of the earth meet to make plans against God and his chosen king. But God has already made the king ruler in Zion, another name for Jerusalem. In verse 7, the king tells the people what God said to him. When we hear “You are my Son,” God is speaking to the king. Christians also hear these words in the New Testament, where they refer to Jesus.</p>
@@ -496,7 +522,12 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="hymns"><a href="https://www.youtube.com/watch?v=swwHnd9qlt8" target="_blank" rel="noopener"><small>國語　·　Clara Tse</small><strong>惟喜愛耶和華的律法</strong><span>▶　YouTube 聆聽</span></a>
 <a href="https://www.youtube.com/watch?v=4MNj3N9F3F4" target="_blank" rel="noopener"><small>英語　·　The Psalms Project</small><strong lang="en">Psalm 1 (Everything He Does Shall Prosper)</strong><span>▶　YouTube 聆聽</span></a></div>
 <figcaption>兩首歌都取材自詩篇第 1 篇，歌詞的順序與用字各有改編。</figcaption></section>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　詩篇 1:1、6　·　詩篇選句</small><h3>拉赫曼尼諾夫《徹夜禱》第三曲</h3><div class="work-title">Sergei Rachmaninoff · All-Night Vigil, Op. 37 · Blessed Is the Man</div><p>這首無伴奏合唱用教會斯拉夫語唱出詩篇第一篇開頭和結尾的選句。第一句唱「不從惡人的計謀」，接著是三聲「哈利路亞」。再唱起來，已經是第 6 節的兩條路。接下來的經句選自第二、三篇。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=_8MyzIjOuEk" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽第三曲〈有福的人〉</a></div><div class="credit">YouTube　·　愛沙尼亞愛樂室內合唱團　·　Paul Hillier 指揮　<a href="https://eclassical.textalk.se/shop/17115/art49/5041949-3e69fd-0822231178163_01.pdf#page=7" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　詩篇 1:1、6　·　詩篇選句</small><h3>拉赫曼尼諾夫《徹夜禱》第三曲</h3><div class="work-title">Sergei Rachmaninoff · All-Night Vigil, Op. 37 · Blessed Is the Man</div><p>這首無伴奏合唱用教會斯拉夫語唱出詩篇第一篇開頭和結尾的選句。第一句唱「不從惡人的計謀」，接著是三聲「哈利路亞」。再唱起來，已經是第 6 節的兩條路。接下來的經句選自第二、三篇。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=_8MyzIjOuEk" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽第三曲〈有福的人〉</a></div><details class="sung" open><summary>主要歌詞<span>教會斯拉夫語音譯選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">詩篇 1:1</span><div class="sung-original" lang="cu-Latn">Blazhen muzh …</div><div class="sung-zh">有福的人不聽從惡人的計謀。</div></div>
+<div class="sung-line"><span class="cue-label">反覆的應答</span><div class="sung-original" lang="cu-Latn">Alliluya, alliluya, alliluya.</div><div class="sung-zh">哈利路亞，哈利路亞，哈利路亞！意即「你們要讚美耶和華」。</div></div>
+<div class="sung-line"><span class="cue-label">詩篇 1:6</span><div class="sung-original" lang="cu-Latn">Yako vest’ Gospod’ put’ pravednih …</div><div class="sung-zh">主知道義人的道路，惡人的路卻通向滅亡。</div></div>
+</details>
+<div class="credit">YouTube　·　愛沙尼亞愛樂室內合唱團　·　Paul Hillier 指揮　<a href="https://eclassical.textalk.se/shop/17115/art49/5041949-3e69fd-0822231178163_01.pdf#page=7" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <section id="english"><h2 lang="en">A Tree by the Stream</h2>
 <p lang="en">The first psalm describes a person who loves God’s teaching and thinks about it day and night. The poet compares this person to a tree planted by a stream. Its roots draw water every day, and when the season comes, the tree bears fruit.</p>
 <p lang="en">Then the poet takes us to a field at harvest time. The wind blows the chaff away, but the tree stands firm.</p>
@@ -519,7 +550,13 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p>這首詩歌從萬民走向錫安唱起。讀過第 4 節，再聽副歌裡的「光」，可以想起第 5 節以賽亞對雅各家的邀請。</p>
 <a class="go" style="color:white;text-decoration:none" href="https://www.youtube.com/watch?v=b5GnGLfrnGQ" target="_blank" rel="noopener">▶　在 YouTube 聆聽《錫安之光》</a>
 <figcaption>頻道　走窄路進窄門</figcaption></section>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　以賽亞書 2:4、彌迦書 4:3　·　平行經文</small><h3>佛漢威廉斯《求賜和平》</h3><div class="work-title">Ralph Vaughan Williams · Dona nobis pacem</div><p>這首清唱劇的終曲串起好幾處經文。聽到 <i lang="en">neither shall they learn war any more</i>，就是「他們也不再學習戰事」。以賽亞和彌迦都寫下了這個和平的盼望。曲名是拉丁文，意思是「求祢賜我們和平」。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=mpULRvd0CWE" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽終曲　O Man Greatly Beloved</a></div><div class="credit">YouTube　·　巴哈合唱團、伯恩茅斯交響樂團　·　David Hill 指揮　<a href="https://cdn.naxos.com/sharedfiles/PDF/8.572424_sungtext.pdf#page=2" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　以賽亞書 2:4、彌迦書 4:3　·　平行經文</small><h3>佛漢威廉斯《求賜和平》</h3><div class="work-title">Ralph Vaughan Williams · Dona nobis pacem</div><p>終曲從但以理聽見的安慰唱起，接著唱到列國不再學習戰事。以賽亞和彌迦都寫下了這個和平的盼望。結尾從英文轉回拉丁文，眾人再一次向神求平安。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=mpULRvd0CWE" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽終曲　O Man Greatly Beloved</a></div><details class="sung" open><summary>主要歌詞<span>英文與拉丁文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">終曲開頭・但以理書 10:19</span><div class="sung-original" lang="en">O man greatly beloved …</div><div class="sung-zh">大蒙眷愛的人哪，不要害怕，願你平安。你要剛強，再剛強。</div></div>
+<div class="sung-line"><span class="cue-label">列國止息戰爭・以賽亞書 2:4</span><div class="sung-original" lang="en">… neither shall they learn war any more.</div><div class="sung-zh">一國不再舉刀攻打另一國，人也不再學習戰事。</div></div>
+<div class="sung-line"><span class="cue-label">天使的頌讚・路加福音 2:14</span><div class="sung-original" lang="en">Glory to God in the highest …</div><div class="sung-zh">在至高之處，榮耀歸給神。願地上有平安，人與人之間有善意。</div></div>
+<div class="sung-line"><span class="cue-label">結尾・拉丁文祈禱</span><div class="sung-original" lang="la">Dona nobis pacem.</div><div class="sung-zh">求祢賜我們平安。合唱唱完眾天使的頌讚，女高音又唱起這句禱詞。</div></div>
+</details>
+<div class="credit">YouTube　·　巴哈合唱團、伯恩茅斯交響樂團　·　David Hill 指揮　<a href="https://cdn.naxos.com/sharedfiles/PDF/8.572424_sungtext.pdf#page=2" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <h2>高聳的山與高傲的人</h2>
 <p>第 2 節說耶和華殿的山要高過諸山。到了第 12 至 17 節，先知一一列出高大的香柏樹、高山、高臺和堅固的城牆。這些令人仰望的事物，襯出第 11、17 節重複的那句話：「惟獨耶和華被尊崇。」</p>
 <p>第 7 節說金銀、馬匹和車輛多得數不清。到了最後一節，先知卻只提到人鼻孔裡的一口氣。擁有這一切的人，自己的生命仍有盡頭。</p>
@@ -729,7 +766,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p class="jref"><a href="#/hymns">瀏覽中英文詩歌 →</a></p>
 <div class="score-note" id="job-masque"><small>古典音樂　｜　約伯記 1:13–19　·　1927–1930 年作曲</small>
 <h3>佛漢・威廉斯《約伯》第五景〈三位報信者之舞〉</h3>
-<div lang="en" class="work-title">Ralph Vaughan Williams · Job: A Masque for Dancing · Scene V, Dance of the Three Messengers</div>
+<div lang="en" class="work-title">Ralph Vaughan Williams · Job: A Masque for Dancing · Scene V, Dance of the Three Messengers</div><div class="cue-note">這一景由管弦樂團演奏，沒有歌詞。</div>
 <p>英國作曲家<strong>佛漢・威廉斯（Ralph Vaughan Williams，1872–1958）</strong>在兩次世界大戰之間寫了這部舞劇。當他開始譜曲時，距離布萊克出版《約伯記》系列版畫（1826 年）已過了一個世紀。</p>
 <p><span class="rvw-year">1927–1930 年</span>　佛漢・威廉斯從版畫得到靈感，為《約伯》譜寫管弦樂。</p>
 <p><span class="rvw-year">1930 年 10 月 23 日</span>　作曲家在英國諾里奇音樂節親自指揮首演。這場音樂會只演奏樂曲，沒有舞者。</p>
@@ -861,21 +898,32 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="score-note" id="noah-oratorio"><small>古典音樂　｜　創世記 6:13–18　·　十七世紀</small>
 <h3>卡里西米《大洪水》</h3><div class="work-title" lang="en">Giacomo Carissimi · Diluvium universale</div>
 <p>義大利巴洛克作曲家賈科莫・卡里西米（1605–1674）把洪水的故事寫成拉丁文清唱劇。《創世記》第六章記下神對挪亞說的話，清唱劇還為挪亞寫了答詞。</p>
-<p>在第二段〈挪亞，挪亞，你在哪裡？〉中，神兩次叫他的名字。挪亞答道，「主啊，我在這裡。」當神吩咐他留心聽，挪亞又唱出下面這句話。</p>
-<p class="faith-latin"><i lang="la">Loquere, Domine, quia audit servus tuus.</i><br>主啊，請說，祢的僕人正在聽。</p>
-<p>這句答詞讓人想起撒母耳記上 3:9–10。聽到這裡，可以留意挪亞的聲音怎樣從回應呼喚，轉為聆聽神的吩咐。</p>
+<p>神連叫兩聲「挪亞」，挪亞也連答兩聲「我在這裡」。聽到他再唱「主啊，請說，祢的僕人正在聽」，可以對照撒母耳記上 3:9–10。</p>
 <div class="recording-title">〈<span lang="la">Noe, Noe, ubi es?</span>〉　<time datetime="PT7M47S">7:47</time></div>
 <div class="recording-links">
 <a href="https://www.youtube.com/watch?v=Nix3SqvrxJ8" target="_blank" rel="noopener" aria-label="在 YouTube 免費聆聽 Noe, Noe, ubi es?">▶ YouTube（免費）</a>
 <a href="https://music.apple.com/tw/song/diluvium-universale-noe-noe-ubi-es/700319063" target="_blank" rel="noopener" aria-label="在 Apple Music 聆聽 Noe, Noe, ubi es?">▶ Apple Music</a>
 <a href="https://open.spotify.com/track/0TrPsvdH1aRxVdvl9BP78l" target="_blank" rel="noopener" aria-label="在 Spotify 聆聽 Noe, Noe, ubi es?">▶ Spotify</a>
 </div>
+<details class="sung" open><summary>主要歌詞<span>拉丁文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">神・呼喚</span><div class="sung-original" lang="la">Noe, Noe, ubi es?</div><div class="sung-zh">挪亞，挪亞，你在哪裡？</div></div>
+<div class="sung-line"><span class="cue-label">挪亞・回答</span><div class="sung-original" lang="la">Ecce, ecce adsum, Domine.</div><div class="sung-zh">主啊，我在這裡，我在這裡！</div></div>
+<div class="sung-line"><span class="cue-label">神・吩咐</span><div class="sung-original" lang="la">Audi, audi …</div><div class="sung-zh">聽啊，聽我對你說的話。</div></div>
+<div class="sung-line"><span class="cue-label">挪亞・聆聽</span><div class="sung-original" lang="la">Loquere, Domine, quia audit servus tuus.</div><div class="sung-zh">主啊，請說，祢的僕人正在聽。</div></div>
+<div class="sung-line"><span class="cue-label">挪亞・代求</span><div class="sung-original" lang="la">Parce, Domine …</div><div class="sung-zh">神說地上充滿了人的罪惡。挪亞為眾人求情，懇求主饒恕祂的百姓。</div></div>
+<div class="sung-line"><span class="cue-label">神・指示造方舟</span><div class="sung-original" lang="la">Fac tibi ligneam arcam …</div><div class="sung-zh">你要造一艘木方舟，帶著兒子們進去，躲避將要淹沒大地的洪水。</div></div>
+</details>
 <p class="faith-ref">Flavio Colusso 指揮。YouTube 可免費聆聽這一段的完整錄音，播放時可能有廣告。<a href="https://www.brilliantclassics.com/media/445937/94491-Carissimi-Complete-Oratorios-Sung-Texts-Additional-Notes.pdf#page=10" target="_blank" rel="noopener">唱片公司拉丁文與英文歌詞（PDF）</a></p>
 </div>
 <div class="score-note" id="ark-opera"><small>古典音樂　｜　創世記 6–9 章　·　1957–1958 年</small>
 <h3>布瑞頓《挪亞洪水》</h3><div class="work-title" lang="en">Benjamin Britten · Noye’s Fludde, Op. 59</div>
 <p>英國作曲家布瑞頓（1913–1976）把中世紀的切斯特聖經劇改編成歌劇，1958 年在英國奧福德教堂首演。舞台上，神的吩咐由演員用說話的聲音傳達，挪亞則用歌聲回應。全劇從神的警告演到洪水過後的彩虹。</p>
 <a href="https://www.youtube.com/watch?v=RqKezabmMTM" target="_blank" rel="noopener">▶ YouTube 欣賞洛杉磯歌劇院演出片段</a>
+<details class="sung" open><summary>主要歌詞<span>英文與希臘文選句與中文大意</span></summary>
+<div class="cue-note">以下選自全劇三個場景。上方的演出片段只收錄部分內容。</div><div class="sung-line"><span class="cue-label">開場・會眾聖詩</span><div class="sung-original" lang="en">Lord Jesus, think on me …</div><div class="sung-zh">主耶穌，求祢記念我，潔淨我的罪。</div></div>
+<div class="sung-line"><span class="cue-label">動物進方舟・童聲</span><div class="sung-original" lang="grc-Latn">Kyrie eleison.</div><div class="sung-zh">求主憐憫。扮演動物的孩子唱著這句希臘文禱詞走進方舟。</div></div>
+<div class="sung-line"><span class="cue-label">風暴中・會眾聖詩</span><div class="sung-original" lang="en">Eternal Father, strong to save …</div><div class="sung-zh">永在的天父，祢大有能力，求祢垂聽呼求，拯救在海上遇險的人。</div></div>
+</details>
 <p class="faith-ref"><a href="https://www.brittenpearsarts.org/music/noyes-fludde" target="_blank" rel="noopener">Britten Pears Arts 作品導讀</a></p>
 </div>
 <a href="#/classical">瀏覽古典音樂 →</a></section>
@@ -1140,8 +1188,16 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="year"><b>腳下的仇敵</b><div><a href="https://bible.usccb.org/bible/romans/16">羅馬書 16:20</a>　保羅寫信給羅馬的信徒，說賜平安的神要把撒但踐踏在他們腳下。這裡又出現了創世記裡腳與仇敵的畫面。</div></div>
 <p>在這樣的讀法裡，<strong>腳跟受傷讓人想到耶穌在十字架上受苦，蛇頭受創則讓人想到基督藉著受死與復活勝過罪和死亡。</strong>這是把兩約連在一起讀所看見的意義。</p>
 </section>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 3:15　·　以經文意象改寫</small><h3>巴哈清唱劇《神的兒子顯現》</h3><div class="work-title">Darzu ist erschienen der Sohn Gottes, BWV 40</div><p>在這首聖誕清唱劇的第四曲，男低音用歌聲質問蛇。擊傷蛇頭的那一位已經降生，蛇難道不害怕嗎？聽伴奏裡一連串快速彎轉的音符，再聽男低音唱出 <i lang="de">Höllische Schlange</i>（地獄之蛇）。歌詞把伊甸園裡對蛇的宣告，和耶穌降生的消息連在一起。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=385s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 曲　對蛇的質問 <time>06:25</time></a><a href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=513s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 5 曲　宣敘調 <time>08:33</time></a></div><div class="credit">YouTube　·　荷蘭巴哈協會　·　Hans-Christoph Rademann 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-40" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
-<aside id="handel" class="score-note"><small>聖經與音樂　｜　哥林多前書 15:21–22　·　新約回看亞當</small><h3>韓德爾《彌賽亞》第三部</h3><div class="work-title">G. F. Handel · Messiah, HWV 56 · Since by man came death</div><p>保羅把亞當與基督並列。合唱團唱到死亡時，速度緩慢，沒有樂器伴奏。唱到復活時，樂器加入，速度也快起來。聽到 <i lang="en">in Adam</i> 和 <i lang="en">in Christ</i> 時，這一靜一動的對照又出現了一次。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=-CbtyPMiUvk" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽〈死既因一人而來〉</a></div><div class="credit">YouTube　·　劍橋國王學院合唱團　·　Stephen Cleobury 指揮　<a href="https://handelandhaydn.org/app/uploads/2019/03/Handel-Messiah-Texts.pdf" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 3:15　·　以經文意象改寫</small><h3>巴哈清唱劇《神的兒子顯現》</h3><div class="work-title">Darzu ist erschienen der Sohn Gottes, BWV 40</div><p>在這首聖誕清唱劇的第四曲，男低音用歌聲質問蛇。擊傷蛇頭的那一位已經降生，蛇難道不害怕嗎？聽伴奏裡一連串快速彎轉的音符，再聽男低音唱出 <i lang="de">Höllische Schlange</i>（地獄之蛇）。歌詞把伊甸園裡對蛇的宣告，和耶穌降生的消息連在一起。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=385s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 曲　對蛇的質問 <time>06:25</time></a><a href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=513s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 5 曲　宣敘調 <time>08:33</time></a></div><details class="sung" open><summary>主要歌詞<span>德文選句與中文大意</span></summary>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=385s"><span aria-hidden="true">▶ </span>06:25　第 4 曲・男低音</a><div class="sung-original" lang="de">Höllische Schlange, wird dir nicht bange?</div><div class="sung-zh">地獄之蛇啊，你不害怕嗎？那要擊碎你頭顱的得勝者已經降生，失喪的人將得享永遠的平安。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=vLDTvI1RrgI&amp;t=513s"><span aria-hidden="true">▶ </span>08:33　第 5 曲・女低音</a><div class="sung-original" lang="de">Des Weibes Samen stellt sich dar …</div><div class="sung-zh">女人的後裔已經來到。救主成了人，除去了蛇的毒。憂傷的罪人哪，可以放心了。</div></div>
+</details>
+<div class="credit">YouTube　·　荷蘭巴哈協會　·　Hans-Christoph Rademann 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-40" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="handel" class="score-note"><small>聖經與音樂　｜　哥林多前書 15:21–22　·　新約回看亞當</small><h3>韓德爾《彌賽亞》第三部</h3><div class="work-title">G. F. Handel · Messiah, HWV 56 · Since by man came death</div><p>保羅把亞當與基督並列。合唱團唱到死亡時，速度緩慢，沒有樂器伴奏。唱到復活時，樂器加入，速度也快起來。聽到 <i lang="en">in Adam</i> 和 <i lang="en">in Christ</i> 時，這一靜一動的對照又出現了一次。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=-CbtyPMiUvk" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽〈死既因一人而來〉</a></div><details class="sung" open><summary>主要歌詞<span>英文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">慢板與快板・哥林多前書 15:21</span><div class="sung-original" lang="en">Since by man came death …</div><div class="sung-zh">死亡因一人而來，死人復活也因一人而來。唱到復活，樂器加入，速度隨之加快。</div></div>
+<div class="sung-line"><span class="cue-label">再次由慢轉快・哥林多前書 15:22</span><div class="sung-original" lang="en">For as in Adam all die …</div><div class="sung-zh">在亞當裡，眾人都死了。在基督裡，眾人也都要復活。</div></div>
+</details>
+<div class="credit">YouTube　·　劍橋國王學院合唱團　·　Stephen Cleobury 指揮　<a href="https://handelandhaydn.org/app/uploads/2019/03/Handel-Messiah-Texts.pdf" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <section id="english"><small>英文短文　｜　創世記第 3 章</small><h2 lang="en">A Promise in the Garden</h2>
 <p lang="en">After Adam and Eve ate the fruit, they heard God walking in the garden. They were afraid and hid among the trees. God called out to Adam, “Where are you?”</p>
 <p lang="en">Later, God told the serpent that the woman’s offspring would strike its head and that the serpent would strike his heel. Christians often hear a promise in these words.</p>
@@ -1183,7 +1239,11 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="year"><b>以色列全族</b><div>出埃及記 4:22　神吩咐摩西去見法老，稱以色列為自己的長子。這裡的「長子」指整個民族。</div></div>
 <div class="year"><b>大衛的後裔</b><div>撒母耳記下 7:12–16　神應許大衛，他的後裔要接續王位，為神建殿。神要作他的父，他要作神的子。第 14 節後半還說，這位王若犯錯，神會管教他。</div></div>
 <p><strong>猶太傳統也曾把「你是我的兒子」這句話用在彌賽亞身上。</strong>《塔木德》〈住棚節篇〉52a 引用詩篇 2:7–8，描述神對大衛家的彌賽亞說話。在這個王權傳統裡，「兒子」表達神與祂所立之王的關係。單憑這個稱呼，還不能推論這位王具有神性。</p>
-<aside id="son-music" class="score-note"><small>聖經與音樂　｜　詩篇 2:7、希伯來書 1:5　·　新約引用詩篇</small><h3>韓德爾《彌賽亞》第二部</h3><div class="work-title">Unto which of the angels</div><p>剛讀過的「你是我的兒子，我今日生你」，在希伯來書裡成了一句問話的一部分。神曾對哪一位天使說過這句話呢？韓德爾讓男高音用接近說話的節奏唱這段宣敘調。聽到 <i lang="en">Thou art my Son</i>，就是詩篇第二篇的那句話。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=qoRFrjDCbSg" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽男高音宣敘調</a></div><div class="credit">YouTube　·　Mark Padmore 男高音　·　倫敦交響樂團錄音　<a href="https://handelandhaydn.org/app/uploads/2019/03/Handel-Messiah-Texts.pdf" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="son-music" class="score-note"><small>聖經與音樂　｜　詩篇 2:7、希伯來書 1:5　·　新約引用詩篇</small><h3>韓德爾《彌賽亞》第二部</h3><div class="work-title">Unto which of the angels</div><p>剛讀過的「你是我的兒子，我今日生你」，在希伯來書裡成了一句問話的一部分。神曾對哪一位天使說過這句話呢？韓德爾讓男高音用接近說話的節奏唱這段宣敘調。聽到 <i lang="en">Thou art my Son</i>，就是詩篇第二篇的那句話。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=qoRFrjDCbSg" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽男高音宣敘調</a></div><details class="sung" open><summary>主要歌詞<span>英文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">男高音・希伯來書 1:5</span><div class="sung-original" lang="en">Unto which of the angels …</div><div class="sung-zh">神曾在甚麼時候向哪一位天使說過下面這句話呢？</div></div>
+<div class="sung-line"><span class="cue-label">引用詩篇 2:7</span><div class="sung-original" lang="en">Thou art my Son, this day have I begotten thee.</div><div class="sung-zh">你是我的兒子，我今日生你。</div></div>
+</details>
+<div class="credit">YouTube　·　Mark Padmore 男高音　·　倫敦交響樂團錄音　<a href="https://handelandhaydn.org/app/uploads/2019/03/Handel-Messiah-Texts.pdf" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <h3>從大衛的王位到列國的和平</h3>
 <p>傳統猶太教所盼望的彌賽亞是一位出自大衛家的人間君王。猶太教並不把他視為神的化身。十二世紀的猶太學者邁蒙尼德寫道，這位王要恢復大衛王朝、重建聖殿、招聚流散的以色列人，也要帶領萬民一同事奉神。</p>
 <p>這份盼望也可以從我們讀過的<a href="#/books/23/2">以賽亞書第二章</a>看見。把刀打成犁頭、停止學習戰事的是列國。以賽亞書 11:1–9 又描寫耶西的後裔為貧窮人主持公道，遍地充滿對耶和華的認識。今天有些猶太人，尤其在改革派中，更著重這樣的「彌賽亞時代」。</p>
@@ -1231,7 +1291,11 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <figure><a href="creation-adam.webp" target="_blank" rel="noopener" aria-label="放大米開朗基羅的創造亞當"><img src="creation-adam.webp" width="1800" height="839" alt="亞當斜倚在左側地面，上帝從右側伸出手，兩人的食指幾乎相觸。"></a>
 <figcaption>米開朗基羅，〈創造亞當〉，16 世紀初。梵蒂岡西斯汀禮拜堂天頂濕壁畫。　<a href="creation-adam.webp" target="_blank" rel="noopener">放大看畫</a>　<a href="https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1m.jpg">圖源</a></figcaption></figure>
 <p>看亞當的左手，手腕還垂著，食指微微抬起。從右邊伸過來的那隻手，食指卻直指亞當。兩個指尖之間只剩一小段空白。經文寫的是氣息，畫家讓人從手勢看見生命即將傳遞的瞬間。</p></section>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 1:27、2:7　·　經文選編</small><h3>海頓《創世紀》中的生命氣息</h3><div class="work-title">Und Gott schuf den Menschen · And God created man</div><p>米開朗基羅把造人的一刻畫在兩根手指之間。海頓的男高音宣敘調則把兩章的話接在一起。先聽第一章的 <i lang="de">Ebenbilde</i>（形像），再聽第二章的 <i lang="de">Atem des Lebens</i>（生命的氣息）。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=3648s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 男高音宣敘調 <time>01:00:48</time></a></div><div class="credit">YouTube　·　巴伐利亞廣播交響樂團　·　Simon Rattle 指揮　<a href="https://www.brilliantclassics.com/media/1621685/95594-haydn-edition-liner-notes-sung-texts-download.pdf#page=86" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 1:27、2:7　·　經文選編</small><h3>海頓《創世紀》中的生命氣息</h3><div class="work-title">Und Gott schuf den Menschen · And God created man</div><p>米開朗基羅把造人的一刻畫在兩根手指之間。海頓的男高音宣敘調則把兩章的話接在一起。先聽第一章的 <i lang="de">Ebenbilde</i>（形像），再聽第二章的 <i lang="de">Atem des Lebens</i>（生命的氣息）。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=3648s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 男高音宣敘調 <time>01:00:48</time></a></div><details class="sung" open><summary>主要歌詞<span>德文選句與中文大意</span></summary>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=3648s"><span aria-hidden="true">▶ </span>1:00:48　男高音・創世記 1:27</a><div class="sung-original" lang="de">Und Gott schuf den Menschen nach seinem Ebenbilde …</div><div class="sung-zh">神按著自己的形像造人，造了男人和女人。</div></div>
+<div class="sung-line"><span class="cue-label">接著唱・創世記 2:7</span><div class="sung-original" lang="de">… und der Mensch wurde zur lebendigen Seele.</div><div class="sung-zh">神向人吹入生命的氣息，人就活了過來。</div></div>
+</details>
+<div class="credit">YouTube　·　巴伐利亞廣播交響樂團　·　Simon Rattle 指揮　<a href="https://www.brilliantclassics.com/media/1621685/95594-haydn-edition-liner-notes-sung-texts-download.pdf#page=86" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <section id="eve"><small>創世記 2:18–24　｜　THE CREATION OF EVE</small>
 <h2>夏娃從亞當身側而出</h2>
 <p>神說那人獨居不好。祂使亞當沉睡，取下他的一條肋骨，將肉合起來，再用那條肋骨造了一個女人，帶她到亞當面前。這一章稱她為「女人」，到第 3 章第 20 節，亞當才給她取名叫夏娃。</p>
@@ -1264,7 +1328,12 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p><b>2:1–3</b>　天地萬物都造齊了。到了第七日，神歇了祂一切的工，賜福給第七日，定為聖日。</p>
 <a class="continue-creation" href="#/books/1/2">接讀創世記第 2 章　伊甸園與人的受造 →</a>
 <nav class="jump" style="gap:8px 18px"><a href="#/books/1/1/music">海頓《創世紀》</a><a href="#/books/1/1/english">英文短文與單字表 ↓</a><a href="#/books/1/1/mission">跨文化宣教與安息日 ↓</a><a href="#/books/1/1/art">章末名畫 ↓</a></nav>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 1:1–16　·　經文選段</small><h3>海頓神劇《創世紀》</h3><div class="work-title">Joseph Haydn · Die Schöpfung (The Creation), Hob. XXI:2</div><p>先聽管弦樂序曲描寫「空虛混沌」，或直接從男低音唱「起初」開始。合唱團輕聲唱出神說要有光。等到「就有了光」的最後一個字 <i lang="de">Licht</i>，樂團和合唱團突然以強烈的 C 大調和弦一同奏唱。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 序曲　混沌</a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=330s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:1–4　起初與光 <time>05:30</time></a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=983s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:9–10　海與旱地 <time>16:23</time></a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=1729s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:14–16　天上的光體 <time>28:49</time></a></div><div class="credit">YouTube　·　巴伐利亞廣播合唱團與交響樂團　·　Simon Rattle 指揮　<a href="https://www.rsno.org.uk/wp-content/uploads/2021/09/Haydn-The-Creation-3-Oct-2021.pdf#page=11" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　創世記 1:1–16　·　經文選段</small><h3>海頓神劇《創世紀》</h3><div class="work-title">Joseph Haydn · Die Schöpfung (The Creation), Hob. XXI:2</div><p>先聽管弦樂序曲描寫「空虛混沌」，或直接從男低音唱「起初」開始。合唱團輕聲唱出神說要有光。等到「就有了光」的最後一個字 <i lang="de">Licht</i>，樂團和合唱團突然以強烈的 C 大調和弦一同奏唱。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 序曲　混沌</a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=334s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:1–4　起初與光 <time>05:34</time></a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=984s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:9–10　海與旱地 <time>16:24</time></a><a href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=1729s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:14–16　天上的光體 <time>28:49</time></a></div><details class="sung" open><summary>主要歌詞<span>德文選句與中文大意</span></summary>
+<div class="cue-note">序曲〈混沌〉由管弦樂團演奏。以下從人聲進入的段落開始。</div><div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=334s"><span aria-hidden="true">▶ </span>05:34　起初與光</a><div class="sung-original" lang="de">Es werde Licht! Und es ward Licht.</div><div class="sung-zh">神吩咐要有光，光就出現了。合唱第二次唱到 Licht 的一刻，整個樂團也響了起來。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=984s"><span aria-hidden="true">▶ </span>16:24　海與旱地</a><div class="sung-original" lang="de">Es sammle sich das Wasser …</div><div class="sung-zh">神讓天下的水聚在一處，使旱地露出來。祂稱旱地為地，稱聚在一起的水為海。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oe2Rs8WRk2w&amp;t=1729s"><span aria-hidden="true">▶ </span>28:49　天上的光體</a><div class="sung-original" lang="de">Lichter an der Feste des Himmels …</div><div class="sung-zh">天上要有光體，分開晝夜，照亮大地，也讓人辨認節令、日子和年歲。</div></div>
+</details>
+<div class="credit">YouTube　·　巴伐利亞廣播合唱團與交響樂團　·　Simon Rattle 指揮　<a href="https://www.rsno.org.uk/wp-content/uploads/2021/09/Haydn-The-Creation-3-Oct-2021.pdf#page=11" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <section id="english"><h2 lang="en">God Creates the Heavens and the Earth</h2>
 <p lang="en">In the beginning, God created the heavens and the earth. He spoke, and there was light. He made the sun, the moon and the stars. He filled the sea with fish and the sky with birds.</p>
 <p lang="en">God made both men and women in his image. He blessed them and put them in charge of the living creatures on earth. At the end of the sixth day, God looked at everything he had made and saw that it was very good.</p>
@@ -1459,7 +1528,11 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="bilingual"><div class="stanza"><b>37</b><p>因為，出於神的話，<br>沒有一句不帶能力的。</p><p lang="en">For with God nothing shall be impossible.</p></div>
 <div class="stanza"><b>38</b><p>我是主的使女，<br>情願照你的話成就在我身上。</p><p lang="en">Behold the handmaid of the Lord;<br>be it unto me according to thy word.</p></div></div>
 <p class="mary-note">「情願照你的話成就在我身上」用今天的英文可以說 <i lang="en">May it happen to me just as you have said.</i></p>
-<aside id="response" class="score-note"><small>聖經與音樂　｜　路加福音 1:38　·　經文與禱文</small><h3>比布爾《聖母頌》</h3><div class="work-title">Franz Biebl · Ave Maria</div><p>這首合唱曲穿插了《三鐘經》的吟唱。聽見 <i lang="la">Maria dixit</i>（馬利亞說）時，接下來就是第 38 節。<i lang="la">Ecce ancilla Domini</i> 是「我是主的使女」，<i lang="la">fiat mihi</i> 是「情願成就在我身上」。留意吟唱結束後，合唱團如何接回《聖母頌》。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=hLf8B8UVBM0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽合唱與吟唱</a></div><div class="credit">YouTube　·　Byrd Ensemble</div></aside>
+<aside id="response" class="score-note"><small>聖經與音樂　｜　路加福音 1:38　·　經文與禱文</small><h3>比布爾《聖母頌》</h3><div class="work-title">Franz Biebl · Ave Maria</div><p>這首合唱曲穿插了《三鐘經》的吟唱。聽見 <i lang="la">Maria dixit</i>（馬利亞說）時，接下來就是第 38 節。<i lang="la">Ecce ancilla Domini</i> 是「我是主的使女」，<i lang="la">fiat mihi</i> 是「情願成就在我身上」。留意吟唱結束後，合唱團如何接回《聖母頌》。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=hLf8B8UVBM0" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 聽合唱與吟唱</a></div><details class="sung" open><summary>主要歌詞<span>拉丁文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">馬利亞的答話・路加福音 1:38</span><div class="sung-original" lang="la">Ecce ancilla Domini …</div><div class="sung-zh">我是主的使女，情願照祢的話成就在我身上。</div></div>
+<div class="sung-line"><span class="cue-label">合唱回應・路加福音 1:28、42</span><div class="sung-original" lang="la">Ave Maria, gratia plena …</div><div class="sung-zh">馬利亞，願你平安！你蒙了恩，主與你同在。你在婦女中是有福的，你所懷的孩子也是有福的。</div></div>
+</details>
+<div class="credit">YouTube　·　Byrd Ensemble</div></aside>
 <h3 id="magnificat">尊主頌　<span lang="en">Magnificat</span></h3>
 <p>在拿撒勒，馬利亞向天使說「我是主的使女」。到了猶大山地，在以利沙伯家裡，她又用「使女」稱呼自己，這次說的是神如何顧念她。</p>
 <small>路加福音 1:46–50　｜　全歌見 1:46–55</small>
@@ -1468,8 +1541,20 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="stanza"><b>48</b><p>因為他顧念他使女的卑微；<br>從今以後，萬代要稱我有福。</p><p lang="en">For he hath regarded the low estate of his handmaiden:<br>for, behold, from henceforth all generations shall call me blessed.</p></div>
 <div class="stanza"><b>49</b><p>那有權能的，為我成就了大事；<br>他的名為聖。</p><p lang="en">For he that is mighty hath done to me great things;<br>and holy is his name.</p></div>
 <div class="stanza"><b>50</b><p>他憐憫敬畏他的人，<br>直到世世代代。</p><p lang="en">And his mercy is on them that fear him<br>from generation to generation.</p></div></div>
-<aside id="music" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–55　·　拉丁文經文譜曲</small><h3>巴哈《尊主頌》</h3><div class="work-title">J. S. Bach · Magnificat in D major, BWV 243</div><p>讀第 48 節時，可以把手指停在「萬代」這兩個字上。女高音唱神顧念使女的卑微，柔音雙簧管在她的歌聲之間穿梭。等到要唱出「萬代」時，合唱團的五個聲部反覆唱出 <i lang="la">omnes generationes</i>。同一句經文，從馬利亞一個人的聲音，變成一代又一代人的聲音。</p><p lang="en">A single voice sings about Mary’s humble place in life. When she reaches the words “all generations,” the whole choir takes over.</p><div class="track-list"><a href="https://www.youtube.com/watch?v=EsUWG2axB3w" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:46　我心尊主為大 <time>00:00</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=187s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:47　我靈以神我的救主為樂 <time>03:07</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=329s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　使女的卑微 <time>05:29</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=493s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　萬代 <time>08:13</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=579s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:49　為我成就大事 <time>09:39</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=711s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:50　世世代代 <time>11:51</time></a></div><div class="credit">YouTube　·　荷蘭巴哈協會　·　Jos van Veldhoven 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-243" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
-<aside id="cantata" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–48、52　·　德文經文與改寫</small><h3>巴哈清唱劇《我心尊主為大》</h3><div class="work-title">Meine Seel erhebt den Herren, BWV 10</div><p>同一段經文，巴哈在這首德文清唱劇裡從第一句就讓合唱團一起唱。第一曲唱的是第 46–48 節。第四曲把第 52 節「叫有權柄的失位」寫成男低音詠唱調。聽伴奏一串串音符急速往下走，像有人從高位跌落。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=MrSAMOojQ08" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 開頭合唱</a><a href="https://www.youtube.com/watch?v=MrSAMOojQ08&amp;t=682s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 曲　男低音詠唱調 <time>11:22</time></a></div><div class="credit">YouTube　·　荷蘭巴哈協會　·　Marcus Creed 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-10" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="music" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–55　·　拉丁文經文譜曲</small><h3>巴哈《尊主頌》</h3><div class="work-title">J. S. Bach · Magnificat in D major, BWV 243</div><p>讀第 48 節時，可以把手指停在「萬代」這兩個字上。女高音唱神顧念使女的卑微，柔音雙簧管在她的歌聲之間穿梭。等到要唱出「萬代」時，合唱團的五個聲部反覆唱出 <i lang="la">omnes generationes</i>。同一句經文，從馬利亞一個人的聲音，變成一代又一代人的聲音。</p><p lang="en">A single voice sings about Mary’s humble place in life. When she reaches the words “all generations,” the whole choir takes over.</p><div class="track-list"><a href="https://www.youtube.com/watch?v=EsUWG2axB3w" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:46　我心尊主為大 <time>00:00</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=187s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:47　我靈以神我的救主為樂 <time>03:07</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=329s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　使女的卑微 <time>05:29</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=493s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:48　萬代 <time>08:13</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=579s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:49　為我成就大事 <time>09:39</time></a><a href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=711s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 1:50　世世代代 <time>11:51</time></a></div><details class="sung" open><summary>主要歌詞<span>拉丁文選句與中文大意</span></summary>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w"><span aria-hidden="true">▶ </span>開頭合唱・路加福音 1:46</a><div class="sung-original" lang="la">Magnificat anima mea Dominum.</div><div class="sung-zh">我的心尊主為大。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=187s"><span aria-hidden="true">▶ </span>03:07　女高音・第 47 節</a><div class="sung-original" lang="la">Et exsultavit spiritus meus …</div><div class="sung-zh">我的靈因神我的救主而歡喜。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=329s"><span aria-hidden="true">▶ </span>05:29　女高音・第 48 節上半</a><div class="sung-original" lang="la">Quia respexit humilitatem …</div><div class="sung-zh">祂顧念了卑微的使女。看哪，從今以後，稱我有福的將是……</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=493s"><span aria-hidden="true">▶ </span>08:13　合唱・第 48 節下半</a><div class="sung-original" lang="la">Omnes generationes.</div><div class="sung-zh">萬代的人。合唱團接過女高音尚未唱完的句子，反覆唱這兩個拉丁詞。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=579s"><span aria-hidden="true">▶ </span>09:39　男低音・第 49 節</a><div class="sung-original" lang="la">Quia fecit mihi magna …</div><div class="sung-zh">大有能力的那一位為我成就了大事，祂的名是聖的。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EsUWG2axB3w&amp;t=711s"><span aria-hidden="true">▶ </span>11:51　女低音與男高音・第 50 節</a><div class="sung-original" lang="la">Et misericordia eius …</div><div class="sung-zh">祂憐憫敬畏祂的人，直到世世代代。</div></div>
+</details>
+<div class="credit">YouTube　·　荷蘭巴哈協會　·　Jos van Veldhoven 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-243" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
+<aside id="cantata" class="score-note"><small>聖經與音樂　｜　路加福音 1:46–48、52　·　德文經文與改寫</small><h3>巴哈清唱劇《我心尊主為大》</h3><div class="work-title">Meine Seel erhebt den Herren, BWV 10</div><p>同一段經文，巴哈在這首德文清唱劇裡從第一句就讓合唱團一起唱。第一曲唱的是第 46–48 節。第四曲把第 52 節「叫有權柄的失位」寫成男低音詠唱調。聽伴奏一串串音符急速往下走，像有人從高位跌落。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=MrSAMOojQ08" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 開頭合唱</a><a href="https://www.youtube.com/watch?v=MrSAMOojQ08&amp;t=682s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 第 4 曲　男低音詠唱調 <time>11:22</time></a></div><details class="sung" open><summary>主要歌詞<span>德文選句與中文大意</span></summary>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MrSAMOojQ08"><span aria-hidden="true">▶ </span>第 1 曲・合唱</a><div class="sung-original" lang="de">Meine Seel erhebt den Herrn …</div><div class="sung-zh">我心尊主為大，我的靈因神我的救主而喜樂。祂顧念卑微的使女，今後世世代代都要稱我有福。</div></div>
+<div class="sung-line"><a class="cue-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=MrSAMOojQ08&amp;t=682s"><span aria-hidden="true">▶ </span>11:22　第 4 曲・男低音</a><div class="sung-original" lang="de">Gewaltige stößt Gott vom Stuhl …</div><div class="sung-zh">神把有權勢的人從寶座上推下，卻把卑微的人高舉，讓他們像星辰立在天上。富人空手而去，飢餓的人領受豐富的恩賜。</div></div>
+</details>
+<div class="credit">YouTube　·　荷蘭巴哈協會　·　Marcus Creed 指揮　<a href="https://www.bachvereniging.nl/en/bwv/bwv-10" target="_blank" rel="noopener">歌詞與資料 ↗</a></div></aside>
 <h3 id="mary-music">聆聽〈尊主頌〉</h3>
 <div class="hymns" data-anchor="mary-music">
 <a href="https://www.youtube.com/watch?v=eqoj6CJ3N1M" target="_blank" rel="noopener"><small>中文　·　大衛的琴</small><strong>尊主頌</strong>音樂劇《耶穌誕生前傳》插曲<br><span>▶　YouTube 官方歌詞版</span></a>
@@ -1495,8 +1580,20 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="stanza"><b>77</b><p>叫他的百姓因罪得赦，就知道救恩。</p><p lang="en">To give knowledge of salvation unto his people by the remission of their sins,</p></div>
 <div class="stanza"><b>78–79</b><p>因我們神憐憫的心腸，叫清晨的日光從高天臨到我們，要照亮坐在黑暗中死蔭裡的人，把我們的腳引到平安的路上。</p><p lang="en">Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.</p></div></div>
 </section>
-<aside id="john-music" class="score-note"><small>聖經與音樂　｜　路加福音 1:68–79　·　拉丁文經文</small><h3>撒迦利亞頌</h3><div class="work-title">Benedictus — Canticle of Zechariah</div><p>這段經文是教會晨禱中傳統吟唱的頌歌之一（天主教晨禱與聖公會早禱皆有使用）。這個版本取自義大利作曲家卡洛・傑蘇阿爾多（Carlo Gesualdo, 1566–1613）的聖週作品，合唱以拉丁文唱出完整的撒迦利亞頌。影片說明附英文經文。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=GkT81a2gWKg" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Gesualdo · Benedictus（Tenet Vocal Artists）</a></div><div class="credit">YouTube　·　Tenet Vocal Artists　·　Julian Wachner 指揮　<a href="https://www.hymnary.org/text/benedictus_dominus_deus_israel" target="_blank" rel="noopener">拉丁頌歌資料 ↗</a>　·　<a href="https://www.churchofengland.org/liturgy/common-worship/daily-prayer/morning-and-evening-prayer-daily-prayer" target="_blank" rel="noopener">聖公會早禱 ↗</a></div></aside>
-<aside id="john-bach" class="score-note"><small>聖經與音樂　｜　路加福音 1:57–80　·　聖經主題改寫</small><h3>巴哈清唱劇《人們啊，頌揚神的愛》</h3><div class="work-title">Ihr Menschen, rühmet Gottes Liebe, BWV 167</div><p>1723 年 6 月 24 日，巴哈在萊比錫首次演出這首清唱劇，供教會紀念施洗約翰出生的節日使用。開頭是歡欣的男高音詠唱調，接著透過宣敘調與二重唱，談約翰的使命和耶穌所帶來的救恩，最後以合唱頌揚神。歌詞取材於本章主題，並非逐節譜曲。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=Yj1KeB6WMQ4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> BWV 167 全曲（Emmanuel Music）</a></div><div class="credit">YouTube　·　Emmanuel Music　·　Andrew Clark 指揮　<a href="https://iopn.library.illinois.edu/scalar/bachcantatas/bwv167bca176" target="_blank" rel="noopener">伊利諾大學圖書館樂曲資料 ↗</a></div><div class="cantata-link"><a href="#/books/42/1/john-bach-lyrics">完整中英文歌詞與經文連結 →</a></div></aside>
+<aside id="john-music" class="score-note"><small>聖經與音樂　｜　路加福音 1:68–79　·　拉丁文經文</small><h3>撒迦利亞頌</h3><div class="work-title">Benedictus — Canticle of Zechariah</div><p>這段經文是教會晨禱中傳統吟唱的頌歌之一（天主教晨禱與聖公會早禱皆有使用）。這個版本取自義大利作曲家卡洛・傑蘇阿爾多（Carlo Gesualdo, 1566–1613）的聖週作品，合唱以拉丁文唱出完整的撒迦利亞頌。影片說明附英文經文。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=GkT81a2gWKg" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Gesualdo · Benedictus（Tenet Vocal Artists）</a></div><details class="sung" open><summary>主要歌詞<span>拉丁文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">撒迦利亞稱頌神・路加福音 1:68</span><div class="sung-original" lang="la">Benedictus Dominus Deus Israel …</div><div class="sung-zh">主以色列的神應當受稱頌，因祂眷顧了自己的百姓，救贖了他們。</div></div>
+<div class="sung-line"><span class="cue-label">轉向孩子・第 76 節</span><div class="sung-original" lang="la">Et tu, puer …</div><div class="sung-zh">孩子啊，你將被稱為至高者的先知。你要走在主前面，為祂預備道路。</div></div>
+<div class="sung-line"><span class="cue-label">清晨的日光・第 78–79 節</span><div class="sung-original" lang="la">… oriens ex alto …</div><div class="sung-zh">從高天臨到的晨光，照亮坐在黑暗和死蔭裡的人，引導我們走上平安的路。</div></div>
+</details>
+<div class="credit">YouTube　·　Tenet Vocal Artists　·　Julian Wachner 指揮　<a href="https://www.hymnary.org/text/benedictus_dominus_deus_israel" target="_blank" rel="noopener">拉丁頌歌資料 ↗</a>　·　<a href="https://www.churchofengland.org/liturgy/common-worship/daily-prayer/morning-and-evening-prayer-daily-prayer" target="_blank" rel="noopener">聖公會早禱 ↗</a></div></aside>
+<aside id="john-bach" class="score-note"><small>聖經與音樂　｜　路加福音 1:57–80　·　聖經主題改寫</small><h3>巴哈清唱劇《人們啊，頌揚神的愛》</h3><div class="work-title">Ihr Menschen, rühmet Gottes Liebe, BWV 167</div><p>1723 年 6 月 24 日，巴哈在萊比錫首次演出這首清唱劇，供教會紀念施洗約翰出生的節日使用。開頭是歡欣的男高音詠唱調，接著透過宣敘調與二重唱，談約翰的使命和耶穌所帶來的救恩，最後以合唱頌揚神。歌詞取材於本章主題，並非逐節譜曲。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=Yj1KeB6WMQ4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> BWV 167 全曲（Emmanuel Music）</a></div><details class="sung" open><summary>主要歌詞<span>德文選句與中文大意</span></summary>
+<div class="sung-line"><span class="cue-label">第 1 曲・男高音</span><div class="sung-original" lang="de">Ihr Menschen, rühmet Gottes Liebe …</div><div class="sung-zh">人們啊，頌揚神的愛，從心底感謝祂藉耶穌賜下救恩。</div></div>
+<div class="sung-line"><span class="cue-label">第 2 曲・女低音</span><div class="sung-original" lang="de">Erst stellte sich Johannes ein …</div><div class="sung-zh">約翰先來為救主預備道路，隨後耶穌親自來到，呼喚迷失的人悔改。</div></div>
+<div class="sung-line"><span class="cue-label">第 3 曲・女高音與女低音</span><div class="sung-original" lang="de">Gottes Wort, das trüget nicht …</div><div class="sung-zh">神的話絕不落空。祂向先祖所應許的，如今已經實現。</div></div>
+<div class="sung-line"><span class="cue-label">第 4 曲・男低音</span><div class="sung-original" lang="de">Des Weibes Samen kam …</div><div class="sung-zh">女人的後裔已經來了。曾經失聲的撒迦利亞，如今大聲頌讚神的奇妙作為。</div></div>
+<div class="sung-line"><span class="cue-label">第 5 曲・四部合唱</span><div class="sung-original" lang="de">Sei Lob und Preis mit Ehren …</div><div class="sung-zh">願頌讚和尊榮歸給聖父、聖子、聖靈。願我們全心信靠祂。</div></div>
+<a class="libretto" href="https://www.emmanuelmusic.org/bach-translations/bwv-167" target="_blank" rel="noopener">Emmanuel Music 德文原詞與英譯 ↗</a></details>
+<div class="credit">YouTube　·　Emmanuel Music　·　Andrew Clark 指揮　<a href="https://iopn.library.illinois.edu/scalar/bachcantatas/bwv167bca176" target="_blank" rel="noopener">伊利諾大學圖書館樂曲資料 ↗</a></div><div class="cantata-link"><a href="#/books/42/1/john-bach-lyrics">完整中英文歌詞與經文連結 →</a></div></aside>
 <section id="john-bach-lyrics" class="cantata-lyrics" aria-label="BWV 167 全曲歌詞">
 <small>巴哈 BWV 167　｜　路加福音 1:57–80</small>
 <h2>完整歌詞：中文・英文</h2>
@@ -1659,7 +1756,7 @@ let lastRendered=''
 const readings={'18/1':'job1','1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','1/5':'gen5','1/6':'gen6','19/1':'book19','19/2':'psalm2','23/1':'isa','23/2':'isa2','42/1':'book42'}
 const collections=new Map([
  ['art',['藝術作品','依書卷和章節排列。點圖放大，點章節連結閱讀畫作解說。','搜尋畫家、作品或經文']],
- ['classical',['古典音樂','依收錄導聆的章節排列。曲名上方標出樂曲取材的經文，點選樂段可前往 YouTube 或 Apple Music 聆聽。','搜尋作曲家、曲名或經文']],
+ ['classical',['古典音樂','依書卷和章節排列。點選「主要歌詞」可對照原文選句和中文大意。附時間的歌詞可直接點選，從該樂段開始聽。','搜尋作曲家、曲名、歌詞或經文']],
  ['hymns',['中英文詩歌','依書卷和章節排列，同一章的中文和英文詩歌放在一起。','搜尋歌名、演唱者或經文']]
 ])
 function showCollection(kind){
@@ -1713,7 +1810,8 @@ function showCollection(kind){
   }else if(kind==='classical'){
    for(const note of src.querySelectorAll('.score-note:not([data-hymn])')){
     const copy=note.cloneNode(true)
-    copy.querySelectorAll('p').forEach(p=>p.remove())
+    copy.querySelectorAll('p:not(.faith-ref)').forEach(p=>p.remove())
+    copy.querySelectorAll('details.sung').forEach(panel=>panel.open=false)
     const small=copy.querySelector('small')
     small.textContent=small.textContent.split('｜').pop().trim()
     add('score-note',copy.innerHTML,note.id,'閱讀本章導聆')
