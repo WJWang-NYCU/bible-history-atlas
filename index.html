@@ -17,6 +17,38 @@
 <meta name="twitter:description" content="為重讀聖經的弟兄姊妹和初次接觸聖經的慕道友整理的讀經筆記。從地圖、年表、名畫與聖樂，細讀經文，並學習用英文分享所讀的內容。">
 <meta name="twitter:image" content="https://wjwang-nycu.github.io/bible-history-atlas/atlas.jpg?v=anew">
 <style>
+#directory h2:has(.prophet-entry){display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+#directory .prophet-entry,.prophets-link,.prophet-source{font:15px/1.65 system-ui,sans-serif;color:#77401f;text-underline-offset:4px}
+#directory .prophet-entry{display:inline-block;padding:8px 0}
+.prophet-intro,.prophet-brief,.prophet-pair{padding:16px 22px;border-left:3px solid #a37844;background:#f1ede0;margin:16px 0 24px}
+.prophet-intro{max-width:840px}
+.prophet-intro h2,.prophet-pair h2{font-size:22px;margin:0 0 7px;line-height:1.55}
+.prophet-intro p,.prophet-brief p,.prophet-pair p{margin:0 0 10px;font-size:17px;line-height:1.85}
+.prophet-intro details,article .prophet-brief details,.prophet-guide details{margin:0;background:transparent;padding:0;border:0}
+.prophet-intro summary,.prophet-brief details summary,.prophet-guide summary{font:16px/1.7 system-ui,sans-serif;padding:7px 0;cursor:pointer;color:#225347}
+.prophet-brief{padding-block:10px}
+.prophet-brief>p{margin:0}
+.prophet-brief details:not([open]){display:inline-block;margin-right:18px}
+.prophets-link{display:inline-block;padding:7px 0}
+.prophet-guide h1{margin-bottom:5px}
+.prophet-guide .jump{justify-content:flex-start;gap:10px 28px}
+.prophet-guide h2 span,.prophet-books h3 span{font:italic 18px/1.5 Georgia,serif;display:block;color:#54675e}
+.prophet-guide section{scroll-margin-top:18px;margin:30px 0}
+.prophet-books{padding:0;list-style:none}
+.prophet-books li{display:grid;grid-template-columns:28% 1fr;gap:14px;border-top:1px solid #cdc7b6;padding:16px 0;line-height:1.75}
+.prophet-books h3{margin:0;font-size:19px;line-height:1.6}
+.prophet-books h3 a{color:#844327;text-decoration:none}
+.prophet-books h3 a:hover{text-decoration:underline}
+.prophet-books small{display:block;font-size:14px;color:#53635e;letter-spacing:normal;margin-top:5px}
+.prophet-guide details{margin:18px 0;padding-block:12px;border-block:1px solid #ccc4af}
+@media(max-width:590px){
+ .prophet-intro,.prophet-brief,.prophet-pair{padding:13px 15px}
+ .prophet-books li{grid-template-columns:1fr;gap:5px}
+ .prophet-books h3 span{display:inline-block;margin-left:12px}
+ .prophet-guide h1{font-size:clamp(25px,7.5vw,34px)}
+ #directory .prophet-entry{font-size:14px}
+}
+
 .judah3 .jump{gap:10px 18px;align-items:center;justify-content:flex-start}
 @media(max-width:540px){.judah3 .jump{display:grid;grid-template-columns:auto auto;gap:6px 16px}.judah3 .jump .copy-chapter{grid-column:1/-1;justify-self:start}.judah3 .jump a{padding-block:3px;font-size:15px}}
 .judah3 section,.judah3 h3{scroll-margin-top:18px}
@@ -1829,6 +1861,75 @@ chart.querySelector('#note').textContent='前 '+y+' 年　'+notes[y]
 
 const names='創世記 出埃及記 利未記 民數記 申命記 約書亞記 士師記 路得記 撒母耳記上 撒母耳記下 列王紀上 列王紀下 歷代志上 歷代志下 以斯拉記 尼希米記 以斯帖記 約伯記 詩篇 箴言 傳道書 雅歌 以賽亞書 耶利米書 耶利米哀歌 以西結書 但以理書 何西阿書 約珥書 阿摩司書 俄巴底亞書 約拿書 彌迦書 那鴻書 哈巴谷書 西番雅書 哈該書 撒迦利亞書 瑪拉基書 馬太福音 馬可福音 路加福音 約翰福音 使徒行傳 羅馬書 哥林多前書 哥林多後書 加拉太書 以弗所書 腓立比書 歌羅西書 帖撒羅尼迦前書 帖撒羅尼迦後書 提摩太前書 提摩太後書 提多書 腓利門書 希伯來書 雅各書 彼得前書 彼得後書 約翰一書 約翰二書 約翰三書 猶大書 啟示錄'.split(' ')
 const groups=['摩西五經','歷史書','詩歌與智慧書','大先知書','小先知書','福音書','使徒行傳','保羅書信','希伯來書與普通書信','啟示錄'],ends=[5,17,22,27,39,43,44,57,65,66]
+// Numbers follow the book directory. Each short introduction doubles as a reading guide.
+const prophetBooks = {
+ 23: ['Isaiah','以賽亞在耶路撒冷責備官長忽略孤兒寡婦，又看見列國把刀打成犁頭的日子。','1:17、23，2:2–4'],
+ 24: ['Jeremiah','巴比倫大軍圍困耶路撒冷時，耶利米買下一塊田，表明將來人們還會在這片土地上安家。','32:1–15'],
+ 25: ['Lamentations','五首哀歌追悼耶路撒冷的陷落。開篇把昔日人聲鼎沸的城，寫成一位獨坐的寡婦。','1:1–4'],
+ 26: ['Ezekiel','以西結和被擄的人一同住在巴比倫。他在異象中看見遍地的枯骨重新有了氣息。','1:1–3，37:1–14'],
+ 27: ['Daniel','但以理在異國宮廷中仍向神禱告。書的後半藉異象描寫列國的興衰與神的國度。','6:10，7:1–14'],
+ 28: ['Hosea','何西阿把神寫成扶著孩子學走路的父親。孩子長大後離開了，父親卻仍然愛他。','11:1–9'],
+ 29: ['Joel','蝗災毀了田地和葡萄園。約珥召集百姓歸向神，又預告神要將祂的靈澆灌凡有血氣的。','1:4–12，2:12–17、28–29'],
+ 30: ['Amos','阿摩司從猶大的提哥亞來，向北國以色列發言。他責備人在城門口收受賄賂、屈枉窮人。','1:1，5:10–15'],
+ 31: ['Obadiah','耶路撒冷遭難，以東在一旁幸災樂禍，還攔截逃難的人。俄巴底亞為此宣告審判。','10–14 節'],
+ 32: ['Jonah','約拿逃避前往尼尼微的使命。城裡的人悔改，神憐憫他們，先知自己卻生起氣來。','1:1–3，3:10–4:11'],
+ 33: ['Micah','彌迦為被人強佔田宅的家庭發聲，也盼望有一天人人能安坐在自己的葡萄樹和無花果樹下。','2:1–2，4:1–4'],
+ 34: ['Nahum','那鴻描寫亞述首都尼尼微的傾覆，也寫出長久受它欺壓的人聽到消息時的反應。','3:1–7、18–19'],
+ 35: ['Habakkuk','哈巴谷向神訴說眼前的強暴與不公。當他得知神要興起迦勒底人，又為入侵者的殘暴向神追問。','1:1–17'],
+ 36: ['Zephaniah','西番雅警告耶路撒冷的首領和審判官，又預告神要招聚流離在外的人。','3:1–5、18–20'],
+ 37: ['Haggai','從巴比倫歸回的百姓忙著安頓自己的家，哈該提醒他們，聖殿仍然荒廢。','1:1–11'],
+ 38: ['Zechariah','撒迦利亞描繪重建後的耶路撒冷。老人拄著拐杖坐在街上，孩子在街頭嬉戲。','8:3–8'],
+ 39: ['Malachi','百姓把有殘疾的牲畜獻上，卻不敢拿去送給省長。瑪拉基藉此指出人對神的輕慢。','1:6–14']
+}
+const isaiahLife = `
+<p>以賽亞（<span lang="en">Isaiah</span>）是公元前八世紀南國猶大的先知。他在耶路撒冷向君王和百姓傳達神的話，勸君王在戰亂中信靠神，也斥責官長收受賄賂、忽略孤兒寡婦（1:23，7:1–9）。他是亞摩斯（<span lang="en">Amoz</span>）的兒子。與他同時代、向北國以色列傳道的先知阿摩司（<span lang="en">Amos</span>）是另一個人。</p>
+<p>書的第一節列出烏西雅、約坦、亞哈斯、希西家四位猶大王。第六章記下以賽亞蒙召的經過。烏西雅王去世那年，他在聖殿的異象中看見主坐在高高的寶座上。聽見主問誰肯去，他回答<strong>「我在這裡，請差遣我！」</strong>（6:1–8）</p>`
+const isaiahMore = `
+<p>亞蘭與北國以色列聯手攻打猶大時，以賽亞帶著兒子施亞雅述，到上池的水溝頭迎見亞哈斯王，勸他不要因恐懼而失去信心。孩子的名字也帶著信息，意思是「餘民必歸回」（7:1–9，10:20–22）。多年後，亞述軍隊威脅耶路撒冷，希西家王又派人來向以賽亞求助（37:1–7）。</p>
+<p>以賽亞能當面勸告國王，也替進不了官長門庭的寡婦說話（1:17、23）。到了第三章，他甚至指控長老和首領把從窮人手中奪來的東西藏在家裡（3:14–15）。這些都是他作先知所傳的信息。</p>
+<p class="prophet-source"><a target="_blank" rel="noopener" href="https://enterthebible.org/glossary/isaiah/">以賽亞生平・Enter the Bible ↗</a>　<a target="_blank" rel="noopener" href="https://bible.usccb.org/bible/isaiah/0">以賽亞書導論 ↗</a></p>`
+const prophetsLink='<a class="prophets-link" href="#/prophets">大先知書與小先知書導讀 →</a>'
+function prophetIntro(book){
+ const item=prophetBooks[book]
+ if(!item)return ''
+ if(book===23)return '<div class="prophet-intro"><h2>先知以賽亞</h2><p>以賽亞（Isaiah）是亞摩斯的兒子，公元前八世紀在耶路撒冷作先知。亞述帝國向西擴張時，他勸猶大王信靠神，也提醒百姓，敬拜神的人要為孤兒寡婦伸冤。</p><details><summary>他的蒙召、家庭與時代</summary>'+isaiahLife+isaiahMore+'</details>'+prophetsLink+'</div>'
+ return '<div class="prophet-intro"><span lang="en">'+item[0]+'</span><p>'+item[1]+'</p><small>選讀　'+names[book-1]+' '+item[2]+'</small><br>'+prophetsLink+'</div>'
+}
+function prophetChapter(n){
+ if(n===1)return '<section class="prophet-intro" id="isaiah-life"><h2>先知以賽亞</h2>'+isaiahLife+'<details><summary>先知的家庭、君王與百姓</summary>'+isaiahMore+'</details>'+prophetsLink+'</section>'
+ return '<div class="prophet-brief"><p>以賽亞是公元前八世紀的猶大先知，主要在耶路撒冷傳講神的話。</p><details><summary>先知以賽亞與他的時代</summary>'+isaiahLife+isaiahMore+'</details>'+prophetsLink+'</div>'
+}
+function prophetList(first,last){
+ let rows=''
+ for(let book=first;book<=last;book++){
+  const [en,about,ref]=prophetBooks[book]
+  rows+='<li><h3><a href="#/books/'+book+'">'+names[book-1]+'<span lang="en">'+en+'</span></a></h3><div>'+about+'<small>選讀　'+ref+'</small></div></li>'
+ }
+ return '<ul class="prophet-books">'+rows+'</ul>'
+}
+function showProphets(){
+ page.innerHTML=`<article class="prophet-guide">
+ <a class="link" href="#/books">← 書卷目錄</a>
+ <h1>大先知書與小先知書</h1>
+ <small lang="en">Major Prophets　／　Minor Prophets</small>
+ <p>在聖經裡，先知受神差遣，向當時的人傳達神的話。他們有時預告將來，有時走到國王面前勸他回轉，也會為在法庭上受委屈的人發聲。</p>
+ <p>「大」和「小」主要指書卷的篇幅。這兩個字沒有替先知的地位或信息的重要性分等級。本站依照基督新教常用的舊約次序，把十七卷先知書分成兩組。</p>
+ <nav class="jump" aria-label="先知書導覽"><a href="#/prophets/major">大先知書　5 卷</a><a href="#/prophets/minor">小先知書　12 卷</a></nav>
+ <aside class="prophet-pair"><h2>兩位先知，同一幅和平的景象</h2>
+ <p>公元前八世紀，以賽亞和彌迦都在猶大傳講神的話。以賽亞書 2:2–4 和彌迦書 4:1–4 都描寫列國把刀打成犁頭。彌迦還多寫了一幅家常景象，每個人都能安坐在自己的葡萄樹和無花果樹下，再也沒有人驚嚇他們。</p>
+ <a href="#/books/23/2/verses">讀以賽亞書第二章 →</a></aside>
+ <section id="major"><h2>大先知書 <span lang="en">Major Prophets</span></h2>
+ <p>這組書卷從亞述威脅猶大的年代，讀到耶路撒冷陷落和百姓被擄的日子。《耶利米哀歌》只有五章，因傳統上與耶利米相連，緊接在《耶利米書》之後。書中的五首哀歌沒有署名。</p>
+ ${prophetList(23,27)}</section>
+ <section id="minor"><h2>小先知書 <span lang="en">Minor Prophets</span></h2>
+ <p>從《何西阿書》到《瑪拉基書》，十二卷篇幅較短的書在希伯來聖經中合為一卷，通稱「十二先知書」。其中有人向北國以色列發言，有人向南國猶大發言，也有人在被擄歸回後勉勵百姓重建家園。</p>
+ ${prophetList(28,39)}</section>
+ <details><summary>希伯來聖經的編排與延伸閱讀</summary>
+ <p>希伯來聖經分為律法書、先知書和聖卷。《以賽亞書》《耶利米書》《以西結書》和《十二先知書》列在後先知書，《耶利米哀歌》和《但以理書》則列在聖卷。</p>
+ <p><a href="https://bible.org/seriespage/major-prophets" target="_blank" rel="noopener">大先知書導論 ↗</a>　<a href="https://bible.org/node/3580" target="_blank" rel="noopener">小先知書導論 ↗</a>　<a href="https://bibleproject.com/guides/book-of-micah/" target="_blank" rel="noopener">彌迦書與十二先知書 ↗</a>　<a href="https://bible.usccb.org/bible/lamentations/0" target="_blank" rel="noopener">哀歌的成書背景 ↗</a></p></details>
+ <a class="link" href="#/books/23">回到以賽亞書 →</a>
+ </article>`
+}
 const peaceHero='<section class="hero"><div><small>2026.12.19　·　以賽亞書第 2 章</small><h2>他們要將刀打成犁頭</h2><p>列國相約上山學習神的道。先知轉向雅各家，邀請他們今天就在耶和華的光明中行走。</p><a class="go" href="#/books/23/2">閱讀第 2 章 →</a><a class="englink" href="#/books/23/2/verses">中英文經句</a></div><img src="peace.svg" alt="把刀劍鍛打成農具的鐵匠"></section>'
 const isaHero='<section class="hero"><div><small>歷史與地理　·　2026.12.18</small><h2>以賽亞書　第 1 章</h2><p>從猶大四王與亞述西征，讀到今日的中東地圖、區域戰事和各地信仰的變遷。</p><a class="go" href="#/books/23/1">閱讀歷史與地理　→</a><a class="englink" href="#/books/23/1/english">英文短文與單字表　→</a><a class="englink" href="#/books/23/1/conflict">現代戰事地圖　→</a></div><img src="judah.svg" alt="葡萄園看守棚與猶大山地"></section>'
 const card=i=>document.getElementById('card'+i).innerHTML
@@ -2099,7 +2200,7 @@ function chapterCard(book,n){
 }
 function bookCards(book){
  const list=chaptersByBook.get(book)
- if(!list)return '<p class="line">本卷尚未收錄讀經筆記。</p>'
+ if(!list)return prophetBooks[book]?'<p class="line">本卷尚未收錄分章筆記。</p>':'<p class="line">本卷尚未收錄讀經筆記。</p>'
  return list.map(n=>chapterCard(book,n)).join('')
 }
 function chapterTurn(book,n){
@@ -2124,6 +2225,11 @@ function readBook(book,first){
   const key=book+'/'+n
   const article=document.getElementById(readings[key]).content.querySelector('article').cloneNode(true)
   article.dataset.chapter=n
+  if(book===23){
+   const head=article.querySelector('h1')
+   const after=head.nextElementSibling?.matches('small')?head.nextElementSibling:head
+   after.insertAdjacentHTML('afterend',prophetChapter(n))
+  }
   // Section IDs such as "english" recur in successive chapters.
   for(const el of article.querySelectorAll('[id]')){
    if(!document.getElementById(el.id))continue
@@ -2187,6 +2293,7 @@ document.querySelectorAll('header nav a').forEach(a=>{
  else a.removeAttribute('aria-current')
 })
 if(collections.has(route))showCollection(route,route==='classical'&&num==='messiaen'?'messiaen':'')
+else if(route==='prophets')showProphets()
 else if(route==='updates')showUpdates(i)
 else if(route==='about')page.innerHTML=welcome
 else if(route==='missions'){
@@ -2196,7 +2303,7 @@ else if(route==='missions'){
 }
 else if(route==='books'&&readings[num+'/'+ch])readBook(i,Number(ch))
 else if(names[i-1]){
-page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
+page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+prophetIntro(i)+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
 }else{
 page.innerHTML='<section id="directory"><div class="row directory-heading"><h1>聖經書卷目錄</h1><a class="link" href="#/about">給讀者的話</a></div><div class="row filters"><div><button class="active">全部 66</button> <button>舊約 39</button> <button>新約 27</button> <button>已收錄</button></div><input aria-label="搜尋書卷" type="search" placeholder="搜尋書卷名稱"></div><small class="key"><b aria-hidden="true">●</b> 已收錄讀經筆記</small><div id="list"></div></section>'
 let mode=0,field=page.querySelector('input'),buttons=page.querySelectorAll('button')
@@ -2206,13 +2313,14 @@ buttons.forEach((b,m)=>{b.classList.toggle('active',m===mode);b.setAttribute('ar
 groups.forEach((g,k)=>{
 let links=''
 names.forEach((n,j)=>{let a=j+1;if(a>(ends[k-1]||0)&&a<=ends[k]&&[true,a<=39,a>39,chaptersByBook.has(a)][mode]&&n.includes(field.value.trim()))links+='<a href="#/books/'+a+'"><small>'+String(a).padStart(2,'0')+'</small>'+n+(chaptersByBook.has(a)?'<b>●</b>':'')+'</a>'})
-if(links)html+='<div class="group"><h2>'+(k<5?'舊約':'新約')+'　／　'+g+'</h2><div class="grid">'+links+'</div></div>'
+const guide=(k===3||k===4)?'<a class="prophet-entry" href="#/prophets" aria-label="閱讀大先知書與小先知書導讀">'+(k===3?'5':'12')+' 卷・先知書導讀 →</a>':''
+if(links)html+='<div class="group"><h2>'+(k<5?'舊約':'新約')+'　／　'+g+guide+'</h2><div class="grid">'+links+'</div></div>' 
 })
 page.querySelector('#list').innerHTML=html||'<p>查無符合的書卷，請改用其他書名或切換至全部。</p>'}
 field.oninput=filter;buttons.forEach((b,m)=>b.onclick=()=>{mode=m;field.value='';filter()});filter()
 }
 page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/updates">最近更新</a>　·　<a href="#/about">給讀者的話</a></footer>')
-document.title=current==='#/classical/messiaen'?'梅湘的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
+document.title=route==='prophets'?'大先知書與小先知書｜重讀聖經':current==='#/classical/messiaen'?'梅湘的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
 const name=route==='books'&&chapterPaths[num+'/'+ch]
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
 if(rootPage && (name||direct||new URLSearchParams(location.search).has('refresh'))){
@@ -2222,6 +2330,8 @@ if(rootPage && (name||direct||new URLSearchParams(location.search).has('refresh'
 }
 lastRendered=location.href
 const jump=location.hash.split('/')[4];if(i===1&&jump==='mission'&&document.getElementById('mission')){const block=document.getElementById('mission');block.scrollIntoView()}
+else if(route==='prophets'&&['major','minor'].includes(num))document.getElementById(num).scrollIntoView()
+else if(i===23&&ch==='1'&&jump==='isaiah-life')document.getElementById(jump).scrollIntoView()
 else if(ch==='1'&&((i===18&&jump==='job-uz')||(i===1&&jump==='pentateuch'))){
  const note=document.getElementById(jump)
  if(note){note.open=true;note.scrollIntoView({block:'start'})}
