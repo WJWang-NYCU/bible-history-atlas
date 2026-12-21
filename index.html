@@ -252,6 +252,19 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 @media(max-width:480px){.chapter-list a,.chapter-turn a{padding:6px 9px;font-size:15px}.chapter-list span{flex-basis:100%}.chapter-list{gap:6px}}
 
 @media(max-width:520px){.chapter-list:has(a:nth-of-type(5):last-of-type){display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.chapter-list:has(a:nth-of-type(5):last-of-type) a{padding:6px 1px;white-space:nowrap;font-size:clamp(13px,4vw,15px)}.chapter-list span{grid-column:1/-1}}
+.book-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.book-tools + section{margin-top:22px}
+.book-tools .reload-list{font:15px/1.6 system-ui,sans-serif;color:#365e54;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.newest-reading{display:flex;max-width:fit-content;align-items:center;text-align:left;gap:14px;background:#244c43;color:#fff;padding:10px 16px;line-height:1.55;margin:14px 0 18px}
+.newest-reading:hover,.newest-reading:focus-visible{background:#894227;color:white}
+.newest-reading small{color:#fff1c9;letter-spacing:1px;white-space:nowrap}
+.newest-reading strong{overflow-wrap:anywhere}
+@media(max-width:570px){
+ .newest-reading{max-width:none;gap:10px;padding:10px 12px;font-size:16px}
+ .newest-reading span{margin-left:auto}
+ .chapter-list.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .chapter-list.six span{grid-column:1/-1}
+}
 .ancestry5{--gold:#90501e;--green:#244e44}
 .ancestry5 .verse5{font-size:clamp(20px,3vw,25px);margin:26px 0 30px;line-height:1.7}
 .verse5 span{display:block;font:italic 19px/1.55 Georgia,serif;color:#485c55;margin:7px 0}
@@ -1703,13 +1716,23 @@ for(const key of Object.keys(readings)){
 for(const list of chaptersByBook.values())list.sort((a,b)=>a-b)
 const chapterLabel=(book,n)=>'第 '+n+(book===19?' 篇':' 章')
 const chapterTitle=(book,n)=>names[book-1]+' '+chapterLabel(book,n)+' ｜ 重讀聖經'
+function newestReading(book){
+ const list=chaptersByBook.get(book)
+ if(!list||list.length<2)return ''
+ const n=list[list.length-1],key=book+'/'+n
+ const title=document.getElementById(readings[key]).content.querySelector('h1')?.textContent.trim()
+ const label=chapterLabel(book,n)
+ const subject=title&&!title.startsWith(names[book-1]+'第')&&!title.startsWith(names[book-1]+' ')?'・'+title:''
+ const href=chapterPaths[key]||'#/books/'+key
+ return '<a class="newest-reading" href="'+href+'"><small>最新收錄</small><strong>'+label+subject+'</strong><span aria-hidden="true">→</span></a>'
+}
 function chapterMenu(book,current){
  const list=chaptersByBook.get(book)||[]
  if(list.length<2)return ''
  const links=list.map(n=>'<a href="#/books/'+book+'/'+n+'"'+(n===current?' aria-current="page"':'')+'>'+chapterLabel(book,n)+'</a>')
  const unit=book===19?'篇':'章'
  const hint=current?(list.includes(current+1)?'往下滑，接著讀下一'+unit:''):'選一'+unit+'開始閱讀，滑到文末可接著讀下一'+unit
- const menu='<nav class="chapter-list" aria-label="'+names[book-1]+'選'+unit+'">'+links.join('')+(hint?'<span>'+hint+'</span>':'')+'</nav>'
+ const menu='<nav class="chapter-list'+(list.length===6?' six':'')+'" aria-label="'+names[book-1]+'選'+unit+'">'+links.join('')+(hint?'<span>'+hint+'</span>':'')+'</nav>'
  if(list.length<=8)return menu
  return '<details class="chapter-picker"><summary>'+(current?chapterLabel(book,current)+'　':'')+'選'+unit+'（已收錄 '+list.length+' '+unit+'）</summary>'+menu+'</details>'
 }
@@ -1813,7 +1836,7 @@ else if(route==='missions'){
 }
 else if(route==='books'&&readings[num+'/'+ch])readBook(i,Number(ch))
 else if(names[i-1]){
-page.innerHTML='<a class="link" href="#/books">← 書卷目錄</a><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
+page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
 }else{
 page.innerHTML=(route?'':welcome+topics+hero)+'<section id="directory"><small>BOOKS　 /　66 卷</small><h2>聖經書卷目錄</h2><div class="row"><div><button class="active">全部</button> <button>舊約 39</button> <button>新約 27</button> <button>已收錄</button></div><input aria-label="搜尋書卷" placeholder="搜尋書卷名稱"></div><div id="list"></div></section>'
 let mode=0,field=page.querySelector('input'),buttons=page.querySelectorAll('button')
@@ -1832,7 +1855,7 @@ page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>�
 document.title=!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
 const name=route==='books'&&chapterPaths[num+'/'+ch]
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
-if(rootPage && (name||direct)){
+if(rootPage && (name||direct||new URLSearchParams(location.search).has('refresh'))){
  const clean=new URL(name||'./',siteRoot)
  if(!name||current.split('/').length>4)clean.hash=current
  if(clean.href!==location.href)history.replaceState(null,'',clean.href)
