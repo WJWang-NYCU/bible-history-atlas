@@ -7,15 +7,15 @@
 <meta property="og:title" content="重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew">
 <meta property="og:description" content="為重讀聖經的弟兄姊妹和初次接觸聖經的慕道友整理的讀經筆記。從地圖、年表、名畫與聖樂，細讀經文，並學習用英文分享所讀的內容。">
 <meta property="og:url" content="https://wjwang-nycu.github.io/bible-history-atlas/">
-<meta property="og:image" content="https://wjwang-nycu.github.io/bible-history-atlas/atlas.jpg?v=anew">
+<meta property="og:image" content="https://wjwang-nycu.github.io/bible-history-atlas/reading-bible-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="重讀聖經，歷史・地理・音樂・藝術，Reading the Bible Anew。手繪地中海古地圖。">
+<meta property="og:image:alt" content="打開的聖經、古地圖與樂譜。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew">
 <meta name="twitter:description" content="為重讀聖經的弟兄姊妹和初次接觸聖經的慕道友整理的讀經筆記。從地圖、年表、名畫與聖樂，細讀經文，並學習用英文分享所讀的內容。">
-<meta name="twitter:image" content="https://wjwang-nycu.github.io/bible-history-atlas/atlas.jpg?v=anew">
+<meta name="twitter:image" content="https://wjwang-nycu.github.io/bible-history-atlas/reading-bible-cover.jpg">
 <style>
 #directory h2:has(.prophet-entry){display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
 #directory .prophet-entry,.prophets-link,.prophet-source{font:15px/1.65 system-ui,sans-serif;color:#77401f;text-underline-offset:4px}
@@ -384,7 +384,10 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 @media(max-width:480px){.chapter-list a,.chapter-turn a{padding:6px 9px;font-size:15px}.chapter-list span{flex-basis:100%}.chapter-list{gap:6px}}
 
 @media(max-width:520px){.chapter-list:has(a:nth-of-type(5):last-of-type){display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.chapter-list:has(a:nth-of-type(5):last-of-type) a{padding:6px 1px;white-space:nowrap;font-size:clamp(13px,4vw,15px)}.chapter-list span{grid-column:1/-1}}
-.book-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.book-tools{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.book-tools .copy-chapter{order:1;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border:1px solid #8c9c91;border-radius:20px;background:#f2f4ec;color:#21473e;font:14px/1.7 system-ui,sans-serif}
+.book-tools .copy-chapter svg{width:16px;height:16px;flex-shrink:0}
+.book-tools .manual-link{order:2;width:100%;font-size:16px;min-width:0;box-sizing:border-box}
 .book-tools + section{margin-top:22px}
 .book-tools .reload-list{font:15px/1.6 system-ui,sans-serif;color:#365e54;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
 .newest-reading{display:flex;max-width:fit-content;align-items:center;text-align:left;gap:14px;background:#244c43;color:#fff;padding:10px 16px;line-height:1.55;margin:14px 0 18px}
@@ -2792,24 +2795,27 @@ const chapterPaths={
   "23/1": "isaiah-1.html",
   "23/2": "isaiah-2.html"
 }
+const bookPaths={"1":"book-genesis.html","2":"book-exodus.html","3":"book-leviticus.html","4":"book-numbers.html","5":"book-deuteronomy.html","6":"book-joshua.html","7":"book-judges.html","8":"book-ruth.html","9":"book-1-samuel.html","10":"book-2-samuel.html","11":"book-1-kings.html","12":"book-2-kings.html","13":"book-1-chronicles.html","14":"book-2-chronicles.html","15":"book-ezra.html","16":"book-nehemiah.html","17":"book-esther.html","18":"book-job.html","19":"book-psalms.html","20":"book-proverbs.html","21":"book-ecclesiastes.html","22":"book-song-of-songs.html","23":"book-isaiah.html","24":"book-jeremiah.html","25":"book-lamentations.html","26":"book-ezekiel.html","27":"book-daniel.html","28":"book-hosea.html","29":"book-joel.html","30":"book-amos.html","31":"book-obadiah.html","32":"book-jonah.html","33":"book-micah.html","34":"book-nahum.html","35":"book-habakkuk.html","36":"book-zephaniah.html","37":"book-haggai.html","38":"book-zechariah.html","39":"book-malachi.html","40":"book-matthew.html","41":"book-mark.html","42":"book-luke.html","43":"book-john.html","44":"book-acts.html","45":"book-romans.html","46":"book-1-corinthians.html","47":"book-2-corinthians.html","48":"book-galatians.html","49":"book-ephesians.html","50":"book-philippians.html","51":"book-colossians.html","52":"book-1-thessalonians.html","53":"book-2-thessalonians.html","54":"book-1-timothy.html","55":"book-2-timothy.html","56":"book-titus.html","57":"book-philemon.html","58":"book-hebrews.html","59":"book-james.html","60":"book-1-peter.html","61":"book-2-peter.html","62":"book-1-john.html","63":"book-2-john.html","64":"book-3-john.html","65":"book-jude.html","66":"book-revelation.html"}
 const siteRoot=new URL('./',location.href)
-function addCopyButton(nav,url) {
+function addCopyButton(nav,url,kind="本章") {
   const btn=document.createElement('button')
   btn.className='copy-chapter'
   btn.type='button'
   btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">複製分享連結</span>'
   const label=btn.querySelector('span')
+  const prompt=kind==='本卷'?'複製本卷分享連結':'複製分享連結'
+  label.textContent=prompt
   btn.onclick=async()=>{
     try {
       await navigator.clipboard.writeText(url)
-      label.textContent='已複製本章網址'
-      setTimeout(()=>label.textContent='複製分享連結',2600)
+      label.textContent='已複製'+kind+'網址'
+      setTimeout(()=>label.textContent=prompt,2600)
     } catch {
       const field=nav.querySelector('.manual-link')||document.createElement('input')
       field.className='manual-link'
       field.readOnly=true
       field.value=url
-      field.setAttribute('aria-label','本章分享網址')
+      field.setAttribute('aria-label',kind+'分享網址')
       nav.append(field)
       field.focus()
       field.select()
@@ -2991,7 +2997,7 @@ function bookCards(book){
 function chapterTurn(book,n){
  const prev=readings[book+'/'+(n-1)],next=readings[book+'/'+(n+1)]
  const back=prev?'<a rel="prev" href="#/books/'+book+'/'+(n-1)+'">← '+chapterLabel(book,n-1)+'</a>':''
- const forward=next?'<a rel="next" href="#/books/'+book+'/'+(n+1)+'">接讀'+names[book-1]+chapterLabel(book,n+1)+' →</a>':'<a href="#/books/'+book+'">'+names[book-1]+'目錄</a>'
+ const forward=next?'<a rel="next" href="#/books/'+book+'/'+(n+1)+'">接讀'+names[book-1]+chapterLabel(book,n+1)+' →</a>':'<a href="'+bookPaths[book]+'">'+names[book-1]+'目錄</a>'
  return '<nav class="chapter-turn" aria-label="章末導覽">'+back+forward+'</nav>'
 }
 let stopReading=()=>{}
@@ -3072,7 +3078,8 @@ stopReading()
 if(location.hash==='#/books/1/6/noah-michelangelo')history.replaceState(null,'','#/books/1/7/noah-michelangelo')
 let file=location.pathname.split('/').pop()
 const direct=Object.keys(chapterPaths).find(k=>chapterPaths[k]===file)
-const current=location.hash.startsWith('#/')?location.hash:(direct?'#/books/'+direct:'#/')
+const directBook=Object.keys(bookPaths).find(k=>bookPaths[k]===file)
+const current=location.hash.startsWith('#/')?location.hash:(direct?'#/books/'+direct:directBook?'#/books/'+directBook:'#/')
 let [,route,num,ch]=current.split('/'),i=Number(num)
 page.innerHTML=''
 const isDirectory=!route||(route==='books'&&!num)
@@ -3092,7 +3099,7 @@ else if(route==='missions'){
 }
 else if(route==='books'&&readings[num+'/'+ch])readBook(i,Number(ch))
 else if(names[i-1]){
-page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+prophetIntro(i)+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="#/books/'+(i-1)+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="#/books/'+(i+1)+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
+page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+prophetIntro(i)+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="'+bookPaths[i-1]+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="'+bookPaths[i+1]+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
 }else{
 page.innerHTML='<section id="directory"><div class="row directory-heading"><h1>聖經書卷目錄</h1><a class="link" href="#/about">給讀者的話</a></div><div class="row filters"><div><button class="active">全部 66</button> <button>舊約 39</button> <button>新約 27</button> <button>已收錄</button></div><input aria-label="搜尋書卷" type="search" placeholder="搜尋書卷名稱"></div><small class="key"><b aria-hidden="true">●</b> 已收錄讀經筆記</small><div id="list"></div></section>'
 let mode=0,field=page.querySelector('input'),buttons=page.querySelectorAll('button')
@@ -3101,18 +3108,23 @@ let html=''
 buttons.forEach((b,m)=>{b.classList.toggle('active',m===mode);b.setAttribute('aria-pressed',String(m===mode))})
 groups.forEach((g,k)=>{
 let links=''
-names.forEach((n,j)=>{let a=j+1;if(a>(ends[k-1]||0)&&a<=ends[k]&&[true,a<=39,a>39,chaptersByBook.has(a)][mode]&&n.includes(field.value.trim()))links+='<a href="#/books/'+a+'"><small>'+String(a).padStart(2,'0')+'</small>'+n+(chaptersByBook.has(a)?'<b>●</b>':'')+'</a>'})
+names.forEach((n,j)=>{let a=j+1;if(a>(ends[k-1]||0)&&a<=ends[k]&&[true,a<=39,a>39,chaptersByBook.has(a)][mode]&&n.includes(field.value.trim()))links+='<a href="'+bookPaths[a]+'"><small>'+String(a).padStart(2,'0')+'</small>'+n+(chaptersByBook.has(a)?'<b>●</b>':'')+'</a>'})
 const guide=(k===3||k===4)?'<a class="prophet-entry" href="#/prophets" aria-label="閱讀大先知書與小先知書導讀">'+(k===3?'5':'12')+' 卷・先知書導讀 →</a>':''
 if(links)html+='<div class="group"><h2>'+(k<5?'舊約':'新約')+'　／　'+g+guide+'</h2><div class="grid">'+links+'</div></div>' 
 })
 page.querySelector('#list').innerHTML=html||'<p>查無符合的書卷，請改用其他書名或切換至全部。</p>'}
 field.oninput=filter;buttons.forEach((b,m)=>b.onclick=()=>{mode=m;field.value='';filter()});filter()
 }
+if(route==='books'&&names[i-1]&&!ch){
+ const controls=page.querySelector('.book-tools')
+ addCopyButton(controls,new URL(bookPaths[i],siteRoot).href,'本卷')
+}
 page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/updates">最近更新</a>　·　<a href="#/about">給讀者的話</a></footer>')
 document.title=route==='prophets'?'大先知書與小先知書｜重讀聖經':current==='#/classical/messiaen'?'梅湘的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
-const name=route==='books'&&chapterPaths[num+'/'+ch]
+const isBook=route==='books'&&names[i-1]&&!ch
+const name=route==='books'&&(chapterPaths[num+'/'+ch]||(isBook?bookPaths[num]:undefined))
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
-if(rootPage && (name||direct||new URLSearchParams(location.search).has('refresh'))){
+if(rootPage && (name||direct||directBook||new URLSearchParams(location.search).has('refresh'))){
  const clean=new URL(name||'./',siteRoot)
  if(!name||current.split('/').length>4)clean.hash=current
  if(clean.href!==location.href)history.replaceState(null,'',clean.href)
@@ -3155,6 +3167,11 @@ const requested=new URLSearchParams(location.search).get('read')
 if(!location.hash&&['art','sabbath','jesus-sabbath','islam'].includes(requested))history.replaceState(null,'',location.pathname+location.search+'#/books/1/1/'+requested)
 if(!location.hash&&requested==='genesis3')history.replaceState(null,'',location.pathname+location.search+'#/books/1/3')
 page.addEventListener('click',event=>{
+ const bookLink=event.target.closest('a[href^="book-"][href$=".html"]')
+ if(bookLink&&!event.defaultPrevented&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&bookLink.target!=='_blank'){
+  const key=Object.keys(bookPaths).find(k=>bookPaths[k]===bookLink.getAttribute('href'))
+  if(key){event.preventDefault();history.pushState(null,'',new URL(bookPaths[key],siteRoot));render();return}
+ }
  const link=event.target.closest('a[href^="#/books/"]')
  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return
  const [,route,book,ch,id,...rest]=link.hash.split('/')

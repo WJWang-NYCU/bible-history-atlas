@@ -1,4 +1,4 @@
-// The seven share pages keep their own static metadata and use the same reader.
+// Book and chapter share pages keep their static metadata and use the same reader.
 (async () => {
   const link = document.querySelector('main a')
   try {
@@ -13,7 +13,7 @@
     document.getElementById('intro').replaceWith(...reader.head.querySelectorAll('style'))
     document.body.replaceChildren(...reader.body.childNodes)
     document.body.append(script)
-    if (!document.querySelector('#page article') && !location.hash) document.body.prepend(link)
+    if (!document.querySelector('#page > *') && !location.hash) document.body.prepend(link)
   } catch {
     if (!link.isConnected) document.body.prepend(link)
   }
