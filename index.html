@@ -458,6 +458,44 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 #lewis .sources{font:15px/2 system-ui,sans-serif}
 #lewis .sources a{display:inline-block;margin-right:15px}
 @media(max-width:490px){#lewis .broadcast{padding:15px}#lewis .broadcast h3{font-size:21px}#lewis th,#lewis td{padding:8px 5px}#lewis .listen{gap:2px 16px}#lewis p[lang=en]{font-size:18px}}
+
+.job2 [id]{scroll-margin-top:16px}
+.job2 .two-opening{display:grid;grid-template-columns:minmax(0,43%) 1fr;align-items:center;gap:clamp(22px,3vw,38px);margin:24px 0}
+.job2 .two-opening figure{margin:0}
+.job2 figure img{display:block;width:100%;height:auto}
+.job2 figcaption,.job2 .jref{font-size:.92rem;color:#535f56;line-height:1.75;margin:9px 0 0}
+.job2 figcaption a{white-space:normal}
+.job2 .art-en,.job2 blockquote span[lang=en]{display:block;font:1.14rem/1.56 Georgia,serif;color:#485850;margin:.35em 0 0}
+.job2 blockquote p{margin:0 0 1.15em}
+.job2 blockquote p:last-child{margin-bottom:0}
+.job2 sup{color:#864322;font:small Georgia,serif}
+.job2 .painting h3 span,.job2 dt span{display:block;font:italic 1.15rem/1.55 Georgia,serif;color:#51594c}
+.job2 #job-comforters figure{max-width:600px}
+.job2 .job-friends{margin:0}
+.job2 .job-friends div{padding:15px 0;border-top:1px solid #d6d1c2;display:grid;grid-template-columns:31% 1fr;gap:20px}
+.job2 dt{font-weight:600}
+.job2 dd{margin:0}
+.job2 dd span{white-space:nowrap;color:#874520;font-size:.93em}
+.job2 table{table-layout:fixed;overflow-wrap:anywhere}
+.job2 .score-note .sung-line{margin:14px 0 0;padding:10px 0}
+.job2 .score-note .libretto{margin:0}
+.job2 .score-note h3{text-wrap:balance}
+.job2 .score-note a{white-space:normal}
+.job2 .score-note .cue-note[lang=en]{font:1.04rem/1.5 Georgia,serif}
+.job2 #job-blues strong{font:italic 1.3rem/1.5 Georgia,serif}
+.hero.job2-cover h2{text-wrap:balance}
+.hero.job2-cover{grid-template-columns:56% 44%}
+.hero.job2-cover img{object-fit:contain;width:100%;min-height:0;height:auto;max-height:520px}
+@media(max-width:700px){
+.job2 .two-opening{display:block;margin-top:18px}
+.job2 .two-opening figure{max-width:380px;margin:0 auto 22px}
+.job2 .job-friends div{display:block}
+.job2 .job-friends dd{margin-top:6px}
+.job2 blockquote{padding-left:13px;font-size:1.16rem}
+.job2 .jump{gap:7px 16px;font-size:1rem}
+.job2 h1{font-size:clamp(1.48rem,6.5vw,1.85rem);text-wrap:balance}
+.hero.job2-cover img{max-height:360px}
+}
 .job1 .jherd{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dbd2be;border-block:1px solid #dbd2be;margin:1.25em 0}
 .job1 .jherd div{background:#f6f1e5;padding:10px 4px;text-align:center}.jherd dt{color:#6e472c;font-size:.9em}.jherd dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .job1 .jnews{padding-left:1.7em}.jnews li{border-top:1px solid #d7cbb7;padding:.65em 0}.jnews li::marker,.job1 .jnews b{color:#8b4828}
@@ -1137,6 +1175,103 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p><a href="https://bible.usccb.org/bible/isaiah/1">以賽亞書第 1 章及歷史註釋</a> · USCCB<br><a href="https://bible.usccb.org/bible/isaiah/7">亞哈斯與亞蘭、以色列聯軍</a> · USCCB<br><a href="https://www.britishmuseum.org/sites/default/files/2019-09/Arab_World_Resource_Web.pdf#page=27">拉吉攻城浮雕圖版與說明</a> · 大英博物館，頁 27</p>
 </article></template>
 <template id="card1"><div><a href="#/books/1/1"><span class="plate top"><img src="readings.svg" alt="水面、天空、飛鳥與陸地上的動物"></span><h2>創世記 第 1 章</h2></a><p>起初，神創造天地。從日月星辰到海裡的魚、空中的鳥，經文最後說到我們每一個人。</p><a class="go" href="#/books/1/1">閱讀全文 →</a><a class="englink" href="#/books/1/1/english">英文短文與單字表</a><a class="englink" href="#/books/1/1/mission">跨文化宣教與安息日</a><a class="englink" href="#/books/1/1/art">章末名畫｜中英導覽</a></div></template>
+<template id="job2"><article class="reading eden job2">
+<a href="#/books">書卷目錄</a>　／　<a href="#/books/18">約伯記</a>　／　第 2 章
+<h1>約伯的回答與三位朋友的沉默</h1>
+<div class="painting two-opening" id="job-wife" data-art="受妻子嘲諷的約伯" data-english="Job Mocked by His Wife" data-credit="喬治・德・拉圖爾（Georges de La Tour）">
+<figure><a href="job-2.jpg" target="_blank" rel="noopener" aria-label="放大欣賞拉圖爾的〈受妻子嘲諷的約伯〉"><img src="job-2.jpg" width="1576" height="2329" alt="燭光下，身穿紅衣的妻子彎下腰，一手舉到約伯額前。約伯坐著，抬頭看她。" fetchpriority="high"></a>
+<figcaption>喬治・德・拉圖爾〈受妻子嘲諷的約伯〉，十七世紀，布面油畫。法國埃皮納勒藏。<a href="https://pop.culture.gouv.fr/notice/joconde/M0536000572" target="_blank" rel="noopener">法國文化部藏品資料</a>　·　<a href="https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_044.jpg" target="_blank" rel="noopener">公共領域圖像</a></figcaption></figure>
+<div>
+<small>約伯記 2:7–10　·　十七世紀</small>
+<h2>燭光下的約伯夫婦</h2>
+<p>第一章裡，報信的人一個接一個來到約伯面前。他失去了兒女和財產。到了第二章，痛苦落在他自己身上。他渾身長瘡，坐在爐灰中，手裡拿著一塊碎陶片。</p>
+<p>法國畫家喬治・德・拉圖爾（Georges de La Tour，1593–1652）把兩人畫在一片昏暗中。妻子一手拿著蠟燭，另一隻手懸在約伯額前。約伯仰起臉，兩人的目光在微弱的燭光裡相遇。</p>
+<p class="art-en" lang="en">In Georges de La Tour’s <i>Job Mocked by His Wife</i>, Job looks up as his wife bends down to speak to him. A single candle lights the space between them.</p>
+</div></div>
+<nav class="jump" aria-label="約伯記第二章導覽"><a href="#/books/18/2/verses">中英文經文</a><a href="#/books/18/2/friends">三位朋友</a><a href="#/books/18/2/job-comforters">布萊克的版畫</a><a href="#/books/18/2/music">經文歌與舞劇</a><a href="#/books/18/2/english">英文短文與單字表</a></nav>
+<section id="verses">
+<small>約伯記 2:7–10　·　Job 2:7–10</small>
+<h2>約伯在爐灰中</h2>
+<div class="jref">本章經文選讀　·　中文《和合本》　／　英文為本站意譯</div>
+<blockquote>
+<p><sup>7</sup> 於是撒但從耶和華面前退去，擊打約伯，使他從腳掌到頭頂長毒瘡。<span lang="en">Satan left the presence of the Lord and struck Job with painful sores from the soles of his feet to the top of his head.</span></p>
+<p><sup>8</sup> 約伯就坐在爐灰中，拿瓦片刮身體。<span lang="en">Job sat among the ashes and scraped his skin with a piece of broken pottery.</span></p>
+<p><sup>9</sup> 他的妻子對他說：「你仍然持守你的純正嗎？你棄掉神，死了吧！」<span lang="en">His wife said to him, “Are you still holding on to your integrity? Curse God and die!”</span></p>
+<p><sup>10</sup> 約伯卻對他說：「你說話像愚頑的婦人一樣。噯！難道我們從神手裡得福，不也受禍嗎？」在這一切的事上約伯並不以口犯罪。<span lang="en">Job replied, “You’re talking like a foolish woman. Should we accept good things from God but refuse to accept trouble?” In all this, Job did not sin in what he said.</span></p>
+</blockquote>
+<p>「持守純正」這幾個字在本章出現了兩次。第 3 節，耶和華對撒但說，約伯遭遇這一切，仍然持守他的純正。第 9 節，妻子用同樣的話問約伯。讀者從一開始就知道神怎樣看約伯。至於約伯和妻子，經文沒有說他們知道天上的這段對話。</p>
+<a href="https://www.bible.com/zh-TW/bible/46/JOB.2" target="_blank" rel="noopener">閱讀約伯記第二章全文 ↗</a>
+</section>
+<section id="friends">
+<small>約伯記 2:11–13　·　Job 2:11–13</small>
+<h2>從三地趕來的朋友</h2>
+<p>以利法、比勒達和瑣法聽說約伯遭了災，各自從家鄉動身，約好一起去安慰他。遠遠望去，他們竟認不出約伯了。三人放聲大哭，撕裂外袍，把塵土向天揚起，撒在自己頭上。</p>
+<div class="painting" id="job-comforters" data-credit="威廉・布萊克（William Blake）">
+<h3>前來安慰約伯的朋友<span lang="en">Job’s Comforters</span></h3>
+<figure><a href="job2-blake.webp" target="_blank" rel="noopener" aria-label="放大閱讀布萊克的版畫與題字"><img src="job2-blake.webp" width="1324" height="1680" loading="lazy" alt="三個朋友從左邊走近，齊齊舉起雙手。約伯坐在右邊，妻子俯身靠著他。畫框上下刻著經文。"></a>
+<figcaption>威廉・布萊克（William Blake，1757–1827），《約伯記插圖》第 7 圖，1825–1826 年，銅版雕刻。紐約大都會藝術博物館藏，公共領域。<a href="https://www.metmuseum.org/art/collection/search/383459" target="_blank" rel="noopener">館藏原作</a></figcaption></figure>
+<p>畫面左邊，三位朋友同時舉起雙手。右邊的約伯歪著頭，妻子俯身靠近他。點開版畫，還能讀到布萊克刻在上下兩端的經文。上方是約伯回答妻子的話（2:10），下方是朋友遠遠望見他、認不出他的情景（2:12）。</p>
+<p class="art-en" lang="en">On the left, all three friends raise their hands in grief. Above the picture, Blake engraved Job’s reply to his wife. Below it, he tells us that the friends could hardly recognize Job.</p>
+</div>
+<h3>七天七夜</h3>
+<blockquote><p><sup>13</sup> 他們就同他七天七夜坐在地上，一個人也不向他說句話，因為他極其痛苦。<span lang="en">They sat on the ground with him for seven days and seven nights. No one said a word to him, because they could see how much he was suffering.</span></p></blockquote>
+<p>直到第三章，最先打破沉默的是約伯自己。他為自己的出生哀嘆。接下來，三位朋友才陸續開口。</p>
+<h3>三位朋友最初的發言</h3>
+<dl class="job-friends">
+<div><dt>提幔人以利法 <span lang="en">Eliphaz the Temanite</span></dt><dd>以利法先提起約伯從前怎樣扶助軟弱的人。如今苦難臨到約伯，他卻反問約伯，哪有無辜的人滅亡呢？<span>（4:3–7）</span></dd></div>
+<div><dt>書亞人比勒達 <span lang="en">Bildad the Shuhite</span></dt><dd>比勒達請約伯向前人求教。他說，人的一生很短，如同地上的影子，前幾代人累積的經驗值得聽。<span>（8:8–10）</span></dd></div>
+<div><dt>拿瑪人瑣法 <span lang="en">Zophar the Naamathite</span></dt><dd>瑣法希望神親自開口，向約伯顯明智慧的奧祕。他用天的高度和海的寬度，形容人很難測透神的智慧。<span>（11:5–9）</span></dd></div>
+</dl>
+<p class="jref">提幔在以東，以智慧聞名（耶利米書 49:7）。書亞和拿瑪的確切位置尚難考定。<a href="https://bible.usccb.org/bible/job/2" target="_blank" rel="noopener">約伯記 2:11 地名註釋</a></p>
+</section>
+<section id="music"><h2>約伯的回答與朋友的安慰</h2>
+<div class="score-note" id="job-lassus">
+<small>文藝復興時期經文歌　｜　約伯記 2:10、1:21</small>
+<h3>拉絮斯〈我們若從主手中領受美福〉</h3>
+<div class="work-title" lang="la">Orlando di Lasso · Si bona suscepimus</div>
+<p>十六世紀的作曲家拉絮斯把約伯在兩次苦難中說的話，放進同一首五聲部經文歌。歌聲先唱第二章約伯對妻子的回答，接著回到第一章，他聽完噩耗後所說的「賞賜的是耶和華，收取的也是耶和華」。</p>
+<a href="https://www.youtube.com/watch?v=c4C2CEPUrnI" target="_blank" rel="noopener">▶ YouTube 聆聽　Cinquecento 聲樂五重唱</a>
+<div class="sung-line"><div class="cue-label">約伯記 2:10　·　歌詞選句</div>
+<div class="sung-original" lang="la">Si bona suscepimus de manu Domini,<br>mala autem quare non sustineamus?</div>
+<div class="sung-zh">我們若從主手中領受美福，為何不能忍受患難呢？</div><div class="cue-note" lang="en">If we accept good things from the Lord, why should we not also bear hardship?</div></div>
+<div class="sung-line"><div class="cue-label">約伯記 1:21</div><div class="sung-original" lang="la">Dominus dedit, Dominus abstulit.</div>
+<div class="sung-zh">賞賜的是耶和華，收取的也是耶和華。</div><div class="cue-note" lang="en">The Lord gave, and the Lord took away.</div></div>
+<a class="libretto" href="https://www.notamos.co.uk/detail.php?scoreid=146086" target="_blank" rel="noopener">拉丁文歌詞與英譯 ↗</a>
+</div>
+<div class="score-note" id="job-dance">
+<small>管弦樂　｜　約伯記 2:11–13　·　1927–1930 年</small>
+<h3>佛漢・威廉斯《約伯》第六景〈安慰約伯的人之舞〉</h3>
+<div class="work-title" lang="en">Ralph Vaughan Williams · Job: A Masque for Dancing · Scene VI, Dance of Job’s Comforters</div>
+<p><a href="#/books/18/1/job-masque">第一章的第五景</a>裡，報信的人帶來噩耗。到了第六景，三位朋友出場。留意管弦樂團裡那支像在啜泣的薩克斯風。隨著樂聲愈來愈激動，已經可以聽出後來朋友與約伯爭辯的火氣。</p>
+<p>《約伯記》第二章停在七天七夜的靜默。舞劇把後來的爭辯也帶進了這一景。</p>
+<a href="https://www.youtube.com/watch?v=JS1hvuADwpU" target="_blank" rel="noopener">▶ YouTube 聆聽　第六景選段</a>
+<div class="credit">艾德里安・鮑爾特爵士（Sir Adrian Boult）指揮倫敦愛樂管弦樂團。純器樂，無歌詞。　<a href="https://downloads.bbci.co.uk/radio3/orchestras/symphonyorchestra/BBCSO_Barbican_17Mar_BeowulfJob.pdf#page=10" target="_blank" rel="noopener">BBC 節目冊</a></div>
+</div>
+<h3>英文詩歌</h3>
+<div id="job-blues" data-hymn="en" data-credit="Holy Groove · Job in Blues"><strong lang="en">Shall We Not Receive Evil?</strong>
+<p>這首歌收在 Holy Groove 的《Job in Blues》，曲名前標著「Job 2.10」。歌名裡的 <i lang="en">evil</i> 指約伯遭遇的災禍，和《和合本》裡的「受禍」相呼應。</p>
+<a href="https://www.youtube.com/watch?v=vpUYJhjDFFc" target="_blank" rel="noopener">▶ YouTube 聆聽　Job 2.10</a></div>
+</section>
+<section id="english"><small>用英文介紹約伯記第二章</small>
+<h2 lang="en">Seven Days and Seven Nights</h2>
+<p lang="en">Job had already lost his children and everything he owned. Then painful sores covered his body. He sat among the ashes and used a piece of broken pottery to scrape his skin.</p>
+<p lang="en">His wife asked why he still held on to his integrity. Job answered with a question of his own. If they were willing to accept good things from God, shouldn’t they also accept trouble?</p>
+<p lang="en">Three friends came to comfort him. From a distance, they could hardly recognize him. They wept and tore their robes. Then they sat down beside him. For seven days and seven nights, none of them said a word to him. Job was the first to speak.</p>
+<h3>單字與常用說法</h3>
+<table><thead><tr><th scope="col">English</th><th scope="col">中文</th></tr></thead><tbody>
+<tr><td lang="en">painful sores</td><td>疼痛的瘡</td></tr>
+<tr><td lang="en">sit among the ashes</td><td>坐在爐灰中</td></tr>
+<tr><td lang="en">a piece of broken pottery</td><td>一塊碎陶片（瓦片）</td></tr>
+<tr><td lang="en">hold on to one’s integrity</td><td>持守純正</td></tr>
+<tr><td lang="en">comfort a friend</td><td>安慰朋友</td></tr>
+<tr><td lang="en">from a distance</td><td>從遠處</td></tr>
+<tr><td lang="en">tear one’s robe</td><td>撕裂外袍</td></tr>
+<tr><td lang="en">sit beside someone</td><td>坐在某人身旁</td></tr>
+<tr><td lang="en">not say a word</td><td>一言不發</td></tr>
+</tbody></table>
+</section>
+<a href="#/books/18/2/verses">回到約伯記 2:7–10 ↑</a>
+</article></template>
 <template id="job1"><article class="reading eden job1">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/18">約伯記</a>　／　第 1 章
 <h1>約伯在悲痛中敬拜</h1>
@@ -2582,7 +2717,7 @@ const enochHero='<section class="hero enoch-cover"><div><small>創世記　第 5
 const jobHero='<section class="hero job-cover"><div><small>約伯記　第 1 章　·　詩歌與智慧書</small><h2>約伯在悲痛中敬拜</h2><p>約伯的七個兒子輪流作東，請三個姊妹同席。這一天，兒女正在長兄家裡吃飯喝酒，四個報信的人接連來到約伯面前。</p><a class="go" href="#/books/18/1">閱讀第 1 章 →</a><a class="englink" href="#/books/18/1/verses">約伯記 1:21–22 中英對照</a><a class="englink" href="#/books/18/1/suffering">阿奎那與路易斯談苦難</a><a class="englink" href="#/books/18/1/english">英文短文與單字表</a><a class="englink" href="#/books/18/1/music">詩歌、舞劇與布萊克的版畫</a></div><img src="job-1.jpg" alt="約伯一家設宴，遠方是成群的牲畜"></section>'
 const arkHero='<section class="hero ark-cover"><div><small>創世記　第 6 章</small><h2>挪亞的信心</h2><p>人們照常吃喝、嫁娶，挪亞卻已為全家預備方舟。《希伯來書》用「因著信」三個字，說明他為何這樣行。</p><a class="go" href="#/books/1/6">閱讀第 6 章 →</a><a class="englink" href="#/books/1/6/noah-readers">金口約翰與加爾文</a><a class="englink" href="#/books/1/6/english">英文短文與單字表</a><a class="englink" href="#/books/1/6/music">中英文詩歌與清唱劇</a><a class="englink" href="#/books/1/6/art">從鑲嵌畫到拉斐爾與提索</a></div><img src="genesis-6.jpg?v=faith" alt="挪亞的信心，提索畫中的挪亞站在光中"></section>'
 // Newest first. A new reading also appears before the archive until explicitly ordered.
-const updateOrder=['1/7','42/2','19/4','23/4','19/3','23/3','20/1','1/6','18/1','1/5','1/4','19/2','1/3','1/2','19/1','23/2','1/1','42/1','23/1']
+const updateOrder=['18/2','1/7','42/2','19/4','23/4','19/3','23/3','20/1','1/6','18/1','1/5','1/4','19/2','1/3','1/2','19/1','23/2','1/1','42/1','23/1']
 function showUpdates(requestedPage){
  const entries=[...Object.keys(readings).filter(key=>!updateOrder.includes(key)).reverse(),...updateOrder.filter(key=>readings[key])]
  const size=4, total=Math.max(1,Math.ceil(entries.length/size))
@@ -2638,6 +2773,7 @@ const chapterPaths={
   "1/6": "genesis-6.html",
   "1/7": "genesis-7.html",
   "18/1": "job-1.html",
+  "18/2": "job-2.html",
   "42/1": "luke-1.html",
   "42/2": "luke-2.html",
   "1/1": "genesis-1.html",
@@ -2682,7 +2818,7 @@ function addCopyButton(nav,url) {
 let lastRendered=''
 
 // The reader and the three indexes use the same chapter templates.
-const readings={'20/1':'prov1','18/1':'job1','1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','1/5':'gen5','1/6':'gen6','1/7':'gen7','19/1':'book19','19/2':'psalm2','19/3':'psalm3','19/4':'psalm4','23/1':'isa','23/2':'isa2','23/3':'isa3','23/4':'isa4','42/1':'book42','42/2':'luke2'}
+const readings={'20/1':'prov1','18/1':'job1','18/2':'job2','1/1':'book1','1/2':'gen2','1/3':'gen3','1/4':'gen4','1/5':'gen5','1/6':'gen6','1/7':'gen7','19/1':'book19','19/2':'psalm2','19/3':'psalm3','19/4':'psalm4','23/1':'isa','23/2':'isa2','23/3':'isa3','23/4':'isa4','42/1':'book42','42/2':'luke2'}
 const collections=new Map([
  ['art',['藝術作品','依書卷和章節排列。點圖放大，點章節連結閱讀畫作解說。','搜尋畫家、作品或經文']],
  ['classical',['古典音樂','依書卷和章節排列。點選「主要歌詞」可對照原文選句和中文大意。附時間的歌詞可直接點選，從該樂段開始聽。','搜尋作曲家、曲名、歌詞或經文']],
@@ -2837,7 +2973,8 @@ const shelterHero='<section class="hero gate-cover"><div><small>以賽亞書　�
 const psalm4Hero='<section class="hero"><div><small>詩篇　第 4 篇</small><h2>我必安然躺下睡覺</h2><p>你使我心裡快樂，勝過那豐收五穀新酒的人。</p><a class="go" href="#/books/19/4">閱讀詩篇第四篇 →</a><a class="englink" href="#/books/19/4/song">聆聽中英文詩歌</a></div><a href="#/books/19/4"><img src="psalm-4.jpg" loading="lazy" alt="想像中的大衛在夜裡安然入睡"></a></section>'
 const boardingHero='<section class="hero ark-cover"><div><small>創世記　第 7 章</small><h2>挪亞的方舟與大洪水</h2><p>挪亞一家和各樣動物進了方舟。水漲起來，托起了方舟，也淹沒了群山。</p><a class="go" href="#/books/1/7">閱讀第 7 章 →</a><a class="englink" href="#/books/1/7/ark-entry">動物進入方舟的版畫</a><a class="englink" href="#/books/1/7/flood">洪水與人的罪惡</a><a class="englink" href="#/books/1/7/noah-michelangelo">米開朗基羅〈洪水〉</a><a class="englink" href="#/books/1/7/english">英文短文與單字表</a></div><img src="noah-kircher-exterior.webp" width="1240" height="878" alt="基歇爾《挪亞方舟》中的動物進入方舟版畫"></section>'
 const nativityHero='<section class="hero ark-cover"><div><small>路加福音　第 2 章・1–20 節</small><h2>今天在大衛的城裡，為你們生了救主</h2><p>約瑟和馬利亞從拿撒勒前往伯利恆。耶穌降生，天使在野地把大喜的信息告訴牧羊人。</p><a class="go" href="#/books/42/2">閱讀第 2 章 →</a><a class="englink" href="#/books/42/2/journey">古地圖與人口登記</a><a class="englink" href="#/books/42/2/verses">天使報信・中英經文</a><a class="englink" href="#/books/42/2/music">中英文詩歌與古典音樂</a><a class="englink" href="#/books/42/2/art">藝術作品</a></div><img src="luke2-birth.webp" width="1450" height="816" alt="耶穌降生於伯利恆，馬利亞與約瑟在馬槽旁"></section>'
-const cards={'42/2':nativityHero,'1/7':boardingHero,'19/4':psalm4Hero,'23/4':shelterHero,'19/3':psalm3Hero,'23/3':gateHero,'20/1':proverbsHero,'18/1':jobHero,'1/2':gardenHero,'1/3':fallHero,'1/4':brothersHero,'1/5':enochHero,'1/6':arkHero,'19/1':psalmHero,'19/2':psalm2Hero,'23/1':isaHero,'23/2':peaceHero}
+const job2Hero='<section class="hero job2-cover"><div><small>約伯記　第 2 章　·　詩歌與智慧書</small><h2>約伯的回答與三位朋友的沉默</h2><p>約伯坐在爐灰中，拿瓦片刮身體。三位朋友從遠處望見他，竟認不出他來。他們坐在他身旁，七天七夜沒有對他說一句話。</p><a class="go" href="#/books/18/2">閱讀第 2 章 →</a><a class="englink" href="#/books/18/2/verses">約伯記 2:7–10 中英對照</a><a class="englink" href="#/books/18/2/friends">三位朋友與布萊克的版畫</a><a class="englink" href="#/books/18/2/music">經文歌、舞劇與英文詩歌</a><a class="englink" href="#/books/18/2/english">英文短文與單字表</a></div><img src="job-2.jpg" width="1576" height="2329" alt="喬治・德・拉圖爾筆下的約伯夫婦"></section>'
+const cards={'18/2':job2Hero,'42/2':nativityHero,'1/7':boardingHero,'19/4':psalm4Hero,'23/4':shelterHero,'19/3':psalm3Hero,'23/3':gateHero,'20/1':proverbsHero,'18/1':jobHero,'1/2':gardenHero,'1/3':fallHero,'1/4':brothersHero,'1/5':enochHero,'1/6':arkHero,'19/1':psalmHero,'19/2':psalm2Hero,'23/1':isaHero,'23/2':peaceHero}
 function chapterCard(book,n){
  if(n===1&&document.getElementById('card'+book))return '<section class="single">'+card(book)+'</section>'
  return cards[book+'/'+n]||'<p><a class="link" href="#/books/'+book+'/'+n+'">'+names[book-1]+' '+chapterLabel(book,n)+' →</a></p>'
