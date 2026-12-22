@@ -2796,6 +2796,7 @@ const chapterPaths={
   "23/2": "isaiah-2.html"
 }
 const bookPaths={"1":"book-genesis.html","2":"book-exodus.html","3":"book-leviticus.html","4":"book-numbers.html","5":"book-deuteronomy.html","6":"book-joshua.html","7":"book-judges.html","8":"book-ruth.html","9":"book-1-samuel.html","10":"book-2-samuel.html","11":"book-1-kings.html","12":"book-2-kings.html","13":"book-1-chronicles.html","14":"book-2-chronicles.html","15":"book-ezra.html","16":"book-nehemiah.html","17":"book-esther.html","18":"book-job.html","19":"book-psalms.html","20":"book-proverbs.html","21":"book-ecclesiastes.html","22":"book-song-of-songs.html","23":"book-isaiah.html","24":"book-jeremiah.html","25":"book-lamentations.html","26":"book-ezekiel.html","27":"book-daniel.html","28":"book-hosea.html","29":"book-joel.html","30":"book-amos.html","31":"book-obadiah.html","32":"book-jonah.html","33":"book-micah.html","34":"book-nahum.html","35":"book-habakkuk.html","36":"book-zephaniah.html","37":"book-haggai.html","38":"book-zechariah.html","39":"book-malachi.html","40":"book-matthew.html","41":"book-mark.html","42":"book-luke.html","43":"book-john.html","44":"book-acts.html","45":"book-romans.html","46":"book-1-corinthians.html","47":"book-2-corinthians.html","48":"book-galatians.html","49":"book-ephesians.html","50":"book-philippians.html","51":"book-colossians.html","52":"book-1-thessalonians.html","53":"book-2-thessalonians.html","54":"book-1-timothy.html","55":"book-2-timothy.html","56":"book-titus.html","57":"book-philemon.html","58":"book-hebrews.html","59":"book-james.html","60":"book-1-peter.html","61":"book-2-peter.html","62":"book-1-john.html","63":"book-2-john.html","64":"book-3-john.html","65":"book-jude.html","66":"book-revelation.html"}
+const homePath='reading-the-bible-anew.html'
 const siteRoot=new URL('./',location.href)
 function addCopyButton(nav,url,kind="本章") {
   const btn=document.createElement('button')
@@ -3122,9 +3123,9 @@ if(route==='books'&&names[i-1]&&!ch){
 page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/updates">最近更新</a>　·　<a href="#/about">給讀者的話</a></footer>')
 document.title=route==='prophets'?'大先知書與小先知書｜重讀聖經':current==='#/classical/messiaen'?'梅湘的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?'跨文化宣教｜重讀聖經':readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
 const isBook=route==='books'&&names[i-1]&&!ch
-const name=route==='books'&&(chapterPaths[num+'/'+ch]||(isBook?bookPaths[num]:undefined))
+const name=isDirectory?homePath:route==='books'&&(chapterPaths[num+'/'+ch]||(isBook?bookPaths[num]:undefined))
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
-if(rootPage && (name||direct||directBook||new URLSearchParams(location.search).has('refresh'))){
+if(rootPage && (name||direct||directBook||file===homePath||new URLSearchParams(location.search).has('refresh'))){
  const clean=new URL(name||'./',siteRoot)
  if(!name||current.split('/').length>4)clean.hash=current
  if(clean.href!==location.href)history.replaceState(null,'',clean.href)
