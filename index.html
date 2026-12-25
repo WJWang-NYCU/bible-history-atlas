@@ -809,7 +809,19 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 .composer-directory{margin:24px 0 30px}.composer-directory h2{margin:0 0 12px}.composer-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.composer-card{display:flex;flex-direction:column;gap:7px;text-decoration:none!important;color:inherit!important;background:#f8f5ec;border:1px solid #d5c9b3;border-radius:5px;padding:10px;min-width:0}.composer-card:hover,.composer-card:focus-visible{border-color:#8a5535;background:#f0e9da}.composer-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;border-radius:3px;background:#e6dfd2}.composer-card strong{color:#784026;font-size:1.08em}.composer-card small{line-height:1.4;color:#665a47}.composer-profile{display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);gap:22px;margin:20px 0 28px;align-items:start}.composer-profile figure{margin:0}.composer-profile img{width:100%;max-height:270px;object-fit:contain;background:#e6dfd2}.composer-profile figcaption{font-size:.78em;line-height:1.5;color:#695c48}.composer-profile h2{margin:0 0 7px}.composer-profile p{line-height:1.8;margin:.5em 0 1em}.composer-works{margin:26px 0}.composer-works article{padding:17px 0;border-top:1px solid #d5c9b3}.composer-works h3{margin:0 0 5px;color:#784026}.composer-works .work-title{font-style:italic;color:#665a47}.composer-works p{margin:7px 0;line-height:1.75}.composer-works .refs{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}.composer-works .refs a{white-space:normal}.composer-works .lyric-note{border-left:3px solid #bfa781;padding:9px 13px;background:#f6f1e6;margin:12px 0}.composer-future{font-size:.9em;color:#665a47}.composer-works details{margin:12px 0}.composer-works details summary{cursor:pointer;color:#784026}.composer-profile .source-note{font-size:.85em}.composer-profile .composer-era{color:#786747;font-size:.9em}.composer-chapter-link{display:block;margin:10px 0;font-size:.9em}.composer-works .work-type{font-size:.85em;color:#665a47}
 @media(max-width:650px){.composer-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.composer-profile{grid-template-columns:112px minmax(0,1fr);gap:14px}.composer-card img{max-height:200px;object-position:center 20%}.composer-profile h2{font-size:1.15em}}
 @media(max-width:370px){.composer-profile{grid-template-columns:1fr}.composer-profile figure{max-width:150px}}
-.related-composer-works{margin:24px 0;padding:12px 18px;border:1px solid #d5c9b3;background:#f8f5ec;border-radius:5px}.related-composer-works h3{margin:0 0 8px}.related-composer-works li{margin:7px 0}.related-composer-works small{color:#665a47}</style>
+.related-composer-works{margin:24px 0;padding:12px 18px;border:1px solid #d5c9b3;background:#f8f5ec;border-radius:5px}.related-composer-works h3{margin:0 0 8px}.related-composer-works li{margin:7px 0}.related-composer-works small{color:#665a47}
+/* Keep full scripture references readable on small screens. */
+:is(.psalm,.bilingual) .stanza > b{white-space:nowrap}
+:is(.psalm,.bilingual) .stanza > p{min-width:0;overflow-wrap:break-word}
+:is(.psalm,.bilingual) .stanza.stanza-reference{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:20px;row-gap:9px}
+:is(.psalm,.bilingual) .stanza.stanza-reference > b{grid-column:1/-1;grid-row:auto;display:block;white-space:normal;overflow-wrap:normal;word-break:normal;font:italic 19px/1.45 Georgia,serif;letter-spacing:0}
+:is(.psalm,.bilingual) .stanza.stanza-reference > p{grid-column:auto;grid-row:auto}
+@media(max-width:680px){
+ :is(.psalm,.bilingual) .stanza{grid-template-columns:28px minmax(0,1fr);gap:10px}
+ :is(.psalm,.bilingual) .stanza.stanza-reference{grid-template-columns:minmax(0,1fr);row-gap:8px}
+ :is(.psalm,.bilingual) .stanza.stanza-reference > p{grid-column:1;grid-row:auto}
+}
+</style>
 <header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/history" class="history-header-extra">聖經與教會史</a><a href="#/updates">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
 <template id="psalm6"><article class="reading psalm psalm-six">
@@ -913,7 +925,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <tr><td>鈸（<i lang="en">cymbals</i>）</td><td>大衛迎接約櫃時，以色列人使用多種樂器，包括鼓與鈸（撒母耳記下6:5）；歷代志上15:16亦記載安排歌唱者以琴、瑟和鈸伴奏。</td></tr>
 <tr><td>歌唱、反覆應答</td><td>詩篇有個人禱告、集體讚美及反覆出現的句式。詩篇136篇重複宣告神的慈愛永遠長存，尤其適合領唱與眾人回應；至於詩篇第五篇當時的實際唱法，已無從確定。</td></tr>
 </tbody></table>
-<div class="stanza"><b>詩篇 150:3–5</b><p>要用角聲讚美他，鼓瑟彈琴讚美他！<br>擊鼓跳舞讚美他！用絲弦的樂器和簫的聲音讚美他！<br>用大響的鈸讚美他！用高聲的鈸讚美他！</p><p class="source-note">中文和合本</p></div>
+<div class="stanza stanza-reference"><b>詩篇 150:3–5</b><p>要用角聲讚美他，鼓瑟彈琴讚美他！<br>擊鼓跳舞讚美他！用絲弦的樂器和簫的聲音讚美他！<br>用大響的鈸讚美他！用高聲的鈸讚美他！</p><p class="source-note">中文和合本</p></div>
 <h3>考古資料：古代近東的樂器組合</h3><p>非利士城市亞實突（Ashdod）出土了一件約公元前11世紀末至10世紀初的陶製器座，其樂師形象包括雙管樂器、框鼓、里拉琴及鈸。這件文物年代與大衛傳統所處的時代接近，展示了當時區域性的音樂文化；它不是大衛宮廷或以色列聖所樂隊的直接證據。也不能據此還原特定詩篇的旋律。</p><p class="source-note"><a href="https://www.posenlibrary.com/entry/musicians-ritual-stand" target="_blank" rel="noopener">觀看出土陶器與樂師造型：Musicians on Ritual Stand ↗</a>　·　<a href="https://www.posenlibrary.com/guide/music-and-dance-ancient-israel" target="_blank" rel="noopener">Posen Library of Jewish Culture and Civilization：古代以色列的音樂與舞蹈 ↗</a></p>
 <h3>從古代以色列到不同的基督教音樂傳統</h3>
 <p>基督教發源於古代猶太文化，後來傳向不同地區，形成多樣的敬拜方式。西方教會的聖詠、管風琴、合唱與和聲在不同歷史時期發展；十八世紀<a href="#/classical/bach">巴哈</a>的路德宗清唱劇與<a href="#/classical/handel">韓德爾</a>的神劇，都是極有價值的歐洲音樂藝術，但距離大衛時代已有數千年，不能以它們的樂器或聲響作為古代詩篇唯一的音樂標準。</p>
@@ -1139,13 +1151,13 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <section id="peace"><h2>安然行路，睡得香甜</h2>
 <p>第21–26節的意象富有詩意：智慧如同戴在頸上的美飾，伴隨人的腳步；白天可以坦然前行，夜晚可以不受恐懼支配而安睡。神的帶領既關乎道路的方向，也關乎人在道路上的心境。第26節揭示這份平安的來源：耶和華是我們的倚靠。</p>
 <p>這段經文與大衛在<a href="#/books/19/4">詩篇第四篇</a>的禱告相互呼應。</p>
-<div class="stanza"><b>詩篇 4:8</b><p>我必安然躺下睡覺，因為獨有你─耶和華使我安然居住。</p><p lang="en">In peace I will lie down and sleep, for you alone, LORD, make me dwell in safety.</p></div>
+<div class="stanza stanza-reference"><b>詩篇 4:8</b><p>我必安然躺下睡覺，因為獨有你─耶和華使我安然居住。</p><p lang="en">In peace I will lie down and sleep, for you alone, LORD, make me dwell in safety.</p></div>
 <p>夜深時，我們可以把尚未解決的事情、未知的明天及心中的掛慮交託給神。智慧的道路不只是走得正直，也是一條學習安息的道路。</p></section>
 <section id="kindness"><h2>今天能做的善事，就不要留到明天</h2>
 <p>第27–28節尤其美：前面談到人在神面前得到引導與平安，這裡立刻轉向身旁的鄰舍。手中若已有能力和資源可以幫助人，就應當把應有的善給予對方；不必讓需要幫助的人徒然等候。一個智慧的人不但懂得辨別是非，也願意及時採取行動。</p>
 <p>經文中的「應得的人」也讓我們想到公平：對他人應給的、應付的、應當履行的責任，都應及時完成。真智慧由敬畏神而生，在與人的相處中顯明。</p>
-<div class="stanza"><b>雅各書 4:17</b><p>人若知道行善，卻不去行，這就是他的罪了。</p><p lang="en">If someone knows the good they ought to do but fails to do it, that is sin.</p></div>
-<div class="stanza"><b>加拉太書 6:10</b><p>所以，有了機會就當向眾人行善，向信徒一家的人更當這樣。</p><p lang="en">Therefore, whenever we have the opportunity, let us do good to everyone, especially to those who belong to the household of faith.</p></div>
+<div class="stanza stanza-reference"><b>雅各書 4:17</b><p>人若知道行善，卻不去行，這就是他的罪了。</p><p lang="en">If someone knows the good they ought to do but fails to do it, that is sin.</p></div>
+<div class="stanza stanza-reference"><b>加拉太書 6:10</b><p>所以，有了機會就當向眾人行善，向信徒一家的人更當這樣。</p><p lang="en">Therefore, whenever we have the opportunity, let us do good to everyone, especially to those who belong to the household of faith.</p></div>
 <p>信靠、安息與行善，在第三章中形成一幅完整的生命圖畫：心仰賴神，腳走在祂的道路上，手則願意伸出去幫助有需要的人。</p></section>
 <section id="song"><h2>中英文敬拜詩歌</h2>
 <h3>以箴言第三章為經文的詩歌</h3>
@@ -1162,6 +1174,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="hymns">
 <a id="prov3-trust-obey" href="https://www.youtube.com/watch?v=CUZWU_CO0VI" target="_blank" rel="noopener" data-credit="North Richmond Alliance Church 網上詩班" data-play="國語詩班"><small>中文　·　網上詩班</small><strong>信靠順服</strong><i lang="en">Trust and Obey · 1887</i><span>YouTube 國語詩班</span></a>
 <a id="prov3-heavenly" href="https://www.youtube.com/watch?v=GtVUzmLGhL0" target="_blank" rel="noopener" data-credit="天韻合唱團" data-play="YouTube 官方 MV"><small>中文　·　天韻合唱團</small><strong>信靠耶穌真是甜美</strong><i lang="en">’Tis So Sweet to Trust in Jesus</i><span>YouTube 官方 MV</span></a>
+<a id="prov3-gods-way" href="https://www.youtube.com/watch?v=xb8O_XoTlHw" target="_blank" rel="noopener" data-credit="敬拜詩歌" data-play="YouTube"><small>中文　·　敬拜詩歌</small><strong>神的道路</strong><span>YouTube 聆聽</span></a>
 <a id="prov3-don-moen" href="https://www.youtube.com/watch?v=_rSWXf2Y4z0" target="_blank" rel="noopener" data-credit="Don Moen" data-play="YouTube 現場敬拜"><small>英文　·　Don Moen</small><strong lang="en">God Will Make a Way</strong><i>主必開路</i><span>YouTube 現場敬拜</span></a>
 </div>
 <p class="source-note"><a href="https://hymnary.org/hymn/UMH/467" target="_blank" rel="noopener">〈信靠順服〉聖詩資料</a>　·　<a href="https://www.nrac.ca/media-production/online-choir" target="_blank" rel="noopener">教會網上詩班曲目</a></p></section>
@@ -1198,7 +1211,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 </tbody></table>
 <p>整章反覆使用「路」「道」的意象。第12–15節描述偏離正道、在黑暗中行走的人；第20節再次勸人行善人的道。智慧能使人辨別道路的方向，但不表示虔敬的人從此不會遇到疾病、苦難或挫折。這與<a href="#/books/18/1">約伯記</a>對苦難的提醒相互呼應。</p></section>
 <section id="james"><h2>新約的呼應：從上頭來的智慧</h2><p>雅各書 3:13–18 同樣區分屬地的智慧與從上頭來的智慧。雅各所批評的是帶著嫉妒和自私野心的所謂智慧，而不是一般的學問或理性；真正的智慧從人的生活與待人的方式顯明。</p>
-<div class="stanza"><b>雅各書 3:17</b><p>惟獨從上頭來的智慧，先是清潔，後是和平，溫良柔順，滿有憐憫，多結善果，沒有偏見，沒有假冒。</p><p lang="en">But the wisdom from above is first pure, then peaceable, gentle and willing to yield, full of mercy and good fruits, impartial and sincere.</p></div>
+<div class="stanza stanza-reference"><b>雅各書 3:17</b><p>惟獨從上頭來的智慧，先是清潔，後是和平，溫良柔順，滿有憐憫，多結善果，沒有偏見，沒有假冒。</p><p lang="en">But the wisdom from above is first pure, then peaceable, gentle and willing to yield, full of mercy and good fruits, impartial and sincere.</p></div>
 <p>箴言強調正直、公平與仁義；雅各書強調清潔、和平、憐憫與真誠。兩段經文共同指向一種不以個人利益為最高目的、而是由神引導的生活。</p><p class="source-note"><a href="https://bible.usccb.org/bible/james/3" target="_blank" rel="noopener">雅各書 3:13–18・英文經文與註釋 ↗</a>　·　<a href="https://www.biblegateway.com/passage/?search=James%201%3A5&amp;version=CUV%3BKJV" target="_blank" rel="noopener">雅各書 1:5・缺少智慧就向神祈求 ↗</a></p></section>
 <section id="song"><h2>中英文敬拜詩歌</h2><p>〈成為我異象〉（Be Thou My Vision）源於愛爾蘭傳統聖詩，歌者祈求主成為自己真正的智慧與人生的中心，不以財富和世人的稱讚為首要目標。雖然不是逐節譜寫箴言第二章，卻與本章以及雅各書的屬天智慧相呼應。</p>
 <div class="hymns"><a id="prov2-zh" href="https://www.youtube.com/watch?v=THZIg3XV0k8" target="_blank" rel="noopener" data-credit="小麻雀詩歌" data-play="YouTube"><small>中文　·　小麻雀詩歌</small><strong>成為我異象</strong><i lang="en">Be Thou My Vision</i><span>▶　YouTube 敬拜詩歌</span></a>
@@ -1311,7 +1324,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <section id="ahaz"><h2>亞哈斯為什麼拒絕神給他的兆頭？</h2>
 <p>據7:2，聽到亞蘭與以法蓮聯手的消息，亞哈斯和百姓的心如風吹動林中的樹一樣顫抖。神派以賽亞帶著兒子施亞雅述（Shear-jashub，名字意為「餘民必歸回」）到上池的水道旁找亞哈斯。經文並未明說他為何在此處；一種合理的推測是，在戰事迫近的情況下，君王正關心水源與城防。</p>
 <p>以賽亞傳達的消息非常直接：對方只是兩根冒煙的火把殘頭，不必懼怕；他們企圖廢黜大衛王朝的計畫不會成功。但神也要求亞哈斯信靠祂。</p>
-<div class="stanza"><b>7:9</b><p>你們若是不信，定然不得立穩。</p><p lang="en">If you do not stand firm in faith, you will not stand firm at all.</p></div>
+<div class="stanza stanza-reference"><b>7:9</b><p>你們若是不信，定然不得立穩。</p><p lang="en">If you do not stand firm in faith, you will not stand firm at all.</p></div>
 <p>希伯來原文的「信」和「立穩」出自同一個字根（אמן，ʾ-m-n），將信靠與真正的安全緊緊連在一起。接著神主動允許亞哈斯求一個任意的兆頭來印證應許，亞哈斯卻拒絕了。</p>
 <table><thead><tr><th>亞哈斯的話</th><th>經文與歷史的對照</th></tr></thead><tbody>
 <tr><td>「我不試探耶和華」</td><td>申命記6:16確實禁止試探神；耶穌也曾在曠野受試探時引用它（太4:7）。但這次是神主動命令亞哈斯求兆頭，接受神的邀請並不等於試探祂。</td></tr>
@@ -2108,7 +2121,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <section id="egypt"><h2>埃及的試煉：亞伯蘭與撒萊 <span lang="en">12:10–20</span></h2>
 <p>亞伯蘭出發時七十五歲。根據創世記 17:17，他比撒萊大十歲，因此撒萊離開哈蘭時約六十五歲。到埃及時究竟過了多久，經文並未交代。即使年紀已長，經文仍明確指出撒萊容貌美麗（12:11、14）。</p>
 <p>因為害怕埃及人為了得到撒萊而殺害自己，亞伯蘭請她自稱是他的妹妹。法老的臣僕看見撒萊，向法老稱讚她，她便被帶進法老的宮中；亞伯蘭也因此得到牲畜和僕婢。然而耶和華因撒萊的緣故降災給法老及其全家，法老責問亞伯蘭為何沒有說她是妻子，最後將她還給亞伯蘭，命他們離開。</p>
-<div class="stanza"><b>12:18–19（節錄）</b><p>你這向我做的是什麼事呢？為什麼沒有告訴我她是你的妻子？……現在你的妻子在這裡，可以帶她走吧。</p><p lang="en">“What have you done to me? Why didn't you tell me she was your wife? … Now here is your wife. Take her and go.”</p></div>
+<div class="stanza stanza-reference"><b>12:18–19（節錄）</b><p>你這向我做的是什麼事呢？為什麼沒有告訴我她是你的妻子？……現在你的妻子在這裡，可以帶她走吧。</p><p lang="en">“What have you done to me? Why didn't you tell me she was your wife? … Now here is your wife. Take her and go.”</p></div>
 <p>後來創世記 20:12 交代撒萊亦是他的同父異母妹妹。這並不改變第十二章所呈現的問題：亞伯蘭隱瞞了夫妻關係，因恐懼而使撒萊面臨危險。經文沒有說明撒萊在宮中的詳細經歷。</p></section>
 <section id="commentary"><h2>歷代神學家對埃及事件的看法</h2>
 <h3>奧古斯丁 <span lang="en">Augustine of Hippo, 354–430</span></h3>
@@ -2169,7 +2182,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <h3>為何出埃及時不走較近的陸路？</h3>
 <small>出埃及記 13:17–18　｜　中文和合本／英文本站白話英譯</small>
 <div class="stanza"><b>17</b><p>法老容百姓去的時候，非利士地的道路雖近，神卻不領他們從那裡走；因為神說：「恐怕百姓遇見打仗後悔，就回埃及去。」</p><p lang="en">When Pharaoh let the people go, God did not lead them along the road through the land of the Philistines, although it was shorter. God said that if they faced war, they might change their minds and return to Egypt.</p></div>
-<div class="stanza"><b>18（節錄）</b><p>所以神領百姓繞道而行，走紅海曠野的路。</p><p lang="en">So God led the people around by the wilderness route toward the Red Sea.</p></div>
+<div class="stanza stanza-reference"><b>18（節錄）</b><p>所以神領百姓繞道而行，走紅海曠野的路。</p><p lang="en">So God led the people around by the wilderness route toward the Red Sea.</p></div>
 <p><b>渡紅海並非從埃及前往迦南在地理上的必經之路。</b> 出埃及記清楚指出，神沒有引領百姓走較近的道路，因為他們可能遇到戰事而想退回埃及。這段經文讓我們看到，神所引導的道路不必然是最短的道路，也不只是地理上的選擇。日後閱讀出埃及記時，可再對照這段地理背景。</p>
 <p class="source-note"><a href="https://www.biblegateway.com/passage/?search=Genesis%2012%3A10%3BExodus%202%3A15%3BExodus%2013%3A17-18%3BExodus%2014&amp;version=CUV%3BKJV" target="_blank" rel="noopener">創世記與出埃及記經文對照 ↗</a>　·　<a href="https://library.biblicalarchaeology.org/department/new-dig-reports-along-the-ways-of-horus/" target="_blank" rel="noopener">Biblical Archaeology Society：北西奈古代交通廊道 ↗</a>　·　<a href="https://www.suezcanal.gov.eg/english/about/suezcanal/pages/canalhistory.aspx" target="_blank" rel="noopener">蘇伊士運河管理局：運河歷史 ↗</a></p>
 </section>
@@ -2243,7 +2256,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <p>這裡有兩個拿鶴：他拉的父親與他拉的兒子同名。另外，亞伯蘭的兄弟哈蘭（Haran）與他拉一家後來定居的哈蘭城（Harran）是不同的人與地方。</p></section>
 <section id="journey"><h2>從迦勒底的吾珥到哈蘭</h2>
 <figure><a href="gen11-journey.jpg" target="_blank" rel="noopener"><img src="gen11-journey.jpg" width="1782" height="1254" loading="lazy" alt="以現代國界和河流為底圖，標出今日伊拉克南部的吾珥、巴比倫、土耳其東南部的哈蘭和迦南；虛線顏色區分第十一章抵達哈蘭與第十二章前往迦南的方向。"></a><figcaption>他拉一家與亞伯蘭的旅程。褐色虛線為第11章；綠色虛線為第12章。地點與箭線為概略示意，非經文所記錄的確切古道。點圖放大。</figcaption></figure>
-<div class="stanza"><b>11:31</b><p>他拉帶著他兒子亞伯蘭和他孫子哈蘭的兒子羅得，並他兒婦亞伯蘭的妻子撒萊，出了迦勒底的吾珥，要往迦南地去；他們走到哈蘭，就住在那裡。</p><p lang="en">Terah took his son Abram, his grandson Lot, the son of Haran, and his daughter-in-law Sarai, Abram's wife. They left Ur of the Chaldeans for Canaan, but when they reached Harran, they settled there.</p></div>
+<div class="stanza stanza-reference"><b>11:31</b><p>他拉帶著他兒子亞伯蘭和他孫子哈蘭的兒子羅得，並他兒婦亞伯蘭的妻子撒萊，出了迦勒底的吾珥，要往迦南地去；他們走到哈蘭，就住在那裡。</p><p lang="en">Terah took his son Abram, his grandson Lot, the son of Haran, and his daughter-in-law Sarai, Abram's wife. They left Ur of the Chaldeans for Canaan, but when they reached Harran, they settled there.</p></div>
 <table><thead><tr><th>聖經地名</th><th>今天的位置及意義</th></tr></thead><tbody>
 <tr><td>吾珥<br><small>Ur of the Chaldeans</small></td><td>通常辨識為今伊拉克南部納西里耶附近的古城吾珥，也有其他地點的辨識說法。他拉家族原居於此。<br><a href="https://www.google.com/maps?q=30.963,46.103" target="_blank" rel="noopener">現代地圖 ↗</a></td></tr>
 <tr><td>哈蘭<br><small>Harran</small></td><td>今土耳其東南部，靠近敘利亞邊界。他拉一家在此定居，他拉在此去世（11:32）。<br><a href="https://www.google.com/maps?q=36.865,39.031" target="_blank" rel="noopener">現代地圖 ↗</a></td></tr>
@@ -4162,7 +4175,7 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 <div class="bilingual"><div class="stanza"><b>68</b><p>主─以色列的神是應當稱頌的！因他眷顧他的百姓，為他們施行救贖。</p><p lang="en">Blessed be the Lord God of Israel; for he hath visited and redeemed his people,</p></div>
 <div class="stanza"><b>76</b><p>孩子啊！你要稱為至高者的先知；因為你要行在主的前面，預備他的道路，</p><p lang="en">And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;</p></div>
 <div class="stanza"><b>77</b><p>叫他的百姓因罪得赦，就知道救恩。</p><p lang="en">To give knowledge of salvation unto his people by the remission of their sins,</p></div>
-<div class="stanza"><b>78–79</b><p>因我們神憐憫的心腸，叫清晨的日光從高天臨到我們，要照亮坐在黑暗中死蔭裡的人，把我們的腳引到平安的路上。</p><p lang="en">Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.</p></div></div>
+<div class="stanza stanza-reference"><b>78–79</b><p>因我們神憐憫的心腸，叫清晨的日光從高天臨到我們，要照亮坐在黑暗中死蔭裡的人，把我們的腳引到平安的路上。</p><p lang="en">Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.</p></div></div>
 </section>
 <aside id="john-music" class="score-note"><small>聖經與音樂　｜　路加福音 1:68–79　·　拉丁文經文</small><h3>撒迦利亞頌</h3><div class="work-title">Benedictus — Canticle of Zechariah</div><p>這段經文是教會晨禱中傳統吟唱的頌歌之一（天主教晨禱與聖公會早禱皆有使用）。這個版本取自義大利作曲家卡洛・傑蘇阿爾多（Carlo Gesualdo, 1566–1613）的聖週作品，合唱以拉丁文唱出完整的撒迦利亞頌。影片說明附英文經文。</p><div class="track-list"><a href="https://www.youtube.com/watch?v=GkT81a2gWKg" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Gesualdo · Benedictus（Tenet Vocal Artists）</a></div><details class="sung" open><summary>主要歌詞<span>拉丁文選句與中文大意</span></summary>
 <div class="sung-line"><span class="cue-label">撒迦利亞稱頌神・路加福音 1:68</span><div class="sung-original" lang="la">Benedictus Dominus Deus Israel …</div><div class="sung-zh">主以色列的神應當受稱頌，因祂眷顧了自己的百姓，救贖了他們。</div></div>
