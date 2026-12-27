@@ -51,6 +51,18 @@
 
 article .reading-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;margin:8px 0 18px;color:#59665d;font:14px/1.65 system-ui,sans-serif}
 article .reading-credit a{color:#75492e;font:inherit;text-underline-offset:3px}
+/* Complete chapter text: Spring Bible (FHL), Traditional Chinese Union Version. */
+.bible-fulltext{margin:10px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;font:15px/1.65 system-ui,sans-serif}
+.bible-fulltext a{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;min-height:44px;box-sizing:border-box;border:1px solid #81998d;border-radius:4px;color:#244c43;background:#f2f4ec;text-decoration:none;font-weight:600}
+.bible-fulltext a:hover,.bible-fulltext a:focus-visible{background:#244c43;color:#fff}
+.bible-fulltext small{color:#59665d;font:14px/1.5 system-ui,sans-serif}
+.bible-chapters{margin:14px 0 20px;border:1px solid #c7c7b9;border-radius:4px;padding:9px 13px;color:#244c43;background:transparent}
+.bible-chapters summary{cursor:pointer;font:600 15px/1.7 system-ui,sans-serif;padding:5px 0}
+.bible-chapters p{font:14px/1.6 system-ui,sans-serif;color:#59665d;margin:8px 0}
+.bible-chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0 4px}
+.bible-chapters-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:3px 5px;color:#244c43;border:1px solid #c5cabb;border-radius:3px;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;text-decoration:none}
+.bible-chapters-grid a:hover,.bible-chapters-grid a:focus-visible{background:#244c43;color:white}
+
 .isa-warning{margin:32px 0 38px;scroll-margin-top:18px;border-top:2px solid #34594e;padding-top:18px}
 article .isa-warning h2{margin:6px 0 16px}
 article .isa-warning blockquote{margin:20px 0;padding:4px 0 4px clamp(14px,3vw,24px);border-left:3px solid #a76a3f}
@@ -6056,6 +6068,24 @@ function newestReading(book){
  const href=chapterPaths[key]||'#/books/'+key
  return '<a class="newest-reading" href="'+href+'"><small>最新收錄</small><strong>'+label+subject+'</strong><span aria-hidden="true">→</span></a>'
 }
+// FHL uses the chapter's cumulative index across all 66 Protestant Bible books (1–1189).
+const fhlChapterCounts=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22]
+function fhlChapterUrl(book,n){
+ if(!Number.isInteger(book)||!Number.isInteger(n)||book<1||book>66||n<1||n>fhlChapterCounts[book-1])return ''
+ const chap=fhlChapterCounts.slice(0,book-1).reduce((sum,count)=>sum+count,0)+n
+ return 'https://springbible.fhl.net/Bible2/cgic201/read201.cgi?ver=big5&na=0&chap='+chap+'&ft=0&temp=-1&tight=0'
+}
+function fhlChapterLink(book,n){
+ const url=fhlChapterUrl(book,n)
+ return url?'<div class="bible-fulltext"><a href="'+url.replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer" aria-label="閱讀'+names[book-1]+chapterLabel(book,n)+'完整聖經經文（另開視窗）">閱讀本'+(book===19?'篇':'章')+'完整經文 <span aria-hidden="true">↗</span></a><small>信望愛聖經・中文和合本</small></div>':''
+}
+function fhlBookChapters(book){
+ const total=fhlChapterCounts[book-1]
+ if(!total)return ''
+ const unit=book===19?'篇':'章'
+ const links=Array.from({length:total},(_,idx)=>{const n=idx+1;return '<a href="'+fhlChapterUrl(book,n).replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer" aria-label="閱讀'+names[book-1]+chapterLabel(book,n)+'完整經文（另開視窗）">'+n+unit+'</a>'}).join('')
+ return '<details class="bible-chapters"><summary>閱讀完整聖經經文（全 '+total+' '+unit+'）</summary><p>信望愛聖經・中文和合本。無論讀經筆記是否收錄，均可直接開啟該'+unit+'全文。</p><div class="bible-chapters-grid">'+links+'</div></details>'
+}
 function chapterMenu(book,current){
  const list=chaptersByBook.get(book)||[]
  if(list.length<2)return ''
@@ -6161,7 +6191,7 @@ function readBook(book,first){
   const heading=article.querySelector('h1')
   heading.insertAdjacentHTML('beforebegin','<a class="history-more" href="#/history/books/'+book+'">本卷作者、成書年代與原文 →</a>')
   const creditAnchor=heading.nextElementSibling?.matches('small')?heading.nextElementSibling:heading
-  creditAnchor.insertAdjacentHTML('afterend','<div class="reading-credit"><span>讀經補充文字由 AI 起草</span><a href="#/about">編寫說明</a></div>')
+  creditAnchor.insertAdjacentHTML('afterend',fhlChapterLink(book,n)+'<div class="reading-credit"><span>讀經補充文字由 AI 起草</span><a href="#/about">編寫說明</a></div>')
   linkChapterComposers(article,key)
   if(key==='1/9'&&!article.querySelector('#noah-islam-covenant')){
    article.insertAdjacentHTML('beforeend',"<section id=\"noah-islam-covenant\" class=\"sabbath-study noah-crossculture\"><small>跨文化宣教　｜　創世記 9:8–17、28–29；《古蘭經》11:48、29:14</small><h2>洪水之後的祝福與彩虹之約</h2><p>創世記第9章記載神與挪亞及所有活物立約，並以彩虹為記號。古蘭經11:48記載挪亞蒙賜平安與祝福，但無相應的彩虹立約敘事。創世記9:29記載挪亞一生950年；古蘭經29:14所說的950年是他在族人中度過的時間。</p><p><a href=\"#/missions/noah\">跨文化宣教：挪亞在聖經與古蘭經中的完整比較 →</a></p></section>")
@@ -6315,7 +6345,7 @@ else if(route==='missions'){
 }
 else if(route==='books'&&readings[num+'/'+ch])readBook(i,Number(ch))
 else if(names[i-1]){
-page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+historyBookNote(i)+prophetIntro(i)+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="'+bookPaths[i-1]+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="'+bookPaths[i+1]+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
+page.innerHTML='<div class="book-tools"><a class="link" href="#/books">← 書卷目錄</a><a class="reload-list" href="./?refresh='+Date.now()+'#/books/'+i+'">重新整理目錄</a></div><section><small>BOOK '+String(i).padStart(2,'0')+'　·　'+(i<40?'舊約':'新約')+'　／　'+groups[ends.findIndex(x=>i<=x)]+'</small><h1>'+names[i-1]+'</h1>'+fhlBookChapters(i)+historyBookNote(i)+prophetIntro(i)+newestReading(i)+chapterMenu(i)+bookCards(i)+'</section><section class="row book-turn">'+(i>1?'<a href="'+bookPaths[i-1]+'"><small>← 上一卷</small>'+names[i-2]+'</a>':'<span></span>')+(i<66?'<a href="'+bookPaths[i+1]+'"><small>下一卷 →</small>'+names[i]+'</a>':'')+'</section>'
 }else{
 page.innerHTML='<section id="directory"><div class="row directory-heading"><h1>聖經書卷目錄</h1><a class="link" href="#/history/books">66卷作者與成書資料</a><a class="link" href="#/about">給讀者的話</a></div><div class="row filters"><div><button class="active">全部 66</button> <button>舊約 39</button> <button>新約 27</button> <button>已收錄</button></div><input aria-label="搜尋書卷" type="search" placeholder="搜尋書卷名稱"></div><small class="key"><b aria-hidden="true">●</b> 已收錄讀經筆記</small><div id="list"></div></section>'
 let mode=0,field=page.querySelector('input'),buttons=page.querySelectorAll('button')
