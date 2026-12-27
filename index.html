@@ -836,15 +836,12 @@ article[data-chapter]+article[data-chapter]{margin-top:26px;border-top:2px solid
 .luke4-tests{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:18px 0}.luke4-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;border-top:1px solid #ded4c0;padding:8px 0}.luke4-pair p[lang=en]{font-family:Georgia,serif;font-size:0.96em;color:#40534b}.luke4-pair p{overflow-wrap:break-word;min-width:0}@media(max-width:680px){.luke4-pair{grid-template-columns:1fr;gap:0}.luke4-pair p[lang=en]{margin-top:0;padding-bottom:4px}}.luke4-tests>div{min-width:0;border:1px solid #d5c8b1;border-radius:8px;background:#f7f1e3;padding:16px}.luke4-tests h3{font-size:1.22em;margin:0 0 12px}.luke4-tests h3 small{display:block;font-size:.68em;color:#765b48;font-weight:400}.luke4-tests p{margin:.6em 0;line-height:1.7}.luke4 .birth-table th{width:36%;word-break:normal;overflow-wrap:break-word}.luke4 .birth-table td{overflow-wrap:break-word}.luke4 .painting img{display:block;margin:auto}@media(max-width:780px){.luke4-tests{grid-template-columns:1fr}.luke4-tests>div{padding:14px}.luke4 .birth-table th{width:32%;}.luke4 .birth-table td,.luke4 .birth-table th{padding:10px;}}
 .ps7-movement{display:grid;gap:12px;margin:18px 0}.ps7-movement>div{padding:14px 18px;border-left:3px solid #8b725e;background:#f0ecdf}.ps7-movement>div:nth-child(n+3){background:#e8eee4;border-color:#466b55}.ps7-movement p{margin:.35em 0;line-height:1.65}.ps7-movement p[lang=en]{font:1em/1.6 Georgia,serif;color:#506057}.psalm-seven .painting figure img{display:block;max-width:100%;margin-inline:auto}.psalm-seven table th:first-child,.psalm-seven table td:first-child{width:33%;overflow-wrap:break-word}.psalm-seven table td{word-break:normal;overflow-wrap:break-word}
 
-/* A visible historical-atlas entry on both desktop and small screens. */
-header nav a.history-archaeology-entry{color:#234f43;font-weight:700;text-decoration:none;white-space:normal}
-header nav a.history-archaeology-entry:hover{text-decoration:underline}
-header nav a.history-archaeology-entry span{font-weight:400;font-size:.86em}
-@media(min-width:881px){header nav a.history-archaeology-entry{border-left:1px solid #c9bfa8;padding-left:16px}header nav a.history-archaeology-entry span{display:none}}
-@media(max-width:880px){header nav a.history-archaeology-entry{grid-column:1/-1;border-top:1px solid #c9bfa8;border-bottom:1px solid #c9bfa8;background:#efeadd;padding:10px 4px;margin-top:0;line-height:1.5;font-size:15px}header nav a.history-archaeology-entry span{display:inline;color:#80512d}}
-@media(max-width:380px){header nav a.history-archaeology-entry{font-size:14px}header nav a.history-archaeology-entry span{font-size:.84em}}
+/* Keep all homepage categories on the same visual level. */
+header.home nav{column-gap:20px}
+header nav a:nth-child(4),header.home nav a:nth-child(4){border-left:0;padding-left:0}
+@media(max-width:880px){header nav,header.home nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center;width:100%}header nav a,header.home nav a{padding:9px 2px;line-height:1.5;border-bottom:0}header nav a:nth-child(n+4){border-top:1px solid #ded9ca}}
 </style>
-<header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/history" class="history-header-extra">聖經與教會史</a><a href="#/updates">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a><a href="#/theologians">神學家</a><a class="history-archaeology-entry" href="assyrian-babylonian-persian-empires.html">歷史與考古<span> · 亞述、巴比倫與波斯帝國</span></a></nav></header>
+<header><a class="brand" href="#/"><span class="site-name">重讀聖經</span><span class="site-themes">歷史・地理・音樂・藝術</span><span class="site-en" lang="en">Reading the Bible Anew</span></a><nav aria-label="網站導覽"><a href="#/books">書卷目錄</a><a href="#/history" class="history-header-extra">聖經與教會史</a><a href="./#/archaeology">歷史與考古</a><a href="#/updates">最近更新</a><a href="#/missions">跨文化宣教</a><a href="#/theologians">神學家</a><a href="#/art">藝術作品</a><a href="#/classical">古典音樂</a><a href="#/hymns">中英文詩歌</a></nav></header>
 <main id="page"></main>
 <template id="psalm9"><article class="reading psalm psalm-nine">
 <a href="#/books">書卷目錄</a>　／　<a href="#/books/19">詩篇</a>　／　第 9 篇
@@ -5962,6 +5959,9 @@ document.querySelectorAll('header nav a').forEach(a=>{
 if(collections.has(route))showCollection(route,route==='classical'&&Object.hasOwn(composerProfiles,num)?num:'')
 else if(route==='theologians')showTheologians(num)
 else if(route==='history')showHistory(num,ch)
+else if(route==='archaeology'){
+ page.innerHTML='<article class="historyhub"><h1>歷史與考古</h1><p lang="en">History and Archaeology</p><p>從帝國疆域、古代城邑、歷史年表、博物館典藏與考古發現，認識聖經記載的時代背景。</p><h2>歷史與考古專題</h2><div class="history-entrygrid"><a href="assyrian-babylonian-persian-empires.html"><h2>亞述、巴比倫與波斯帝國的興衰</h2><p>從以賽亞書到被擄歸回：帝國地圖、年表、柏林與倫敦的文物，以及相關經文。</p><span>閱讀專題 →</span></a></div><h2>延伸閱讀</h2><div class="history-entrygrid"><a href="./#/history/rome"><h2>羅馬帝國與早期基督教</h2><p>新約與早期教會的帝國背景。</p><span>閱讀 →</span></a><a href="./#/history/canon"><h2>聖經的形成與正典</h2><p>了解死海古卷、古抄本與聖經文本的傳承。</p><span>閱讀 →</span></a></div></article>'
+}
 else if(route==='prophets')showProphets()
 else if(route==='updates')showUpdates(i)
 else if(route==='about')page.innerHTML=welcome
@@ -6015,8 +6015,8 @@ if(topicKey){
   const topicUrl=new URL(topicPaths[topicKey],siteRoot);if(route==='theologians'&&Object.hasOwn(theologianProfiles,num))topicUrl.hash='/theologians/'+num;addCopyButton(share,topicUrl.href,'本專區')
  }
 }
-page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/history">聖經與教會史</a>　·　<a href="#/theologians">神學家</a>　·　<a href="#/updates">最近更新</a>　·　<a href="#/about">給讀者的話</a></footer>')
-document.title=route==='theologians'?(theologianProfiles[num]?.name||'歷代神學家與聖經詮釋')+'｜重讀聖經':route==='history'?(historyTitles[num]||historyTitles.overview)+'｜重讀聖經':route==='prophets'?'大先知書與小先知書｜重讀聖經':route==='classical'&&Object.hasOwn(composerProfiles,num)?composerProfiles[num].name+'的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?(num==='noah'?'挪亞在聖經與古蘭經中｜跨文化宣教':num==='abraham'?'亞伯拉罕在聖經與伊斯蘭傳統中｜跨文化宣教':'跨文化宣教｜重讀聖經'):readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
+page.insertAdjacentHTML('beforeend','<footer><a href="#/books">書卷目錄</a>　·　<a href="#/history">聖經與教會史</a>　·　<a href="./#/archaeology">歷史與考古</a>　·　<a href="#/theologians">神學家</a>　·　<a href="#/updates">最近更新</a>　·　<a href="#/about">給讀者的話</a></footer>')
+document.title=route==='theologians'?(theologianProfiles[num]?.name||'歷代神學家與聖經詮釋')+'｜重讀聖經':route==='history'?(historyTitles[num]||historyTitles.overview)+'｜重讀聖經':route==='archaeology'?'歷史與考古｜重讀聖經':route==='prophets'?'大先知書與小先知書｜重讀聖經':route==='classical'&&Object.hasOwn(composerProfiles,num)?composerProfiles[num].name+'的聖經音樂｜重讀聖經':route==='updates'?'最近更新｜重讀聖經':route==='about'?'給讀者的話｜重讀聖經':!route?'重讀聖經｜歷史・地理・音樂・藝術｜Reading the Bible Anew':route==='books'&&!num?'書卷目錄｜重讀聖經':collections.has(route)?collections.get(route)[0]+'｜重讀聖經':route==='missions'?(num==='noah'?'挪亞在聖經與古蘭經中｜跨文化宣教':num==='abraham'?'亞伯拉罕在聖經與伊斯蘭傳統中｜跨文化宣教':'跨文化宣教｜重讀聖經'):readings[num+'/'+ch]?chapterTitle(i,ch):(names[i-1]?names[i-1]+' ｜ ':'')+'重讀聖經'
 const isBook=route==='books'&&names[i-1]&&!ch
 const name=isDirectory?homePath:route==='books'?(chapterPaths[num+'/'+ch]||(isBook?bookPaths[num]:undefined)):topicPaths[topicKey]
 const rootPage=location.protocol==='https:'||location.protocol==='http:'
