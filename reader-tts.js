@@ -1,0 +1,239 @@
+/* Bible History Atlas — language-aware, browser-native text-to-speech. */
+(() => {
+  'use strict';
+  const page = document.getElementById('page');
+  if (!page || page.dataset.atlasTts) return;
+  page.dataset.atlasTts = '1';
+  const synth = window.speechSynthesis;
+  const supported = !!(synth && window.SpeechSynthesisUtterance);
+  const han = /\p{Script=Han}/u;
+  const latin = /\p{Script=Latin}/u;
+  const skip = '.atlas-tts,nav,footer,button,select,input,script,style,svg,figure,table,.source-note,.reading-credit,.chapter-turn,.go,[hidden],[aria-hidden="true"]';
+  const blocks = 'p,blockquote,h1,h2,h3,h4,li,dd,dt';
+  const prefs = { zh: '', en: '', rate: '1', mode: 'both' };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem('atlas-tts-v1') || '{}')); } catch (_) {}
+  const save = () => { try { localStorage.setItem('atlas-tts-v1', JSON.stringify(prefs)); } catch (_) {} };
+  const locale = value => String(value || '').toLowerCase().replace(/_/g, '-');
+  function language(tag) {
+    const l = locale(tag);
+    if (/^(zh|cmn)(-|$)/.test(l)) return 'zh';
+    if (/^en(-|$)/.test(l)) return 'en';
+    return l ? 'other' : '';
+  }
+  function voiceLanguage(v) {
+    const l = locale(v.lang);
+    if (/^yue(-|$)|^zh-hk(?:-|$)/.test(l) || /cantonese|粵語|粤语/i.test(v.name)) return 'other';
+    return language(l);
+  }
+  function voiceRank(v, kind) {
+    const l = locale(v.lang), n = v.name || '';
+    const quality = /natural|neural|premium|enhanced|google|online/i.test(n) ? 20 : 0;
+    const regional = kind === 'zh' ? (/^(zh|cmn)-(tw|hant)(-|$)/.test(l) ? 40 : 0) : (l === 'en-us' ? 12 : l === 'en-gb' ? 10 : 0);
+    return quality + regional + (v.default ? 1 : 0);
+  }
+  const matchingVoices = kind => (supported ? synth.getVoices() : [])
+    .filter(v => voiceLanguage(v) === kind)
+    .sort((a,b) => voiceRank(b,kind) - voiceRank(a,kind) || a.name.localeCompare(b.name));
+  const voiceKey = v => v.voiceURI || `${v.name}|${v.lang}`;
+  function chooseVoice(kind) {
+    const list = matchingVoices(kind);
+    return list.find(v => voiceKey(v) === prefs[kind]) || list[0];
+  }
+  function addRun(runs, text, kind) {
+    if (!text) return;
+    const last = runs[runs.length - 1];
+    if (last && last.kind === kind) last.text += text;
+    else runs.push({text,kind});
+  }
+  // Respect explicit language tags; use script detection for older unmarked paragraphs.
+  // A Chinese sentence with a Latin personal name stays Chinese unless markup or a clear bilingual delimiter says otherwise.
+  function classify(text, declared, inherited) {
+    if (!han.test(text) && !latin.test(text)) return inherited || declared || 'zh';
+    if (declared === 'other') return 'other';
+    if (declared === 'en' && !han.test(text)) return 'en';
+    if (han.test(text)) return 'zh';
+    if (latin.test(text)) return declared === 'zh' && inherited === 'zh' && text.trim().split(/\s+/).length < 3 ? 'zh' : 'en';
+    return inherited || declared || 'zh';
+  }
+  function readRuns(root, inheritedTag = '') {
+    const runs = [];
+    const base = language(inheritedTag);
+    function walk(node, declared, surrounding) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const raw = node.nodeValue || '';
+        for (const part of raw.split(/([｜|])/u)) {
+          if (part === '|' || part === '｜') { addRun(runs, ' ', surrounding || declared || 'zh'); continue; }
+          addRun(runs, part, classify(part,declared,surrounding));
+        }
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+      if (node.nodeType === Node.ELEMENT_NODE && (node.matches(skip) || (node.tagName === 'A' && node.textContent.includes('↗')))) return;
+      const own = node.nodeType === Node.ELEMENT_NODE && node.hasAttribute('lang') ? language(node.getAttribute('lang')) : declared;
+      const whole = node.textContent || '';
+      const near = own || (han.test(whole) ? 'zh' : latin.test(whole) ? 'en' : surrounding);
+      if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR') { addRun(runs, ' ', near || 'zh'); return; }
+      for (const child of node.childNodes) walk(child, own, near);
+      if (node.nodeType === Node.ELEMENT_NODE && node.matches(blocks)) addRun(runs, ' ', near || 'zh');
+    }
+    walk(root, base, base);
+    return runs.map(r => ({kind:r.kind,text:r.text.replace(/\s+/g,' ').trim()}))
+      .filter(r => (r.kind === 'zh' || r.kind === 'en') && (han.test(r.text) || latin.test(r.text)));
+  }
+  function inClosedDetails(el) {
+    for (let p = el; p && p !== page; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) return true;
+    return false;
+  }
+  const isReadable = el => !el.closest(skip) && !inClosedDetails(el);
+  function verseRoots(article) {
+    const selectors = '.stanza,[id="verses"],.part-verses';
+    return [...article.querySelectorAll(selectors)].filter(el => !el.parentElement.closest(selectors) && isReadable(el));
+  }
+  function extract(root, includeHeadings) {
+    const selectors = includeHeadings ? blocks : 'p,blockquote';
+    const candidates = [...root.querySelectorAll(selectors)].filter(el => !el.parentElement.closest(skip) && !el.querySelector(selectors) && isReadable(el));
+    if (!candidates.length && root.matches(selectors) && isReadable(root)) candidates.push(root);
+    // A stanza has verse-number labels as siblings; only read the actual text.
+    return candidates.flatMap(el => readRuns(el, el.closest('[lang]')?.getAttribute('lang') === document.documentElement.lang ? '' : el.closest('[lang]')?.getAttribute('lang')));
+  }
+  function splitLong(text) {
+    // Chrome and some mobile engines may stall on very long utterances.
+    const sentences = text.match(/[^。！？.!?]+[。！？.!?]*|[。！？.!?]+/gu) || [text];
+    const out = []; let part = '';
+    for (const s of sentences) {
+      if (part && part.length + s.length > 230) { out.push(part.trim()); part = ''; }
+      if (s.length > 230) {
+        let rest = s;
+        while (rest.length > 230) {
+          let cut = Math.max(rest.lastIndexOf(' ',230),rest.lastIndexOf('，',230),rest.lastIndexOf('、',230),rest.lastIndexOf(',',230));
+          if (cut < 90) cut = 230; else cut += 1;
+          out.push(rest.slice(0,cut).trim()); rest = rest.slice(cut);
+        }
+        part = rest;
+      } else part += s;
+    }
+    if (part.trim()) out.push(part.trim());
+    return out.filter(Boolean);
+  }
+  const allControls = new Set();
+  let active = null, token = 0, currentUtterance = null;
+  function setStatus(control,text) { control.status.textContent = text; }
+  function resetButtons(control) { control.play.textContent = '▶ 朗讀'; control.pause.disabled = true; control.pause.textContent = '暫停'; control.stop.disabled = true; control.previous.disabled = true; control.next.disabled = true; }
+  function stop(message = '') {
+    ++token;
+    const old = active; active = null; currentUtterance = null;
+    if (supported) synth.cancel();
+    if (old) { resetButtons(old.control); setStatus(old.control,message); }
+  }
+  function playAt(index) {
+    const a = active;
+    if (!a) return;
+    const myToken = ++token;
+    synth.cancel();
+    if (index >= a.queue.length) { stop('朗讀完畢'); return; }
+    a.index = Math.max(0,index); a.paused = false;
+    const item = a.queue[a.index];
+    const voice = a.voices[item.kind];
+    if (!voice) { stop(item.kind==='en'?'找不到英文語音，請安裝或啟用 English 語音。':'找不到國語語音，請安裝或啟用中文（國語）語音。'); return; }
+    const utt = new SpeechSynthesisUtterance(item.text);
+    utt.voice = voice; utt.lang = voice.lang; utt.rate = a.rate;
+    currentUtterance = utt;
+    const c = a.control;
+    c.play.textContent = '↻ 重新朗讀'; c.pause.disabled = false; c.pause.textContent = '暫停'; c.stop.disabled = false;
+    c.previous.disabled = a.index === 0; c.next.disabled = a.index + 1 >= a.queue.length;
+    setStatus(c, `朗讀中・${item.kind === 'zh' ? '中文' : 'English'}・${a.index + 1}/${a.queue.length}`);
+    utt.onend = () => { if (active === a && token === myToken) playAt(a.index + 1); };
+    utt.onerror = e => { if (active === a && token === myToken) stop(`語音未能播放（${e.error || '未知錯誤'}），請改選另一個${item.kind === 'en' ? '英文' : '中文'}語音後重試。`); };
+    synth.speak(utt);
+  }
+  let selection = null;
+  function captureSelection() {
+    const s = window.getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount) return;
+    const range = s.getRangeAt(0);
+    const start = range.startContainer.parentElement || range.startContainer;
+    const end = range.endContainer.parentElement || range.endContainer;
+    const article = start.closest('article[data-chapter]');
+    if (!article || !article.contains(end) || start.closest('.atlas-tts') || end.closest('.atlas-tts')) return;
+    const inherited = start.closest('[lang]');
+    selection = {article,fragment:range.cloneContents(),tag:inherited && inherited !== document.documentElement && inherited.contains(end) ? inherited.getAttribute('lang') : ''};
+  }
+  document.addEventListener('selectionchange',captureSelection);
+  function start(control, selected = false) {
+    if (!supported) return;
+    stop();
+    const mode = control.mode.value;
+    let runs;
+    if (selected) {
+      captureSelection();
+      if (selection?.article !== control.article) { setStatus(control,'請先在本章反白選取要讀的文字，再按「朗讀選取文字」。'); return; }
+      runs = readRuns(selection.fragment,selection.tag);
+    } else if (control.scope.value === 'verses') {
+      runs = verseRoots(control.article).flatMap(root => extract(root,false));
+    } else runs = extract(control.article,true);
+    const queue = runs.filter(r => mode === 'both' || r.kind === mode).flatMap(r => splitLong(r.text).map(text => ({kind:r.kind,text})));
+    if (!queue.length) { setStatus(control,'此範圍沒有可朗讀的所選語言文字。'); return; }
+    const voices = {zh:chooseVoice('zh'),en:chooseVoice('en')};
+    const missing = [...new Set(queue.map(r => r.kind))].filter(kind => !voices[kind]);
+    if (missing.length) {
+      setStatus(control,`裝置尚未提供${missing.map(k=>k==='zh'?'中文（國語）':'英文').join('及')}語音。請開啟瀏覽器或系統的對應語音後再試；不會改用其他語言。`);
+      return;
+    }
+    active = {control,queue,voices,index:0,paused:false,rate:Number(control.rate.value) || 1};
+    playAt(0);
+  }
+  function updateVoiceMenus(control) {
+    for (const kind of ['zh','en']) {
+      const select = control[kind];
+      const voices = matchingVoices(kind);
+      const defaultVoice = voices[0];
+      select.replaceChildren(new Option(defaultVoice ? `自動・${defaultVoice.name}` : '尚未取得語音',''));
+      for (const v of voices) select.add(new Option(`${v.name} (${v.lang})`,voiceKey(v)));
+      select.value = voices.some(v => voiceKey(v) === prefs[kind]) ? prefs[kind] : '';
+      select.disabled = !voices.length;
+    }
+  }
+  function mount(article) {
+    if (article.querySelector('.atlas-tts')) return;
+    const box = document.createElement('aside');
+    box.className='atlas-tts'; box.setAttribute('aria-label','查經朗讀');
+    box.innerHTML = `<div class="atlas-tts-main"><strong>經文朗讀</strong><div class="atlas-tts-actions"><label>語言 <select data-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><label>範圍 <select data-scope><option value="chapter">本章內文</option></select></label><button data-play type="button">▶ 朗讀</button><button data-prev type="button" aria-label="上一段">◀</button><button data-pause type="button">暫停</button><button data-next type="button" aria-label="下一段">▶</button><button data-stop type="button">停止</button></div><div class="atlas-tts-actions"><button data-selected type="button">朗讀選取文字</button><label>速度 <select data-rate><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label></div></div><details><summary>語音設定</summary><div class="atlas-tts-voices"><label>中文（國語）<select data-zh></select></label><label>English<select data-en></select></label></div></details><div class="atlas-tts-status" role="status" aria-live="polite"></div>`;
+    const q = name => box.querySelector(`[data-${name}]`);
+    const c = {article,box,mode:q('mode'),scope:q('scope'),play:q('play'),pause:q('pause'),stop:q('stop'),previous:q('prev'),next:q('next'),selected:q('selected'),rate:q('rate'),zh:q('zh'),en:q('en'),status:box.querySelector('[role="status"]')};
+    c.mode.value = ['both','zh','en'].includes(prefs.mode) ? prefs.mode : 'both';
+    c.rate.value = ['0.8','0.9','1','1.15'].includes(prefs.rate) ? prefs.rate : '1';
+    if (verseRoots(article).length) { c.scope.insertBefore(new Option('本章經文選段','verses'),c.scope.firstChild); c.scope.value='verses'; }
+    const anchor = article.querySelector('.reading-credit') || article.querySelector('h1');
+    if (anchor) anchor.after(box); else article.prepend(box);
+    allControls.add(c); resetButtons(c);
+    if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
+    updateVoiceMenus(c);
+    for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();});
+    c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;save();});
+    c.rate.addEventListener('change',()=>{prefs.rate=c.rate.value;save();});
+    c.play.addEventListener('click',()=>start(c));
+    c.selected.addEventListener('pointerdown',captureSelection);
+    c.selected.addEventListener('click',()=>start(c,true));
+    c.stop.addEventListener('click',()=>stop('已停止'));
+    c.previous.addEventListener('click',()=>{if(active?.control===c)playAt(active.index-1);});
+    c.next.addEventListener('click',()=>{if(active?.control===c)playAt(active.index+1);});
+    c.pause.addEventListener('click',()=>{
+      if (active?.control!==c) return;
+      if (active.paused) { synth.resume(); active.paused=false; c.pause.textContent='暫停'; setStatus(c,`朗讀中・${active.index+1}/${active.queue.length}`); }
+      else { synth.pause(); active.paused=true; c.pause.textContent='繼續'; setStatus(c,'已暫停'); }
+    });
+  }
+  const style=document.createElement('style');
+  style.textContent=`.atlas-tts{margin:14px 0 22px;padding:12px 15px;background:#f2ecdf;border:1px solid #cdbda1;border-radius:9px;color:#314c42;font:15px/1.5 system-ui,sans-serif}.atlas-tts strong{font-size:16px}.atlas-tts-actions,.atlas-tts-voices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.atlas-tts label{display:inline-flex;align-items:center;gap:5px;font-size:14px;max-width:100%}.atlas-tts button,.atlas-tts select{font:inherit;color:inherit;background:#fffdf7;border:1px solid #b8aa92;border-radius:5px;padding:5px 8px;min-height:34px;max-width:100%;cursor:pointer}.atlas-tts button[data-play]{background:#365e51;color:white;border-color:#365e51}.atlas-tts button:disabled,.atlas-tts select:disabled{opacity:.5;cursor:default}.atlas-tts details{padding:0;border:0;margin:9px 0 0;background:transparent}.atlas-tts summary{cursor:pointer;color:#735333;font-size:14px}.atlas-tts-voices label{flex:1 1 240px;display:flex;flex-direction:column;align-items:stretch;gap:3px}.atlas-tts-voices select{width:100%;min-width:0}.atlas-tts-status:not(:empty){color:#76512d;margin-top:7px;font-size:14px}.atlas-tts :focus-visible{outline:2px solid #467a6b;outline-offset:2px}`;
+  document.head.append(style);
+  function refresh() {
+    if (active && !active.control.article.isConnected) stop();
+    if (selection && !selection.article.isConnected) selection=null;
+    for (const c of allControls) if (!c.article.isConnected) allControls.delete(c);
+    page.querySelectorAll('article[data-chapter]').forEach(mount);
+  }
+  if (supported) synth.addEventListener('voiceschanged',()=>{for (const c of allControls) updateVoiceMenus(c);});
+  new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===Node.ELEMENT_NODE&&(n.matches('article[data-chapter]')||n.querySelector('article[data-chapter]')))))refresh();}).observe(page,{childList:true,subtree:true});
+  window.addEventListener('pagehide',()=>stop());
+  refresh();
+})();
