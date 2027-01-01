@@ -73,7 +73,7 @@
     if (latin.test(text)) return declared === 'zh' && inherited === 'zh' && text.trim().split(/\s+/).length < 3 ? 'zh' : 'en';
     return inherited || declared || 'zh';
   }
-  function readRuns(root, inheritedTag = '') {
+  function readRuns(root, inheritedTag = '', scripture = false) {
     const runs = [];
     const base = language(inheritedTag);
     function walk(node, declared, surrounding) {
@@ -87,6 +87,8 @@
       }
       if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
       if (node.nodeType === Node.ELEMENT_NODE && (node.matches(skip) || (node.tagName === 'A' && node.textContent.includes('↗')))) return;
+      if (scripture && node.nodeType === Node.ELEMENT_NODE &&
+          node.matches('cite,sup,.stanza > b,.verse > b,.line8 > b,.jverse > small,blockquote > small')) return;
       const own = node.nodeType === Node.ELEMENT_NODE && node.hasAttribute('lang') ? language(node.getAttribute('lang')) : declared;
       const whole = node.textContent || '';
       const near = own || (han.test(whole) ? 'zh' : latin.test(whole) ? 'en' : surrounding);
@@ -103,9 +105,44 @@
     return false;
   }
   const isReadable = el => !el.closest(skip) && !inClosedDetails(el);
+  // A passage consists of adjacent bilingual verse units, not the entire section.
+  // Support the original chapter layouts as well as the current stanza layout.
+  const verseUnit = '.stanza,.verse,.line8,.jverse,.verse5,.creation-intro,.day-text,blockquote';
+  const explicitVerseUnit = '.stanza,.verse,.line8,.jverse,.verse5,.creation-intro,.day-text,.bilingual2,.promise-text';
+  const studySection = 'section[id$="english"],section[id="english2"],section[id="english3"]';
+  function scriptureRuns(root) {
+    return readRuns(root,'',true);
+  }
+  function isBilingualVerse(el) {
+    if (el.closest(skip) || el.closest(studySection)) return false;
+    if (!el.matches(explicitVerseUnit)) {
+      // Older chapters use unclassified blockquotes with verse numbers or a
+      // scripture citation. Avoid mistaking translated theologian quotations for scripture.
+      const citation = [...el.querySelectorAll('cite,small')].map(n=>n.textContent).join(' ');
+      const previous = el.previousElementSibling;
+      const precedingCitation = previous?.matches('small,h2,h3,h4') ? previous.textContent : '';
+      if (!(el.closest('[id="verses"],.part-verses') || el.querySelector('sup') ||
+          /\d\s*[:：]\s*\d/.test(citation+' '+precedingCitation))) return false;
+    }
+    const runs=scriptureRuns(el);
+    return runs.some(r=>r.kind==='zh' && han.test(r.text)) && runs.some(r=>r.kind==='en' && latin.test(r.text));
+  }
+  function scriptureGroups(article) {
+    const entries=[...article.querySelectorAll(verseUnit)].filter(isBilingualVerse);
+    const units=entries.filter(el=>!entries.some(parent=>parent!==el && parent.contains(el)));
+    const groups=[];
+    for (const el of units) {
+      const last=groups[groups.length-1];
+      // Adjacent verse rows share a toolbar. A separate heading, paragraph,
+      // illustration or wrapper starts its own independently playable passage.
+      if (last && last[last.length-1].nextElementSibling===el &&
+          el.matches('.stanza,.verse,.line8') && last[last.length-1].matches('.stanza,.verse,.line8')) last.push(el);
+      else groups.push([el]);
+    }
+    return groups;
+  }
   function verseRoots(article) {
-    const selectors = '.stanza,[id="verses"],.part-verses';
-    return [...article.querySelectorAll(selectors)].filter(el => !el.parentElement.closest(selectors) && isReadable(el));
+    return scriptureGroups(article).flat().filter(isReadable);
   }
   function extract(root, includeHeadings) {
     const selectors = includeHeadings ? blocks : 'p,blockquote';
@@ -143,7 +180,7 @@
   function resetStudy(a, message = '') {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = '▶ 朗讀英文短文';
+    s.play.textContent = s.type==='verse' ? '▶ 朗讀本段' : '▶ 朗讀英文短文';
     s.pause.disabled = true; s.pause.textContent = '暫停'; s.stop.disabled = true;
     s.status.textContent = message;
     if (a.studyButton) { a.studyButton.classList.remove('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','false'); }
@@ -151,7 +188,7 @@
   function syncStudy(a) {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
+    s.play.textContent = s.type==='verse' ? '↻ 重讀本段' : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
     s.pause.disabled = false; s.pause.textContent = a.paused ? '繼續' : '暫停'; s.stop.disabled = false;
     if (a.studyButton) { a.studyButton.classList.add('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','true'); }
   }
@@ -208,7 +245,7 @@
       if (selection?.article !== control.article) { setStatus(control,'請先在本章反白選取要讀的文字，再按「朗讀選取文字」。'); return; }
       runs = readRuns(selection.fragment,selection.tag);
     } else if (control.scope.value === 'verses') {
-      runs = verseRoots(control.article).flatMap(root => extract(root,false));
+      runs = verseRoots(control.article).flatMap(scriptureRuns);
     } else runs = extract(control.article,true);
     const queue = runs.filter(r => mode === 'both' || r.kind === mode).flatMap(r => splitLong(r.text).map(text => ({kind:r.kind,text})));
     if (!queue.length) { setStatus(control,'此範圍沒有可朗讀的所選語言文字。'); return; }
@@ -244,7 +281,7 @@
   function placeToolbar(article,box,roots) {
     // Put the full controls immediately before the first scripture text, not at the chapter title.
     const first = roots[0];
-    const scripture = first && (first.matches('.stanza,.verse') ? first : first.querySelector('.stanza,.verse,p,blockquote') || first);
+    const scripture = first;
     const earlier = [...article.querySelectorAll('.verse,.jverse,.bilingual2,blockquote')].find(isReadable);
     const adjacent = scripture || earlier;
     if (adjacent) adjacent.before(box);
@@ -338,19 +375,59 @@
       }
     }
   }
+  function startVerse(control, study) {
+    if (!supported) return;
+    stop();
+    const mode=study.mode.value;
+    const runs=study.units.flatMap(scriptureRuns);
+    const queue=runs.filter(r=>mode==='both'||r.kind===mode).flatMap(r=>splitLong(r.text).map(text=>({kind:r.kind,text})));
+    if (!queue.length) { study.status.textContent='此段沒有所選語言的經文。'; return; }
+    const voices={zh:chooseVoice('zh'),en:chooseVoice('en')};
+    const missing=[...new Set(queue.map(r=>r.kind))].filter(kind=>!voices[kind]);
+    if (missing.length) {
+      const msg=`裝置尚未提供${missing.map(k=>k==='zh'?'中文（國語）':'英文').join('及')}語音。`;
+      study.status.textContent=msg; setStatus(control,msg); return;
+    }
+    active={control,study,studyKind:'verse',queue,voices,index:0,paused:false,rate:Number(control.rate.value)||1};
+    playAt(0,true);
+  }
+  function mountVerseStudy(control, groups) {
+    control.verseStudies=[];
+    for (const units of groups) {
+      const first=units[0];
+      if (first.dataset.atlasVerse) continue;
+      for(const unit of units)unit.dataset.atlasVerse='1';
+      const panel=document.createElement('div');
+      panel.className='atlas-study-tools atlas-verse-tools';
+      panel.setAttribute('role','group');
+      panel.setAttribute('aria-label','本段中英文經文朗讀');
+      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="本段朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><button type="button" data-verse-read>▶ 朗讀本段</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study={type:'verse',units,panel,mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
+      control.verseStudies.push(study);
+      study.mode.value=control.mode.value;
+      first.before(panel);
+      study.play.addEventListener('click',()=>startVerse(control,study));
+      study.mode.addEventListener('change',()=>{if(active?.study===study)startVerse(control,study);});
+      study.pause.addEventListener('click',()=>{if(active?.study===study)control.pause.click();});
+      study.stop.addEventListener('click',()=>{if(active?.study===study)stop('已停止');});
+      if(!supported){study.play.disabled=true;study.mode.disabled=true;}
+    }
+  }
   function mount(article) {
     if (article.querySelector('.atlas-tts')) return;
     const box = document.createElement('aside');
     box.className='atlas-tts'; box.setAttribute('aria-label','查經朗讀');
-    box.innerHTML = `<div class="atlas-tts-main"><strong>經文朗讀</strong><div class="atlas-tts-actions"><label>語言 <select data-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><label>範圍 <select data-scope><option value="chapter">本章內文</option></select></label><button data-play type="button">▶ 朗讀</button><button data-prev type="button" aria-label="上一段">◀</button><button data-pause type="button">暫停</button><button data-next type="button" aria-label="下一段">▶</button><button data-stop type="button">停止</button></div><div class="atlas-tts-actions"><button data-selected type="button">朗讀選取文字</button><label>速度 <select data-rate><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label></div></div><details><summary>語音設定</summary><div class="atlas-tts-voices"><label>中文（國語）<select data-zh></select></label><label>English<select data-en></select><button type="button" data-preview>▶ 試聽英文</button></label></div></details><div class="atlas-tts-status" role="status" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="atlas-tts-main"><strong>整章朗讀</strong><div class="atlas-tts-actions"><label>語言 <select data-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><label>範圍 <select data-scope><option value="chapter">本章內文</option></select></label><button data-play type="button">▶ 朗讀</button><button data-prev type="button" aria-label="上一段">◀</button><button data-pause type="button">暫停</button><button data-next type="button" aria-label="下一段">▶</button><button data-stop type="button">停止</button></div><div class="atlas-tts-actions"><button data-selected type="button">朗讀選取文字</button><label>速度 <select data-rate><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label></div></div><details><summary>語音設定</summary><div class="atlas-tts-voices"><label>中文（國語）<select data-zh></select></label><label>English<select data-en></select><button type="button" data-preview>▶ 試聽英文</button></label></div></details><div class="atlas-tts-status" role="status" aria-live="polite"></div>`;
     const q = name => box.querySelector(`[data-${name}]`);
     const c = {article,box,mode:q('mode'),scope:q('scope'),play:q('play'),pause:q('pause'),stop:q('stop'),previous:q('prev'),next:q('next'),selected:q('selected'),rate:q('rate'),zh:q('zh'),en:q('en'),preview:q('preview'),status:box.querySelector('[role="status"]')};
     c.mode.value = ['both','zh','en'].includes(prefs.mode) ? prefs.mode : 'both';
     c.rate.value = ['0.8','0.9','1','1.15'].includes(prefs.rate) ? prefs.rate : '1';
-    const roots = verseRoots(article);
+    const groups = scriptureGroups(article);
+    const roots = groups.flat().filter(isReadable);
     if (roots.length) { c.scope.insertBefore(new Option('本章經文選段','verses'),c.scope.firstChild); c.scope.value='verses'; }
     placeToolbar(article,box,roots);
     allControls.add(c); resetButtons(c);
+    mountVerseStudy(c,groups);
     mountEnglishStudy(c);
     if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
     updateVoiceMenus(c);
@@ -380,7 +457,7 @@
   document.body.append(dock);
   const dq = name => dock.querySelector(`[data-dock-${name}]`);
   const controls = {mode:dq('mode'),play:dq('play'),selected:dq('selected'),pause:dq('pause'),stop:dq('stop'),status:dock.querySelector('.atlas-tts-dock-status')};
-  let dockOwner = null, dockFrame = 0;
+  let dockOwner = null, dockStudy = null, dockFrame = 0;
   function visibleControl() {
     if (active?.control.article.isConnected) return active.control;
     const live = window.getSelection();
@@ -397,19 +474,28 @@
   function syncDock() {
     dockFrame=0;
     const c = supported ? visibleControl() : null;
-    const study = active?.control===c ? active?.study : null;
+    const hasSelection = !!(c && selection?.article === c.article);
+    // When the reader is within a passage, the floating play control refers
+    // to that passage, rather than silently starting over at the chapter top.
+    const visibleVerse = !active && !hasSelection && c?.verseStudies?.find(s=>{
+      const first=s.units[0].getBoundingClientRect(),last=s.units[s.units.length-1].getBoundingClientRect();
+      const mid=window.innerHeight*0.42;
+      return first.height>0 && last.height>0 && first.top<=mid && last.bottom>=mid;
+    });
+    const study = active?.control===c ? active?.study : visibleVerse || null;
     const panel = study?.panel || c?.box.querySelector('.atlas-tts-actions');
     const rect = panel?.getBoundingClientRect();
-    const hasSelection = !!(c && selection?.article === c.article);
     const panelVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
     const visibleStudy = !active && c?.studies?.some(s => { const r=s.section.getBoundingClientRect(); return r.top < window.innerHeight*0.65 && r.bottom > window.innerHeight*0.35; });
-    const show = !!(c && !panelVisible && !(visibleStudy && !hasSelection) && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
+    const visibleVersePanel = !active && c?.verseStudies?.some(s=>{const r=s.panel.getBoundingClientRect();return r.top>=0&&r.bottom<=window.innerHeight&&r.height>0;});
+    const show = !!(c && !panelVisible && !((visibleStudy||visibleVersePanel) && !hasSelection) && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
     dockOwner = show ? c : null;
+    dockStudy = show ? study : null;
     dock.hidden = !show;
     if (!show) return;
-    controls.mode.value = study ? 'en' : c.mode.value;
-    controls.mode.disabled = !!study;
-    controls.play.textContent = study ? '↻ 重新朗讀' : c.play.textContent;
+    controls.mode.value = study?.type==='verse' ? study.mode.value : study ? 'en' : c.mode.value;
+    controls.mode.disabled = !!(study && active?.study===study);
+    controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : '▶ 朗讀本段') : c.play.textContent;
     controls.pause.textContent = c.pause.textContent;
     controls.pause.disabled = c.pause.disabled;
     controls.stop.disabled = c.stop.disabled;
@@ -421,10 +507,11 @@
   }
   controls.mode.addEventListener('change',()=>{
     if (!dockOwner) return;
+    if(dockStudy?.type==='verse'){dockStudy.mode.value=controls.mode.value;scheduleDock();return;}
     dockOwner.mode.value=controls.mode.value;
     dockOwner.mode.dispatchEvent(new Event('change'));
   });
-  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else start(dockOwner);});
+  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;if(a.study.type==='verse')startVerse(dockOwner,a.study);else startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else if(dockStudy?.type==='verse')startVerse(dockOwner,dockStudy);else start(dockOwner);});
   controls.selected.addEventListener('pointerdown',captureSelection);
   controls.selected.addEventListener('mousedown',e=>e.preventDefault());
   controls.selected.addEventListener('click',()=>{if(dockOwner)start(dockOwner,true);});
@@ -438,7 +525,9 @@
   .atlas-study-tools{margin:12px 0 15px;padding:0;color:#314c42;font:14px/1.5 system-ui,sans-serif}
   .atlas-study-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
   .atlas-study-actions button{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 10px;min-height:36px;cursor:pointer}
-  .atlas-study-actions button[data-study-read]{background:#365e51;color:white;border-color:#365e51}
+   .atlas-study-actions button[data-study-read],.atlas-study-actions button[data-verse-read]{background:#365e51;color:white;border-color:#365e51}
+  .atlas-verse-tools{margin:8px 0 12px}
+  .atlas-verse-tools select{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 8px;min-height:36px;max-width:100%;cursor:pointer}
   .atlas-study-actions button:disabled{opacity:.42;cursor:default}
   .atlas-study-status:not(:empty){margin:5px 0 0;color:#795839;font-size:13px}
   button.atlas-tts-word{font:inherit;color:inherit;background:transparent;border:0;border-radius:4px;display:inline;padding:4px 0;margin:0;text-align:left;cursor:pointer;white-space:normal;overflow-wrap:anywhere;min-height:34px}
