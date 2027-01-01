@@ -13,6 +13,8 @@
   const prefs = { zh: '', en: '', rate: '1', mode: 'both' };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem('atlas-tts-v1') || '{}')); } catch (_) {}
   const save = () => { try { localStorage.setItem('atlas-tts-v1', JSON.stringify(prefs)); } catch (_) {} };
+  // Apply the new English voice policy once, without changing Chinese voice or reading settings.
+  if (prefs.enPolicy !== 'natural-v1') { prefs.en = ''; prefs.enPolicy = 'natural-v1'; save(); }
   const locale = value => String(value || '').toLowerCase().replace(/_/g, '-');
   function language(tag) {
     const l = locale(tag);
@@ -25,14 +27,30 @@
     if (/^yue(-|$)|^zh-hk(?:-|$)/.test(l) || /cantonese|粵語|粤语/i.test(v.name)) return 'other';
     return language(l);
   }
+  // Apple/macOS and some other engines expose sound-effect/novelty voices as en-US.
+  // These are not suitable for scripture reading, even though the language tag is correct.
+  function isNovelty(v) {
+    const id = `${v.name || ''} ${v.voiceURI || ''}`.replace(/%20/g,' ');
+    return /\b(?:novelty|albert|bad[\s._-]*news|good[\s._-]*news|bahh|bells|boing|bubbles|cellos|deranged|hysterical|pipe[\s._-]*organ|superstar|trinoids|whisper|zarvox|wobble|jester|juni?or|princess|organ|robot|monster|ghost|demon|devil)\b/i.test(id);
+  }
   function voiceRank(v, kind) {
     const l = locale(v.lang), n = v.name || '';
-    const quality = /natural|neural|premium|enhanced|google|online/i.test(n) ? 20 : 0;
-    const regional = kind === 'zh' ? (/^(zh|cmn)-(tw|hant)(-|$)/.test(l) ? 40 : 0) : (l === 'en-us' ? 12 : l === 'en-gb' ? 10 : 0);
-    return quality + regional + (v.default ? 1 : 0);
+    if (kind === 'zh') {
+      return (/natural|neural|premium|enhanced|google|online/i.test(n) ? 20 : 0) +
+        (/^(zh|cmn)-(tw|hant)(-|$)/.test(l) ? 40 : 0) + (v.default ? 1 : 0);
+    }
+    // Prefer natural, clear voices (including enhanced on-device voices).
+    // Use known speech voices as defaults before legacy or unspecified voices.
+    const quality = /natural|neural|premium|enhanced/i.test(n) ? 45 : /google|online/i.test(n) ? 28 : 0;
+    const human = /\b(?:ava|samantha|allison|susan|zoe|nicky|aria|jenny|zira|emma|sonia|karen|moira|serena|alex|daniel|tom|nathan|evan|oliver|siri)\b/i.test(n) ? 45 : /google\s+(?:us|uk|english)|microsoft\s+.*(?:english|united states|united kingdom)/i.test(n) ? 32 : 0;
+    const regional = l === 'en-us' ? 24 : l === 'en-gb' ? 20 : /^en-(?:au|ca|nz|ie)(-|$)/.test(l) ? 12 : 0;
+    const classic = /eloquence|\b(?:fred|ralph|bruce|kathy|grandpa|grandma|rocko|reed|sandy|shelley|flo)\b/i.test(n) ? -30 : 0;
+    // Slight preference for a gentle American-English narrator when equally qualified.
+    const preferred = /\bava\b/i.test(n) ? 12 : /\bsamantha\b/i.test(n) ? 11 : /\b(?:allison|susan|zoe|aria|jenny)\b/i.test(n) ? 9 : 0;
+    return quality + human + regional + classic + preferred + (v.default ? 3 : 0);
   }
   const matchingVoices = kind => (supported ? synth.getVoices() : [])
-    .filter(v => voiceLanguage(v) === kind)
+    .filter(v => voiceLanguage(v) === kind && (kind !== 'en' || !isNovelty(v)))
     .sort((a,b) => voiceRank(b,kind) - voiceRank(a,kind) || a.name.localeCompare(b.name));
   const voiceKey = v => v.voiceURI || `${v.name}|${v.lang}`;
   function chooseVoice(kind) {
@@ -125,24 +143,24 @@
     if (supported) synth.cancel();
     if (old) { resetButtons(old.control); setStatus(old.control,message); }
   }
-  function playAt(index) {
+  function playAt(index, continuing = false) {
     const a = active;
     if (!a) return;
     const myToken = ++token;
-    synth.cancel();
+    if (!continuing) synth.cancel();
     if (index >= a.queue.length) { stop('朗讀完畢'); return; }
     a.index = Math.max(0,index); a.paused = false;
     const item = a.queue[a.index];
     const voice = a.voices[item.kind];
     if (!voice) { stop(item.kind==='en'?'找不到英文語音，請安裝或啟用 English 語音。':'找不到國語語音，請安裝或啟用中文（國語）語音。'); return; }
     const utt = new SpeechSynthesisUtterance(item.text);
-    utt.voice = voice; utt.lang = voice.lang; utt.rate = a.rate;
+    utt.voice = voice; utt.lang = voice.lang; utt.rate = a.rate; utt.pitch = 1; utt.volume = 1;
     currentUtterance = utt;
     const c = a.control;
     c.play.textContent = '↻ 重新朗讀'; c.pause.disabled = false; c.pause.textContent = '暫停'; c.stop.disabled = false;
     c.previous.disabled = a.index === 0; c.next.disabled = a.index + 1 >= a.queue.length;
-    setStatus(c, `朗讀中・${item.kind === 'zh' ? '中文' : 'English'}・${a.index + 1}/${a.queue.length}`);
-    utt.onend = () => { if (active === a && token === myToken) playAt(a.index + 1); };
+    setStatus(c, `朗讀中・${item.kind === 'zh' ? '中文' : 'English'}・${voice.name}・${a.index + 1}/${a.queue.length}`);
+    utt.onend = () => { if (active === a && token === myToken) playAt(a.index + 1, true); };
     utt.onerror = e => { if (active === a && token === myToken) stop(`語音未能播放（${e.error || '未知錯誤'}），請改選另一個${item.kind === 'en' ? '英文' : '中文'}語音後重試。`); };
     synth.speak(utt);
   }
@@ -181,7 +199,15 @@
       return;
     }
     active = {control,queue,voices,index:0,paused:false,rate:Number(control.rate.value) || 1};
-    playAt(0);
+    playAt(0, true);
+  }
+  function previewEnglish(control) {
+    if (!supported) return;
+    stop();
+    const voice = chooseVoice('en');
+    if (!voice) { setStatus(control,'裝置尚未提供一般英文朗讀語音。'); return; }
+    active = {control,queue:[{kind:'en',text:'Welcome. This is the English reading voice. Jesus said, Follow me.'}],voices:{en:voice},index:0,paused:false,rate:Number(control.rate.value) || 1};
+    playAt(0, true);
   }
   function updateVoiceMenus(control) {
     for (const kind of ['zh','en']) {
@@ -192,6 +218,7 @@
       for (const v of voices) select.add(new Option(`${v.name} (${v.lang})`,voiceKey(v)));
       select.value = voices.some(v => voiceKey(v) === prefs[kind]) ? prefs[kind] : '';
       select.disabled = !voices.length;
+      if (kind === 'en') control.preview.disabled = !voices.length;
     }
   }
   function placeToolbar(article,box,roots) {
@@ -210,9 +237,9 @@
     if (article.querySelector('.atlas-tts')) return;
     const box = document.createElement('aside');
     box.className='atlas-tts'; box.setAttribute('aria-label','查經朗讀');
-    box.innerHTML = `<div class="atlas-tts-main"><strong>經文朗讀</strong><div class="atlas-tts-actions"><label>語言 <select data-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><label>範圍 <select data-scope><option value="chapter">本章內文</option></select></label><button data-play type="button">▶ 朗讀</button><button data-prev type="button" aria-label="上一段">◀</button><button data-pause type="button">暫停</button><button data-next type="button" aria-label="下一段">▶</button><button data-stop type="button">停止</button></div><div class="atlas-tts-actions"><button data-selected type="button">朗讀選取文字</button><label>速度 <select data-rate><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label></div></div><details><summary>語音設定</summary><div class="atlas-tts-voices"><label>中文（國語）<select data-zh></select></label><label>English<select data-en></select></label></div></details><div class="atlas-tts-status" role="status" aria-live="polite"></div>`;
+    box.innerHTML = `<div class="atlas-tts-main"><strong>經文朗讀</strong><div class="atlas-tts-actions"><label>語言 <select data-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><label>範圍 <select data-scope><option value="chapter">本章內文</option></select></label><button data-play type="button">▶ 朗讀</button><button data-prev type="button" aria-label="上一段">◀</button><button data-pause type="button">暫停</button><button data-next type="button" aria-label="下一段">▶</button><button data-stop type="button">停止</button></div><div class="atlas-tts-actions"><button data-selected type="button">朗讀選取文字</button><label>速度 <select data-rate><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select></label></div></div><details><summary>語音設定</summary><div class="atlas-tts-voices"><label>中文（國語）<select data-zh></select></label><label>English<select data-en></select><button type="button" data-preview>▶ 試聽英文</button></label></div></details><div class="atlas-tts-status" role="status" aria-live="polite"></div>`;
     const q = name => box.querySelector(`[data-${name}]`);
-    const c = {article,box,mode:q('mode'),scope:q('scope'),play:q('play'),pause:q('pause'),stop:q('stop'),previous:q('prev'),next:q('next'),selected:q('selected'),rate:q('rate'),zh:q('zh'),en:q('en'),status:box.querySelector('[role="status"]')};
+    const c = {article,box,mode:q('mode'),scope:q('scope'),play:q('play'),pause:q('pause'),stop:q('stop'),previous:q('prev'),next:q('next'),selected:q('selected'),rate:q('rate'),zh:q('zh'),en:q('en'),preview:q('preview'),status:box.querySelector('[role="status"]')};
     c.mode.value = ['both','zh','en'].includes(prefs.mode) ? prefs.mode : 'both';
     c.rate.value = ['0.8','0.9','1','1.15'].includes(prefs.rate) ? prefs.rate : '1';
     const roots = verseRoots(article);
@@ -221,7 +248,8 @@
     allControls.add(c); resetButtons(c);
     if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
     updateVoiceMenus(c);
-    for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();});
+    for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();if(active)stop();for(const control of allControls)updateVoiceMenus(control);});
+    c.preview.addEventListener('click',()=>previewEnglish(c));
     c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;save();scheduleDock();});
     c.rate.addEventListener('change',()=>{prefs.rate=c.rate.value;save();scheduleDock();});
     c.play.addEventListener('click',()=>start(c));
