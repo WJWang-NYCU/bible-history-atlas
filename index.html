@@ -8683,4 +8683,8 @@ page.addEventListener('click',event=>{
 })
 window.onpopstate=window.onhashchange=()=>{if(lastRendered!==location.href)render()}
 render()
+// Load the shared bilingual read-aloud controls on the index and chapter share pages.
+const atlasTtsScript=document.createElement('script')
+atlasTtsScript.src=new URL('reader-tts.js?v=1',siteRoot).href
+document.head.append(atlasTtsScript)
 </script></html>
