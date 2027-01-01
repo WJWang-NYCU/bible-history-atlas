@@ -8,7 +8,7 @@
   const supported = !!(synth && window.SpeechSynthesisUtterance);
   const han = /\p{Script=Han}/u;
   const latin = /\p{Script=Latin}/u;
-  const skip = '.atlas-tts,nav,footer,button,select,input,script,style,svg,figure,table,.source-note,.reading-credit,.chapter-turn,.go,[hidden],[aria-hidden="true"]';
+  const skip = '.atlas-tts,.atlas-study-tools,nav,footer,button,select,input,script,style,svg,figure,table,.source-note,.reading-credit,.chapter-turn,.go,[hidden],[aria-hidden="true"]';
   const blocks = 'p,blockquote,h1,h2,h3,h4,li,dd,dt';
   const prefs = { zh: '', en: '', rate: '1', mode: 'both' };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem('atlas-tts-v1') || '{}')); } catch (_) {}
@@ -135,13 +135,32 @@
   }
   const allControls = new Set();
   let active = null, token = 0, currentUtterance = null;
-  function setStatus(control,text) { control.status.textContent = text; scheduleDock(); }
+  function setStatus(control,text) {
+    control.status.textContent = text;
+    if (active?.control === control && active.study) active.study.status.textContent = text;
+    scheduleDock();
+  }
+  function resetStudy(a, message = '') {
+    if (!a?.study) return;
+    const s = a.study;
+    s.play.textContent = '▶ 朗讀英文短文';
+    s.pause.disabled = true; s.pause.textContent = '暫停'; s.stop.disabled = true;
+    s.status.textContent = message;
+    if (a.studyButton) { a.studyButton.classList.remove('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','false'); }
+  }
+  function syncStudy(a) {
+    if (!a?.study) return;
+    const s = a.study;
+    s.play.textContent = a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
+    s.pause.disabled = false; s.pause.textContent = a.paused ? '繼續' : '暫停'; s.stop.disabled = false;
+    if (a.studyButton) { a.studyButton.classList.add('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','true'); }
+  }
   function resetButtons(control) { control.play.textContent = '▶ 朗讀'; control.pause.disabled = true; control.pause.textContent = '暫停'; control.stop.disabled = true; control.previous.disabled = true; control.next.disabled = true; }
   function stop(message = '') {
     ++token;
     const old = active; active = null; currentUtterance = null;
     if (supported) synth.cancel();
-    if (old) { resetButtons(old.control); setStatus(old.control,message); }
+    if (old) { resetStudy(old,message); resetButtons(old.control); setStatus(old.control,message); }
   }
   function playAt(index, continuing = false) {
     const a = active;
@@ -157,8 +176,9 @@
     utt.voice = voice; utt.lang = voice.lang; utt.rate = a.rate; utt.pitch = 1; utt.volume = 1;
     currentUtterance = utt;
     const c = a.control;
-    c.play.textContent = '↻ 重新朗讀'; c.pause.disabled = false; c.pause.textContent = '暫停'; c.stop.disabled = false;
+    c.play.textContent = a.study ? '▶ 朗讀' : '↻ 重新朗讀'; c.pause.disabled = false; c.pause.textContent = '暫停'; c.stop.disabled = false;
     c.previous.disabled = a.index === 0; c.next.disabled = a.index + 1 >= a.queue.length;
+    syncStudy(a);
     setStatus(c, `朗讀中・${item.kind === 'zh' ? '中文' : 'English'}・${voice.name}・${a.index + 1}/${a.queue.length}`);
     utt.onend = () => { if (active === a && token === myToken) playAt(a.index + 1, true); };
     utt.onerror = e => { if (active === a && token === myToken) stop(`語音未能播放（${e.error || '未知錯誤'}），請改選另一個${item.kind === 'en' ? '英文' : '中文'}語音後重試。`); };
@@ -233,6 +253,91 @@
       if (anchor) anchor.after(box); else article.prepend(box);
     }
   }
+  // Dedicated English study controls. These reuse the same voice, speech queue,
+  // and stop/pause handlers as the main reader, but never read the whole chapter.
+  const cleanEnglish = el => String(el?.textContent || '').replace(/\s+/g,' ').trim();
+  const pureEnglish = text => latin.test(text) && !han.test(text);
+  function studyReading(section) {
+    return [...section.querySelectorAll('p,blockquote')].filter(el =>
+      !el.closest('table,dl,.atlas-study-tools,.source-note') &&
+      (language(el.getAttribute('lang')) === 'en' || pureEnglish(cleanEnglish(el))) &&
+      latin.test(cleanEnglish(el)) && !han.test(cleanEnglish(el)));
+  }
+  function startStudy(control, study, kind, texts, button = null) {
+    if (!supported) return;
+    stop();
+    const voice = chooseVoice('en');
+    if (!voice) {
+      const msg = '裝置尚未提供一般英文朗讀語音。';
+      study.status.textContent = msg; setStatus(control,msg); return;
+    }
+    const queue = texts.flatMap(t => splitLong(t).map(text => ({kind:'en',text})));
+    if (!queue.length) return;
+    const rate = Number(control.rate.value) || 1;
+    active = {control, study, studyKind:kind, studyTexts:texts, studyButton:button, queue, voices:{en:voice}, index:0, paused:false, rate:kind === 'word' ? Math.min(rate,0.9) : rate};
+    playAt(0,true);
+  }
+  function mountEnglishStudy(control) {
+    control.studies = [];
+    const sections = [...control.article.querySelectorAll('section[id]')].filter(section => /(?:^|-)english\d*$/i.test(section.id));
+    for (const section of sections) {
+      if (section.dataset.atlasEnglish) continue;
+      const paragraphs = studyReading(section);
+      if (!paragraphs.length) continue;
+      section.dataset.atlasEnglish = '1';
+      const panel = document.createElement('div');
+      panel.className = 'atlas-study-tools';
+      panel.setAttribute('role','group');
+      panel.setAttribute('aria-label','英文短文朗讀');
+      panel.innerHTML = '<div class="atlas-study-actions"><button type="button" data-study-read>▶ 朗讀英文短文</button><button type="button" data-study-pause disabled>暫停</button><button type="button" data-study-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study = {section,panel,play:panel.querySelector('[data-study-read]'),pause:panel.querySelector('[data-study-pause]'),stop:panel.querySelector('[data-study-stop]'),status:panel.querySelector('[role="status"]')};
+      control.studies.push(study);
+      const first = paragraphs[0].closest('.babel-pair') || paragraphs[0];
+      first.before(panel);
+      study.play.addEventListener('click',()=>startStudy(control,study,'reading',paragraphs.map(cleanEnglish)));
+      study.pause.addEventListener('click',()=>{if (active?.study===study) control.pause.click();});
+      study.stop.addEventListener('click',()=>{if (active?.study===study) stop('已停止');});
+      if (!supported) { study.play.disabled=true; }
+      const targets = new Set();
+      // Two-column vocabulary tables and older three-column example tables.
+      for (const td of section.querySelectorAll('table td')) {
+        const value = td.querySelector('.atlas-cell-value') || td;
+        if (pureEnglish(cleanEnglish(value))) targets.add(value);
+      }
+      // Definition lists include both plain English terms and English nested in a mixed label.
+      for (const dt of section.querySelectorAll('dl dt')) {
+        if (pureEnglish(cleanEnglish(dt))) targets.add(dt);
+        else {
+          for (const span of dt.querySelectorAll('span,b,strong,i,em')) {
+            if (pureEnglish(cleanEnglish(span)) && ![...targets].some(el=>el.contains(span))) targets.add(span);
+          }
+        }
+      }
+      // Older Isaiah 10 has a series of Chinese headings with English term spans.
+      for (const span of section.querySelectorAll('strong > span[lang="en"]')) {
+        if (!span.closest('p,table,dl,h1,h2,h3,h4') && pureEnglish(cleanEnglish(span))) targets.add(span);
+      }
+      for (const el of targets) {
+        if (el.closest('button,a') || el.querySelector('button,a') || [...targets].some(parent=>parent!==el&&parent.contains(el))) continue;
+        const label = cleanEnglish(el);
+        if (!label) continue;
+        const word = document.createElement('button');
+        word.type = 'button'; word.className = 'atlas-tts-word'; word.lang='en';
+        word.setAttribute('data-study-word','');
+        word.setAttribute('aria-label',`發音：${label}`);
+        word.setAttribute('aria-pressed','false');
+        word.title='點選英文發音';
+        // Keep existing inline markup, colours, and table layout; the English term itself is clickable.
+        while (el.firstChild) word.appendChild(el.firstChild);
+        const icon = document.createElement('span');
+        icon.className='atlas-word-icon'; icon.setAttribute('aria-hidden','true'); icon.textContent='🔊';
+        word.append(icon); el.append(word);
+        word.disabled = !supported;
+        const utterance = label.replace(/\s*(?:\/|／|;|；)\s*/g,', ');
+        word.addEventListener('click',()=>startStudy(control,study,'word',[utterance],word));
+      }
+    }
+  }
   function mount(article) {
     if (article.querySelector('.atlas-tts')) return;
     const box = document.createElement('aside');
@@ -246,6 +351,7 @@
     if (roots.length) { c.scope.insertBefore(new Option('本章經文選段','verses'),c.scope.firstChild); c.scope.value='verses'; }
     placeToolbar(article,box,roots);
     allControls.add(c); resetButtons(c);
+    mountEnglishStudy(c);
     if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
     updateVoiceMenus(c);
     for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();if(active)stop();for(const control of allControls)updateVoiceMenus(control);});
@@ -260,8 +366,8 @@
     c.next.addEventListener('click',()=>{if(active?.control===c)playAt(active.index+1);});
     c.pause.addEventListener('click',()=>{
       if (active?.control!==c) return;
-      if (active.paused) { synth.resume(); active.paused=false; c.pause.textContent='暫停'; setStatus(c,`朗讀中・${active.index+1}/${active.queue.length}`); }
-      else { synth.pause(); active.paused=true; c.pause.textContent='繼續'; setStatus(c,'已暫停'); }
+      if (active.paused) { synth.resume(); active.paused=false; c.pause.textContent='暫停'; syncStudy(active); setStatus(c,`朗讀中・${active.voices[active.queue[active.index].kind]?.name || ''}・${active.index+1}/${active.queue.length}`); }
+      else { synth.pause(); active.paused=true; c.pause.textContent='繼續'; syncStudy(active); setStatus(c,'已暫停'); }
     });
   }
   // Compact controls follow the visible chapter while its full panel is off-screen.
@@ -291,16 +397,19 @@
   function syncDock() {
     dockFrame=0;
     const c = supported ? visibleControl() : null;
-    const panel = c?.box.querySelector('.atlas-tts-actions');
+    const study = active?.control===c ? active?.study : null;
+    const panel = study?.panel || c?.box.querySelector('.atlas-tts-actions');
     const rect = panel?.getBoundingClientRect();
     const hasSelection = !!(c && selection?.article === c.article);
     const panelVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
-    const show = !!(c && !panelVisible && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
+    const visibleStudy = !active && c?.studies?.some(s => { const r=s.section.getBoundingClientRect(); return r.top < window.innerHeight*0.65 && r.bottom > window.innerHeight*0.35; });
+    const show = !!(c && !panelVisible && !(visibleStudy && !hasSelection) && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
     dockOwner = show ? c : null;
     dock.hidden = !show;
     if (!show) return;
-    controls.mode.value = c.mode.value;
-    controls.play.textContent = c.play.textContent;
+    controls.mode.value = study ? 'en' : c.mode.value;
+    controls.mode.disabled = !!study;
+    controls.play.textContent = study ? '↻ 重新朗讀' : c.play.textContent;
     controls.pause.textContent = c.pause.textContent;
     controls.pause.disabled = c.pause.disabled;
     controls.stop.disabled = c.stop.disabled;
@@ -315,7 +424,7 @@
     dockOwner.mode.value=controls.mode.value;
     dockOwner.mode.dispatchEvent(new Event('change'));
   });
-  controls.play.addEventListener('click',()=>{if(dockOwner)start(dockOwner);});
+  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else start(dockOwner);});
   controls.selected.addEventListener('pointerdown',captureSelection);
   controls.selected.addEventListener('mousedown',e=>e.preventDefault());
   controls.selected.addEventListener('click',()=>{if(dockOwner)start(dockOwner,true);});
@@ -325,6 +434,20 @@
   window.addEventListener('resize',scheduleDock,{passive:true});
   const style=document.createElement('style');
   style.textContent=`.atlas-tts{margin:14px 0 22px;padding:12px 15px;background:#f2ecdf;border:1px solid #cdbda1;border-radius:9px;color:#314c42;font:15px/1.5 system-ui,sans-serif}.atlas-tts strong{font-size:16px}.atlas-tts-actions,.atlas-tts-voices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.atlas-tts label{display:inline-flex;align-items:center;gap:5px;font-size:14px;max-width:100%}.atlas-tts button,.atlas-tts select{font:inherit;color:inherit;background:#fffdf7;border:1px solid #b8aa92;border-radius:5px;padding:5px 8px;min-height:34px;max-width:100%;cursor:pointer}.atlas-tts button[data-play]{background:#365e51;color:white;border-color:#365e51}.atlas-tts button:disabled,.atlas-tts select:disabled{opacity:.5;cursor:default}.atlas-tts details{padding:0;border:0;margin:9px 0 0;background:transparent}.atlas-tts summary{cursor:pointer;color:#735333;font-size:14px}.atlas-tts-voices label{flex:1 1 240px;display:flex;flex-direction:column;align-items:stretch;gap:3px}.atlas-tts-voices select{width:100%;min-width:0}.atlas-tts-status:not(:empty){color:#76512d;margin-top:7px;font-size:14px}.atlas-tts :focus-visible{outline:2px solid #467a6b;outline-offset:2px}.atlas-tts-dock{position:fixed;z-index:1000;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;padding:7px 9px;max-width:calc(100vw - 16px);width:max-content;box-sizing:border-box;box-shadow:0 2px 12px #302a2033}.atlas-tts-dock[hidden]{display:none!important}.atlas-tts-dock-row{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}.atlas-tts-dock button,.atlas-tts-dock select{font-size:14px;min-height:34px;padding:4px 7px;white-space:nowrap}.atlas-tts-dock-status:not(:empty){font-size:12px;text-align:center;color:#76512d;margin:3px 0 0;max-width:min(70vw,500px)}.atlas-tts-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
+  style.textContent += `
+  .atlas-study-tools{margin:12px 0 15px;padding:0;color:#314c42;font:14px/1.5 system-ui,sans-serif}
+  .atlas-study-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .atlas-study-actions button{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 10px;min-height:36px;cursor:pointer}
+  .atlas-study-actions button[data-study-read]{background:#365e51;color:white;border-color:#365e51}
+  .atlas-study-actions button:disabled{opacity:.42;cursor:default}
+  .atlas-study-status:not(:empty){margin:5px 0 0;color:#795839;font-size:13px}
+  button.atlas-tts-word{font:inherit;color:inherit;background:transparent;border:0;border-radius:4px;display:inline;padding:4px 0;margin:0;text-align:left;cursor:pointer;white-space:normal;overflow-wrap:anywhere;min-height:34px}
+  button.atlas-tts-word .atlas-word-icon{display:inline-block;margin-left:.38em;font:0.76em/1.2 system-ui,sans-serif;vertical-align:middle;color:#825132;white-space:nowrap}
+  button.atlas-tts-word:hover,button.atlas-tts-word.atlas-word-speaking{color:#285b4b;background:#e6ebdf}
+  button.atlas-tts-word:disabled{cursor:default}
+  button.atlas-tts-word:disabled .atlas-word-icon{opacity:.45}
+  .atlas-study-tools button:focus-visible,button.atlas-tts-word:focus-visible{outline:2px solid #467a6b;outline-offset:2px}
+  `;
   document.head.append(style);
   function refresh() {
     if (active && !active.control.article.isConnected) stop();
