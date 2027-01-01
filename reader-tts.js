@@ -117,7 +117,7 @@
   }
   const allControls = new Set();
   let active = null, token = 0, currentUtterance = null;
-  function setStatus(control,text) { control.status.textContent = text; }
+  function setStatus(control,text) { control.status.textContent = text; scheduleDock(); }
   function resetButtons(control) { control.play.textContent = '▶ 朗讀'; control.pause.disabled = true; control.pause.textContent = '暫停'; control.stop.disabled = true; control.previous.disabled = true; control.next.disabled = true; }
   function stop(message = '') {
     ++token;
@@ -157,8 +157,9 @@
     if (!article || !article.contains(end) || start.closest('.atlas-tts') || end.closest('.atlas-tts')) return;
     const inherited = start.closest('[lang]');
     selection = {article,fragment:range.cloneContents(),tag:inherited && inherited !== document.documentElement && inherited.contains(end) ? inherited.getAttribute('lang') : ''};
+    scheduleDock();
   }
-  document.addEventListener('selectionchange',captureSelection);
+  document.addEventListener('selectionchange',()=>{captureSelection();scheduleDock();});
   function start(control, selected = false) {
     if (!supported) return;
     stop();
@@ -193,6 +194,18 @@
       select.disabled = !voices.length;
     }
   }
+  function placeToolbar(article,box,roots) {
+    // Put the full controls immediately before the first scripture text, not at the chapter title.
+    const first = roots[0];
+    const scripture = first && (first.matches('.stanza,.verse') ? first : first.querySelector('.stanza,.verse,p,blockquote') || first);
+    const earlier = [...article.querySelectorAll('.verse,.jverse,.bilingual2,blockquote')].find(isReadable);
+    const adjacent = scripture || earlier;
+    if (adjacent) adjacent.before(box);
+    else {
+      const anchor = article.querySelector('.reading-credit') || article.querySelector('h1');
+      if (anchor) anchor.after(box); else article.prepend(box);
+    }
+  }
   function mount(article) {
     if (article.querySelector('.atlas-tts')) return;
     const box = document.createElement('aside');
@@ -202,15 +215,15 @@
     const c = {article,box,mode:q('mode'),scope:q('scope'),play:q('play'),pause:q('pause'),stop:q('stop'),previous:q('prev'),next:q('next'),selected:q('selected'),rate:q('rate'),zh:q('zh'),en:q('en'),status:box.querySelector('[role="status"]')};
     c.mode.value = ['both','zh','en'].includes(prefs.mode) ? prefs.mode : 'both';
     c.rate.value = ['0.8','0.9','1','1.15'].includes(prefs.rate) ? prefs.rate : '1';
-    if (verseRoots(article).length) { c.scope.insertBefore(new Option('本章經文選段','verses'),c.scope.firstChild); c.scope.value='verses'; }
-    const anchor = article.querySelector('.reading-credit') || article.querySelector('h1');
-    if (anchor) anchor.after(box); else article.prepend(box);
+    const roots = verseRoots(article);
+    if (roots.length) { c.scope.insertBefore(new Option('本章經文選段','verses'),c.scope.firstChild); c.scope.value='verses'; }
+    placeToolbar(article,box,roots);
     allControls.add(c); resetButtons(c);
     if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
     updateVoiceMenus(c);
     for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();});
-    c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;save();});
-    c.rate.addEventListener('change',()=>{prefs.rate=c.rate.value;save();});
+    c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;save();scheduleDock();});
+    c.rate.addEventListener('change',()=>{prefs.rate=c.rate.value;save();scheduleDock();});
     c.play.addEventListener('click',()=>start(c));
     c.selected.addEventListener('pointerdown',captureSelection);
     c.selected.addEventListener('click',()=>start(c,true));
@@ -223,14 +236,74 @@
       else { synth.pause(); active.paused=true; c.pause.textContent='繼續'; setStatus(c,'已暫停'); }
     });
   }
+  // Compact controls follow the visible chapter while its full panel is off-screen.
+  // Keep a single speech queue and mirror the chapter controls; there is no second player.
+  const dock = document.createElement('aside');
+  dock.className = 'atlas-tts atlas-tts-dock';
+  dock.hidden = true;
+  dock.setAttribute('aria-label','隨頁朗讀');
+  dock.innerHTML = `<div class="atlas-tts-dock-row"><label class="atlas-tts-dock-mode"><span class="atlas-tts-visually-hidden">朗讀語言</span><select data-dock-mode><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select></label><button type="button" data-dock-play data-play>▶ 朗讀</button><button type="button" data-dock-selected>讀選取文字</button><button type="button" data-dock-pause>暫停</button><button type="button" data-dock-stop>停止</button></div><div class="atlas-tts-dock-status"></div>`;
+  document.body.append(dock);
+  const dq = name => dock.querySelector(`[data-dock-${name}]`);
+  const controls = {mode:dq('mode'),play:dq('play'),selected:dq('selected'),pause:dq('pause'),stop:dq('stop'),status:dock.querySelector('.atlas-tts-dock-status')};
+  let dockOwner = null, dockFrame = 0;
+  function visibleControl() {
+    if (active?.control.article.isConnected) return active.control;
+    const live = window.getSelection();
+    if (live && !live.isCollapsed && selection?.article.isConnected) {
+      const chosen = [...allControls].find(c => c.article === selection.article);
+      if (chosen) return chosen;
+    }
+    const h = window.innerHeight;
+    const visible = [...allControls].filter(c => c.article.isConnected).map(c=>({c,r:c.article.getBoundingClientRect()}))
+      .filter(({r})=>r.top<h && r.bottom>0);
+    return visible.find(({r})=>r.top<=h*0.38 && r.bottom>=h*0.38)?.c ||
+      visible.sort((a,b)=>Math.min(h,b.r.bottom)-Math.max(0,b.r.top)-(Math.min(h,a.r.bottom)-Math.max(0,a.r.top)))[0]?.c || null;
+  }
+  function syncDock() {
+    dockFrame=0;
+    const c = supported ? visibleControl() : null;
+    const panel = c?.box.querySelector('.atlas-tts-actions');
+    const rect = panel?.getBoundingClientRect();
+    const hasSelection = !!(c && selection?.article === c.article);
+    const panelVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
+    const show = !!(c && !panelVisible && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
+    dockOwner = show ? c : null;
+    dock.hidden = !show;
+    if (!show) return;
+    controls.mode.value = c.mode.value;
+    controls.play.textContent = c.play.textContent;
+    controls.pause.textContent = c.pause.textContent;
+    controls.pause.disabled = c.pause.disabled;
+    controls.stop.disabled = c.stop.disabled;
+    controls.selected.disabled = selection?.article !== c.article;
+    controls.status.textContent = c.status.textContent;
+  }
+  function scheduleDock() {
+    if (!dockFrame) dockFrame=requestAnimationFrame(syncDock);
+  }
+  controls.mode.addEventListener('change',()=>{
+    if (!dockOwner) return;
+    dockOwner.mode.value=controls.mode.value;
+    dockOwner.mode.dispatchEvent(new Event('change'));
+  });
+  controls.play.addEventListener('click',()=>{if(dockOwner)start(dockOwner);});
+  controls.selected.addEventListener('pointerdown',captureSelection);
+  controls.selected.addEventListener('mousedown',e=>e.preventDefault());
+  controls.selected.addEventListener('click',()=>{if(dockOwner)start(dockOwner,true);});
+  controls.pause.addEventListener('click',()=>dockOwner?.pause.click());
+  controls.stop.addEventListener('click',()=>dockOwner?.stop.click());
+  window.addEventListener('scroll',scheduleDock,{passive:true});
+  window.addEventListener('resize',scheduleDock,{passive:true});
   const style=document.createElement('style');
-  style.textContent=`.atlas-tts{margin:14px 0 22px;padding:12px 15px;background:#f2ecdf;border:1px solid #cdbda1;border-radius:9px;color:#314c42;font:15px/1.5 system-ui,sans-serif}.atlas-tts strong{font-size:16px}.atlas-tts-actions,.atlas-tts-voices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.atlas-tts label{display:inline-flex;align-items:center;gap:5px;font-size:14px;max-width:100%}.atlas-tts button,.atlas-tts select{font:inherit;color:inherit;background:#fffdf7;border:1px solid #b8aa92;border-radius:5px;padding:5px 8px;min-height:34px;max-width:100%;cursor:pointer}.atlas-tts button[data-play]{background:#365e51;color:white;border-color:#365e51}.atlas-tts button:disabled,.atlas-tts select:disabled{opacity:.5;cursor:default}.atlas-tts details{padding:0;border:0;margin:9px 0 0;background:transparent}.atlas-tts summary{cursor:pointer;color:#735333;font-size:14px}.atlas-tts-voices label{flex:1 1 240px;display:flex;flex-direction:column;align-items:stretch;gap:3px}.atlas-tts-voices select{width:100%;min-width:0}.atlas-tts-status:not(:empty){color:#76512d;margin-top:7px;font-size:14px}.atlas-tts :focus-visible{outline:2px solid #467a6b;outline-offset:2px}`;
+  style.textContent=`.atlas-tts{margin:14px 0 22px;padding:12px 15px;background:#f2ecdf;border:1px solid #cdbda1;border-radius:9px;color:#314c42;font:15px/1.5 system-ui,sans-serif}.atlas-tts strong{font-size:16px}.atlas-tts-actions,.atlas-tts-voices{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}.atlas-tts label{display:inline-flex;align-items:center;gap:5px;font-size:14px;max-width:100%}.atlas-tts button,.atlas-tts select{font:inherit;color:inherit;background:#fffdf7;border:1px solid #b8aa92;border-radius:5px;padding:5px 8px;min-height:34px;max-width:100%;cursor:pointer}.atlas-tts button[data-play]{background:#365e51;color:white;border-color:#365e51}.atlas-tts button:disabled,.atlas-tts select:disabled{opacity:.5;cursor:default}.atlas-tts details{padding:0;border:0;margin:9px 0 0;background:transparent}.atlas-tts summary{cursor:pointer;color:#735333;font-size:14px}.atlas-tts-voices label{flex:1 1 240px;display:flex;flex-direction:column;align-items:stretch;gap:3px}.atlas-tts-voices select{width:100%;min-width:0}.atlas-tts-status:not(:empty){color:#76512d;margin-top:7px;font-size:14px}.atlas-tts :focus-visible{outline:2px solid #467a6b;outline-offset:2px}.atlas-tts-dock{position:fixed;z-index:1000;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;padding:7px 9px;max-width:calc(100vw - 16px);width:max-content;box-sizing:border-box;box-shadow:0 2px 12px #302a2033}.atlas-tts-dock[hidden]{display:none!important}.atlas-tts-dock-row{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}.atlas-tts-dock button,.atlas-tts-dock select{font-size:14px;min-height:34px;padding:4px 7px;white-space:nowrap}.atlas-tts-dock-status:not(:empty){font-size:12px;text-align:center;color:#76512d;margin:3px 0 0;max-width:min(70vw,500px)}.atlas-tts-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
   document.head.append(style);
   function refresh() {
     if (active && !active.control.article.isConnected) stop();
     if (selection && !selection.article.isConnected) selection=null;
     for (const c of allControls) if (!c.article.isConnected) allControls.delete(c);
     page.querySelectorAll('article[data-chapter]').forEach(mount);
+    scheduleDock();
   }
   if (supported) synth.addEventListener('voiceschanged',()=>{for (const c of allControls) updateVoiceMenus(c);});
   new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===Node.ELEMENT_NODE&&(n.matches('article[data-chapter]')||n.querySelector('article[data-chapter]')))))refresh();}).observe(page,{childList:true,subtree:true});
