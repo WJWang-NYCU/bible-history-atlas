@@ -245,7 +245,7 @@
       if (selection?.article !== control.article) { setStatus(control,'請先在本章反白選取要讀的文字，再按「朗讀選取文字」。'); return; }
       runs = readRuns(selection.fragment,selection.tag);
     } else if (control.scope.value === 'verses') {
-      runs = verseRoots(control.article).flatMap(scriptureRuns);
+      runs = (control.verseStudies || []).flatMap(s=>s.units).filter(isReadable).flatMap(scriptureRuns);
     } else runs = extract(control.article,true);
     const queue = runs.filter(r => mode === 'both' || r.kind === mode).flatMap(r => splitLong(r.text).map(text => ({kind:r.kind,text})));
     if (!queue.length) { setStatus(control,'此範圍沒有可朗讀的所選語言文字。'); return; }
