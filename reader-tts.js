@@ -107,9 +107,9 @@
   const isReadable = el => !el.closest(skip) && !inClosedDetails(el);
   // A passage consists of adjacent bilingual verse units, not the entire section.
   // Support the original chapter layouts as well as the current stanza layout.
-  const verseUnit = '.stanza,.verse,.line8,.jverse,.verse5,.creation-intro,.day-text,blockquote';
+  const verseUnit = '.stanza,.verse,.line8,.jverse,.verse5,.creation-intro,.day-text,.bilingual2,.promise-text,blockquote';
   const explicitVerseUnit = '.stanza,.verse,.line8,.jverse,.verse5,.creation-intro,.day-text,.bilingual2,.promise-text';
-  const studySection = 'section[id$="english"],section[id="english2"],section[id="english3"]';
+  const studySection = 'section[id$="english"],section[id="english2"],section[id="english3"],section[id$="-english2"],section[id$="-english3"]';
   function scriptureRuns(root) {
     return readRuns(root,'',true);
   }
@@ -125,7 +125,9 @@
           /\d\s*[:：]\s*\d/.test(citation+' '+precedingCitation))) return false;
     }
     const runs=scriptureRuns(el);
-    return runs.some(r=>r.kind==='zh' && han.test(r.text)) && runs.some(r=>r.kind==='en' && latin.test(r.text));
+    const zh=runs.some(r=>r.kind==='zh'&&han.test(r.text)),en=runs.some(r=>r.kind==='en'&&latin.test(r.text));
+    // Single-language excerpts are also playable, but avoid treating quoted commentators as verses.
+    return zh&&en || (zh||en) && (el.matches(explicitVerseUnit)||el.closest('[id="verses"],.part-verses')||[...el.querySelectorAll('cite')].some(c=>/(?:創世記|出埃及記|詩篇|箴言|以賽亞書|約伯記|路加福音|馬太福音|馬可福音|約翰福音|希伯來書|羅馬書|使徒行傳|加拉太書|哥林多|啟示錄|Genesis|Exodus|Psalm|Proverbs|Isaiah|Job|Luke|Matthew|Mark|John|Hebrews|Romans)\s*\d/i.test(c.textContent)));
   }
   function scriptureGroups(article) {
     const entries=[...article.querySelectorAll(verseUnit)].filter(isBilingualVerse);
@@ -140,6 +142,66 @@
       else groups.push([el]);
     }
     return groups;
+  }
+  // Split legacy multi-verse quotations by their actual verse labels.
+  function verseSegments(units) {
+    const out=[];
+    for(const unit of units) {
+      const children=[...unit.children];
+      const numbered=children.some(el=>el.matches('p')&&el.querySelector('sup'));
+      const named=unit.matches('.jverse')&&children.some(el=>el.matches('small'));
+      if(numbered||named) {
+        let current=null;
+        for(const el of children) {
+          const marker=(numbered&&el.matches('p')&&el.querySelector('sup')) || (named&&el.matches('small')&&el);
+          if(marker) {
+            current={label:marker.textContent.trim(),nodes:[],anchor:null};out.push(current);
+          }
+          if(current&&!el.matches('small,cite')) {
+            current.nodes.push(el);if(!current.anchor)current.anchor=el;
+          }
+        }
+      } else {
+        const number=unit.querySelector(':scope > b,:scope > sup,:scope > cite');
+        out.push({label:number?.textContent.trim()||'',nodes:[unit],anchor:unit.querySelector(':scope > p,:scope > blockquote')||unit});
+      }
+    }
+    return out.filter(s=>s.nodes.length&&s.anchor).map((s,i)=>({...s,label:s.label||('第 '+(i+1)+' 段')}));
+  }
+  function queueSegments(segments, mode, getRuns) {
+    return segments.flatMap((seg,segment)=>getRuns(seg).filter(r=>mode==='both'||r.kind===mode)
+      .flatMap(r=>splitLong(r.text).map(text=>({kind:r.kind,text,segment}))));
+  }
+  function playFromSegment(study, queue) {
+    const n=Number(study.start?.value)||0;
+    const index=queue.findIndex(x=>x.segment>=n);
+    if(index<0){stop('此段沒有所選語言的文字。');return;}
+    playAt(index,true);
+  }
+  function jumpSegment(study, direction) {
+    if(active?.study!==study)return;
+    const a=active, current=a.queue[a.index].segment;
+    if(current==null){playAt(a.index+direction);return;}
+    const segments=[...new Set(a.queue.map(x=>x.segment))];
+    const target=segments[segments.indexOf(current)+direction];
+    if(target!=null)playAt(a.queue.findIndex(x=>x.segment===target));
+  }
+  // Small inline start buttons keep the original verse and paragraph layout intact.
+  function mountStartPoints(study,segments,play) {
+    study.segments=segments;
+    study.start.replaceChildren(...segments.map((s,i)=>new Option(s.label,String(i))));
+    for(const [i,s] of segments.entries()){
+      const button=document.createElement('button');
+      button.type='button';button.className='atlas-start-here';button.textContent='▶';
+      button.title='從此處開始朗讀';button.setAttribute('aria-label','從 '+s.label+' 開始朗讀');
+      button.disabled=!supported;
+      s.anchor.prepend(button);
+      button.addEventListener('click',()=>{study.start.value=String(i);play();});
+    }
+    study.start.addEventListener('change',()=>{if(active?.study===study)play();scheduleDock();});
+    study.previous.addEventListener('click',()=>jumpSegment(study,-1));
+    study.next.addEventListener('click',()=>jumpSegment(study,1));
+    if(!supported)study.start.disabled=true;
   }
   function verseRoots(article) {
     return scriptureGroups(article).flat().filter(isReadable);
@@ -191,7 +253,10 @@
     if (!a?.study) return;
     const s = a.study;
     s.play.textContent = bilingualStudy(s) ? '↻ 重讀本段' : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
-    if(s.previous) s.previous.disabled=a.index===0; if(s.next) s.next.disabled=a.index+1>=a.queue.length;
+    const segment=a.queue[a.index].segment;
+    if(s.start && segment!=null)s.start.value=String(segment);
+    if(s.previous) s.previous.disabled=segment==null?a.index===0:!a.queue.some(x=>x.segment<segment);
+    if(s.next) s.next.disabled=segment==null?a.index+1>=a.queue.length:!a.queue.some(x=>x.segment>segment);
     s.pause.disabled = false; s.pause.textContent = a.paused ? '繼續' : '暫停'; s.stop.disabled = false;
     if (a.studyButton) { a.studyButton.classList.add('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','true'); }
   }
@@ -222,6 +287,7 @@
     setStatus(c, `朗讀中・${item.kind === 'zh' ? '中文' : 'English'}・${voice.name}・${a.index + 1}/${a.queue.length}`);
     utt.onend = () => { if (active === a && token === myToken) playAt(a.index + 1, true); };
     utt.onerror = e => { if (active === a && token === myToken) stop(`語音未能播放（${e.error || '未知錯誤'}），請改選另一個${item.kind === 'en' ? '英文' : '中文'}語音後重試。`); };
+    if(synth.paused)synth.resume();
     synth.speak(utt);
   }
   let selection = null;
@@ -295,11 +361,11 @@
   }
   // Dedicated English study controls. These reuse the same voice, speech queue,
   // and stop/pause handlers as the main reader, but never read the whole chapter.
-  const cleanEnglish = el => String(el?.textContent || '').replace(/\s+/g,' ').trim();
+  const cleanEnglish = el => {const copy=el?.cloneNode(true);copy?.querySelectorAll('.atlas-start-here,.atlas-word-icon').forEach(n=>n.remove());return String(copy?.textContent||'').replace(/\s+/g,' ').trim();};
   const pureEnglish = text => latin.test(text) && !han.test(text);
   function studyReading(section) {
     return [...section.querySelectorAll('p,blockquote')].filter(el =>
-      !el.closest('table,dl,.atlas-study-tools,.source-note') &&
+      !el.closest('table,dl,.atlas-study-tools,.source-note') && !el.querySelector('p,blockquote') &&
       (language(el.getAttribute('lang')) === 'en' || pureEnglish(cleanEnglish(el))) &&
       latin.test(cleanEnglish(el)) && !han.test(cleanEnglish(el)));
   }
@@ -311,11 +377,11 @@
       const msg = '裝置尚未提供一般英文朗讀語音。';
       study.status.textContent = msg; setStatus(control,msg); return;
     }
-    const queue = texts.flatMap(t => splitLong(t).map(text => ({kind:'en',text})));
+    const queue = texts.flatMap((t,segment) => splitLong(t).map(text => ({kind:'en',text,...(kind==='reading'?{segment}:{})})));
     if (!queue.length) return;
     const rate = Number(control.rate.value) || 1;
     active = {control, study, studyKind:kind, studyTexts:texts, studyButton:button, queue, voices:{en:voice}, index:0, paused:false, rate:kind === 'word' ? Math.min(rate,0.9) : rate};
-    playAt(0,true);
+    if(kind==='reading')playFromSegment(study,queue);else playAt(0,true);
   }
   function mountEnglishStudy(control) {
     control.studies = [];
@@ -329,12 +395,14 @@
       panel.className = 'atlas-study-tools';
       panel.setAttribute('role','group');
       panel.setAttribute('aria-label','英文短文朗讀');
-      panel.innerHTML = '<div class="atlas-study-actions"><button type="button" data-study-read>▶ 朗讀英文短文</button><button type="button" data-study-pause disabled>暫停</button><button type="button" data-study-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
-      const study = {section,panel,play:panel.querySelector('[data-study-read]'),pause:panel.querySelector('[data-study-pause]'),stop:panel.querySelector('[data-study-stop]'),status:panel.querySelector('[role="status"]')};
+      panel.innerHTML = '<div class="atlas-study-actions"><select data-start aria-label="英文短文起讀段落"></select><button type="button" data-study-read>▶ 朗讀英文短文</button><button type="button" data-study-prev disabled>上一段</button><button type="button" data-study-next disabled>下一段</button><button type="button" data-study-pause disabled>暫停</button><button type="button" data-study-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study = {section,panel,start:panel.querySelector('[data-start]'),previous:panel.querySelector('[data-study-prev]'),next:panel.querySelector('[data-study-next]'),play:panel.querySelector('[data-study-read]'),pause:panel.querySelector('[data-study-pause]'),stop:panel.querySelector('[data-study-stop]'),status:panel.querySelector('[role="status"]')};
       control.studies.push(study);
       const first = paragraphs[0].closest('.babel-pair') || paragraphs[0];
       first.before(panel);
-      study.play.addEventListener('click',()=>startStudy(control,study,'reading',paragraphs.map(cleanEnglish)));
+      const play=()=>startStudy(control,study,'reading',paragraphs.map(cleanEnglish));
+      study.play.addEventListener('click',play);
+      mountStartPoints(study,paragraphs.map((anchor,i)=>({anchor,label:'第 '+(i+1)+' 段'})),play);
       study.pause.addEventListener('click',()=>{if (active?.study===study) control.pause.click();});
       study.stop.addEventListener('click',()=>{if (active?.study===study) stop('已停止');});
       if (!supported) { study.play.disabled=true; }
@@ -391,8 +459,7 @@
     if (!supported) return;
     stop();
     const mode=study.mode.value;
-    const runs=study.type==='section' ? sectionRuns(study.section) : study.units.flatMap(scriptureRuns);
-    const queue=runs.filter(r=>mode==='both'||r.kind===mode).flatMap(r=>splitLong(r.text).map(text=>({kind:r.kind,text})));
+    const queue=study.segments ? queueSegments(study.segments,mode,seg=>seg.nodes.flatMap(el=>study.type==='verse'?scriptureRuns(el):readRuns(el,el.getAttribute('lang')||''))) : sectionRuns(study.section).filter(r=>mode==='both'||r.kind===mode).flatMap(r=>splitLong(r.text).map(text=>({kind:r.kind,text})));
     if (!queue.length) { study.status.textContent=study.type==='section'?'本專題沒有可朗讀的所選語言文字。':'此段沒有所選語言的經文。'; return; }
     const voices={zh:chooseVoice('zh'),en:chooseVoice('en')};
     const missing=[...new Set(queue.map(r=>r.kind))].filter(kind=>!voices[kind]);
@@ -401,7 +468,7 @@
       study.status.textContent=msg; setStatus(control,msg); return;
     }
     active={control,study,studyKind:study.type,queue,voices,index:0,paused:false,rate:Number(control.rate.value)||1};
-    playAt(0,true);
+    if(study.start)playFromSegment(study,queue);else playAt(0,true);
   }
   function mountVerseStudy(control, groups) {
     control.verseStudies=[];
@@ -413,21 +480,37 @@
       panel.className='atlas-study-tools atlas-verse-tools';
       panel.setAttribute('role','group');
       panel.setAttribute('aria-label','本段中英文經文朗讀');
-      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="本段朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><button type="button" data-verse-read>▶ 朗讀本段</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
-      const study={type:'verse',units,panel,mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
+      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="本段朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><select data-start aria-label="經文起讀節次"></select><button type="button" data-verse-read>▶ 朗讀本段</button><button type="button" data-study-prev disabled>上一節</button><button type="button" data-study-next disabled>下一節</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study={type:'verse',units,panel,start:panel.querySelector('[data-start]'),previous:panel.querySelector('[data-study-prev]'),next:panel.querySelector('[data-study-next]'),mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
       control.verseStudies.push(study);
       study.mode.value=control.mode.value;
       first.before(panel);
-      study.play.addEventListener('click',()=>startVerse(control,study));
-      study.mode.addEventListener('change',()=>{if(active?.study===study)startVerse(control,study);});
+      const play=()=>startVerse(control,study);
+      study.play.addEventListener('click',play);
+      mountStartPoints(study,verseSegments(units),play);
+      study.mode.addEventListener('change',()=>{for(const other of control.verseStudies)other.mode.value=study.mode.value;control.mode.value=study.mode.value;prefs.mode=study.mode.value;save();if(active?.study===study)play();scheduleDock();});
       study.pause.addEventListener('click',()=>{if(active?.study===study)control.pause.click();});
       study.stop.addEventListener('click',()=>{if(active?.study===study)stop('已停止');});
       if(!supported){study.play.disabled=true;study.mode.disabled=true;}
     }
   }
+  function supplementarySegments(section) {
+    if(section.matches(studySection)||/(?:^|-)english\d*$/i.test(section.id)||section.querySelector('section,[data-atlas-bilingual-study]')||section.closest('[data-atlas-bilingual-study]'))return [];
+    const candidates=[...section.querySelectorAll('p[lang="en"],p[lang^="en-"]')].filter(p=>!p.closest(verseUnit+',table,dl,.source-note,.faith-ref,figure,.atlas-study-tools')&&cleanEnglish(p).length>=65);
+    const segments=[];
+    for(const p of candidates) {
+      const previous=p.previousElementSibling;
+      const paired=previous?.matches('p')&&han.test(previous.textContent)&&!previous.closest(skip);
+      segments.push({nodes:paired?[previous,p]:[p],anchor:paired?previous:p,label:'第 '+(segments.length+1)+' 段'});
+    }
+    // Supplementary paragraphs with actual bilingual prose, not short titles or captions.
+    return segments.length>=2&&segments.some(s=>s.nodes.length===2)?segments:[];
+  }
   function mountBilingualStudies(control) {
     control.bilingualStudies=[];
-    for (const section of control.article.querySelectorAll('[data-atlas-bilingual-study]')) {
+    const explicit=[...control.article.querySelectorAll('[data-atlas-bilingual-study]')].map(section=>({section,segments:null}));
+    const automatic=[...control.article.querySelectorAll('section[id]')].map(section=>({section,segments:supplementarySegments(section)})).filter(s=>s.segments.length);
+    for (const {section,segments} of [...explicit,...automatic]) {
       if (section.dataset.atlasBilingualMounted) continue;
       section.dataset.atlasBilingualMounted='1';
       const panel=document.createElement('div');
@@ -439,11 +522,13 @@
       study.mode.value=control.mode.value;
       control.bilingualStudies.push(study);
       const heading=section.querySelector('h2,h3,h4');
-      if(heading)heading.after(panel);else section.prepend(panel);
-      study.play.addEventListener('click',()=>startVerse(control,study));
+      const play=()=>startVerse(control,study);
+      if(segments){const select=document.createElement('select');select.setAttribute('aria-label','補充資料起讀段落');select.dataset.start='';study.start=select;study.mode.after(select);segments[0].anchor.before(panel);mountStartPoints(study,segments,play);}
+      else if(heading)heading.after(panel);else section.prepend(panel);
+      study.play.addEventListener('click',play);
       study.mode.addEventListener('change',()=>{for(const other of control.bilingualStudies)other.mode.value=study.mode.value;if(active?.study===study)startVerse(control,study);scheduleDock();});
-      study.previous.addEventListener('click',()=>{if(active?.study===study&&active.index>0)playAt(active.index-1);});
-      study.next.addEventListener('click',()=>{if(active?.study===study&&active.index+1<active.queue.length)playAt(active.index+1);});
+      if(!segments){study.previous.addEventListener('click',()=>{if(active?.study===study&&active.index>0)playAt(active.index-1);});
+      study.next.addEventListener('click',()=>{if(active?.study===study&&active.index+1<active.queue.length)playAt(active.index+1);});}
       study.pause.addEventListener('click',()=>{if(active?.study===study)control.pause.click();});
       study.stop.addEventListener('click',()=>{if(active?.study===study)stop('已停止');});
       if(!supported){study.play.disabled=true;study.mode.disabled=true;}
@@ -470,7 +555,7 @@
     updateVoiceMenus(c);
     for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();if(active)stop();for(const control of allControls)updateVoiceMenus(control);});
     c.preview.addEventListener('click',()=>previewEnglish(c));
-    c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;save();scheduleDock();});
+    c.mode.addEventListener('change',()=>{prefs.mode=c.mode.value;for(const s of [...c.verseStudies,...c.bilingualStudies])s.mode.value=c.mode.value;save();scheduleDock();});
     c.rate.addEventListener('change',()=>{prefs.rate=c.rate.value;save();scheduleDock();});
     c.play.addEventListener('click',()=>start(c));
     c.selected.addEventListener('pointerdown',captureSelection);
@@ -519,11 +604,13 @@
       const mid=window.innerHeight*0.42;
       return first.height>0 && last.height>0 && first.top<=mid && last.bottom>=mid;
     });
-    const study = active?.control===c ? active?.study : visibleVerse || null;
+    const visibleEnglish=!active&&!hasSelection&&c?.studies?.find(s=>s.segments?.some(seg=>{const r=seg.anchor.getBoundingClientRect();return r.top<=window.innerHeight*.42&&r.bottom>=window.innerHeight*.42;}));
+    const study = active?.control===c ? active?.study : visibleVerse || visibleEnglish || null;
+
     const panel = study?.panel || c?.box.querySelector('.atlas-tts-actions');
     const rect = panel?.getBoundingClientRect();
     const panelVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
-    const visibleStudy = !active && c?.studies?.some(s => { const r=s.section.getBoundingClientRect(); return r.top < window.innerHeight*0.65 && r.bottom > window.innerHeight*0.35; });
+    const visibleStudy = !active && c?.studies?.some(s => { const r=s.panel.getBoundingClientRect(); return r.top>=0&&r.bottom<=window.innerHeight&&r.height>0; });
     const visibleVersePanel = !active && [...(c?.verseStudies||[]),...(c?.bilingualStudies||[])].some(s=>{const r=s.panel.getBoundingClientRect();return r.top>=0&&r.bottom<=window.innerHeight&&r.height>0;});
     const show = !!(c && !panelVisible && !((visibleStudy||visibleVersePanel) && !hasSelection) && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
     dockOwner = show ? c : null;
@@ -531,7 +618,7 @@
     dock.hidden = !show;
     if (!show) return;
     controls.mode.value = bilingualStudy(study) ? study.mode.value : study ? 'en' : c.mode.value;
-    controls.mode.disabled = !!(study && active?.study===study);
+    controls.mode.disabled = !!(study && (!bilingualStudy(study)||active?.study===study));
     controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : '▶ 朗讀本段') : c.play.textContent;
     controls.pause.textContent = c.pause.textContent;
     controls.pause.disabled = c.pause.disabled;
@@ -548,7 +635,7 @@
     dockOwner.mode.value=controls.mode.value;
     dockOwner.mode.dispatchEvent(new Event('change'));
   });
-  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;if(bilingualStudy(a.study))startVerse(dockOwner,a.study);else startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else if(bilingualStudy(dockStudy))startVerse(dockOwner,dockStudy);else start(dockOwner);});
+  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;if(bilingualStudy(a.study))startVerse(dockOwner,a.study);else startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else if(dockStudy){const at=dockStudy.segments?.findIndex(seg=>{const r=seg.anchor.getBoundingClientRect();return r.top<=window.innerHeight*.42&&r.bottom>=window.innerHeight*.42;});if(at>=0&&dockStudy.start)dockStudy.start.value=String(at);if(bilingualStudy(dockStudy))startVerse(dockOwner,dockStudy);else dockStudy.play.click();}else start(dockOwner);});
   controls.selected.addEventListener('pointerdown',captureSelection);
   controls.selected.addEventListener('mousedown',e=>e.preventDefault());
   controls.selected.addEventListener('click',()=>{if(dockOwner)start(dockOwner,true);});
@@ -564,7 +651,10 @@
   .atlas-study-actions button{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 10px;min-height:36px;cursor:pointer}
    .atlas-study-actions button[data-study-read],.atlas-study-actions button[data-verse-read]{background:#365e51;color:white;border-color:#365e51}
   .atlas-verse-tools{margin:8px 0 12px}
-  .atlas-verse-tools select{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 8px;min-height:36px;max-width:100%;cursor:pointer}
+  .atlas-study-actions select{font:inherit;color:#314c42;background:#fffdf7;border:1px solid #c9b99e;border-radius:6px;padding:7px 8px;min-height:36px;max-width:100%;cursor:pointer}
+  button.atlas-start-here{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font:12px/1 system-ui,sans-serif;color:#365e51;background:#f4f1e7;border:1px solid #c9b99e;border-radius:5px;min-width:28px;min-height:30px;padding:4px 6px;margin:0 .35em .15em 0;cursor:pointer}
+  button.atlas-start-here:focus-visible{outline:2px solid #467a6b;outline-offset:2px}
+  button.atlas-start-here:disabled{opacity:.42;cursor:default}
   .atlas-study-actions button:disabled{opacity:.42;cursor:default}
   .atlas-study-status:not(:empty){margin:5px 0 0;color:#795839;font-size:13px}
   button.atlas-tts-word{font:inherit;color:inherit;background:transparent;border:0;border-radius:4px;display:inline;padding:4px 0;margin:0;text-align:left;cursor:pointer;white-space:normal;overflow-wrap:anywhere;min-height:34px}
