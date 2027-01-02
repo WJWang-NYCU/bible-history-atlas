@@ -177,10 +177,11 @@
     if (active?.control === control && active.study) active.study.status.textContent = text;
     scheduleDock();
   }
+  const bilingualStudy = study => study?.type === 'verse' || study?.type === 'section';
   function resetStudy(a, message = '') {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = s.type==='verse' ? '▶ 朗讀本段' : '▶ 朗讀英文短文';
+    s.play.textContent = bilingualStudy(s) ? (s.type==='section' ? '▶ 朗讀本專題' : '▶ 朗讀本段') : '▶ 朗讀英文短文';
     s.pause.disabled = true; s.pause.textContent = '暫停'; s.stop.disabled = true;
     s.status.textContent = message;
     if (a.studyButton) { a.studyButton.classList.remove('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','false'); }
@@ -188,7 +189,7 @@
   function syncStudy(a) {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = s.type==='verse' ? '↻ 重讀本段' : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
+    s.play.textContent = bilingualStudy(s) ? (s.type==='section' ? '↻ 重讀本專題' : '↻ 重讀本段') : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
     s.pause.disabled = false; s.pause.textContent = a.paused ? '繼續' : '暫停'; s.stop.disabled = false;
     if (a.studyButton) { a.studyButton.classList.add('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','true'); }
   }
@@ -375,20 +376,29 @@
       }
     }
   }
+  // Read an explicitly marked bilingual supplementary study in document order.
+  // Read table cells separately; read nested Chinese/English paragraphs only once.
+  function sectionRuns(section) {
+    const selector='h2,h3,h4,p,blockquote,dt,dd,th,td,li';
+    const exclude='.atlas-tts,.atlas-study-tools,.source-note,.faith-ref,nav,footer,figure,[hidden],[aria-hidden="true"]';
+    const candidates=[...section.querySelectorAll(selector)].filter(el=>!el.closest(exclude)&&!inClosedDetails(el));
+    const roots=candidates.filter(el=>!candidates.some(parent=>parent!==el&&parent.contains(el)));
+    return roots.flatMap(el=>readRuns(el,el.getAttribute('lang')||''));
+  }
   function startVerse(control, study) {
     if (!supported) return;
     stop();
     const mode=study.mode.value;
-    const runs=study.units.flatMap(scriptureRuns);
+    const runs=study.type==='section' ? sectionRuns(study.section) : study.units.flatMap(scriptureRuns);
     const queue=runs.filter(r=>mode==='both'||r.kind===mode).flatMap(r=>splitLong(r.text).map(text=>({kind:r.kind,text})));
-    if (!queue.length) { study.status.textContent='此段沒有所選語言的經文。'; return; }
+    if (!queue.length) { study.status.textContent=study.type==='section'?'本專題沒有可朗讀的所選語言文字。':'此段沒有所選語言的經文。'; return; }
     const voices={zh:chooseVoice('zh'),en:chooseVoice('en')};
     const missing=[...new Set(queue.map(r=>r.kind))].filter(kind=>!voices[kind]);
     if (missing.length) {
       const msg=`裝置尚未提供${missing.map(k=>k==='zh'?'中文（國語）':'英文').join('及')}語音。`;
       study.status.textContent=msg; setStatus(control,msg); return;
     }
-    active={control,study,studyKind:'verse',queue,voices,index:0,paused:false,rate:Number(control.rate.value)||1};
+    active={control,study,studyKind:study.type,queue,voices,index:0,paused:false,rate:Number(control.rate.value)||1};
     playAt(0,true);
   }
   function mountVerseStudy(control, groups) {
@@ -413,6 +423,28 @@
       if(!supported){study.play.disabled=true;study.mode.disabled=true;}
     }
   }
+  function mountBilingualStudies(control) {
+    control.bilingualStudies=[];
+    for (const section of control.article.querySelectorAll('[data-atlas-bilingual-study]')) {
+      if (section.dataset.atlasBilingualMounted) continue;
+      section.dataset.atlasBilingualMounted='1';
+      const panel=document.createElement('div');
+      panel.className='atlas-study-tools atlas-verse-tools';
+      panel.setAttribute('role','group');
+      panel.setAttribute('aria-label','本專題中英文朗讀');
+      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="專題朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><button type="button" data-verse-read>▶ 朗讀本專題</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study={type:'section',section,units:[section],panel,mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
+      study.mode.value=control.mode.value;
+      control.bilingualStudies.push(study);
+      const heading=section.querySelector('h2');
+      if(heading)heading.after(panel);else section.prepend(panel);
+      study.play.addEventListener('click',()=>startVerse(control,study));
+      study.mode.addEventListener('change',()=>{if(active?.study===study)startVerse(control,study);scheduleDock();});
+      study.pause.addEventListener('click',()=>{if(active?.study===study)control.pause.click();});
+      study.stop.addEventListener('click',()=>{if(active?.study===study)stop('已停止');});
+      if(!supported){study.play.disabled=true;study.mode.disabled=true;}
+    }
+  }
   function mount(article) {
     if (article.querySelector('.atlas-tts')) return;
     const box = document.createElement('aside');
@@ -429,6 +461,7 @@
     allControls.add(c); resetButtons(c);
     mountVerseStudy(c,groups);
     mountEnglishStudy(c);
+    mountBilingualStudies(c);
     if (!supported) { box.querySelectorAll('button,select').forEach(el=>el.disabled=true); setStatus(c,'此瀏覽器未支援網頁朗讀。'); return; }
     updateVoiceMenus(c);
     for (const kind of ['zh','en']) c[kind].addEventListener('change',()=>{prefs[kind]=c[kind].value;save();if(active)stop();for(const control of allControls)updateVoiceMenus(control);});
@@ -477,7 +510,7 @@
     const hasSelection = !!(c && selection?.article === c.article);
     // When the reader is within a passage, the floating play control refers
     // to that passage, rather than silently starting over at the chapter top.
-    const visibleVerse = !active && !hasSelection && c?.verseStudies?.find(s=>{
+    const visibleVerse = !active && !hasSelection && [...(c?.verseStudies||[]),...(c?.bilingualStudies||[])].find(s=>{
       const first=s.units[0].getBoundingClientRect(),last=s.units[s.units.length-1].getBoundingClientRect();
       const mid=window.innerHeight*0.42;
       return first.height>0 && last.height>0 && first.top<=mid && last.bottom>=mid;
@@ -487,15 +520,15 @@
     const rect = panel?.getBoundingClientRect();
     const panelVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
     const visibleStudy = !active && c?.studies?.some(s => { const r=s.section.getBoundingClientRect(); return r.top < window.innerHeight*0.65 && r.bottom > window.innerHeight*0.35; });
-    const visibleVersePanel = !active && c?.verseStudies?.some(s=>{const r=s.panel.getBoundingClientRect();return r.top>=0&&r.bottom<=window.innerHeight&&r.height>0;});
+    const visibleVersePanel = !active && [...(c?.verseStudies||[]),...(c?.bilingualStudies||[])].some(s=>{const r=s.panel.getBoundingClientRect();return r.top>=0&&r.bottom<=window.innerHeight&&r.height>0;});
     const show = !!(c && !panelVisible && !((visibleStudy||visibleVersePanel) && !hasSelection) && (active?.control===c || hasSelection || rect?.top < window.innerHeight));
     dockOwner = show ? c : null;
     dockStudy = show ? study : null;
     dock.hidden = !show;
     if (!show) return;
-    controls.mode.value = study?.type==='verse' ? study.mode.value : study ? 'en' : c.mode.value;
+    controls.mode.value = bilingualStudy(study) ? study.mode.value : study ? 'en' : c.mode.value;
     controls.mode.disabled = !!(study && active?.study===study);
-    controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : '▶ 朗讀本段') : c.play.textContent;
+    controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : study.type==='section' ? '▶ 朗讀本專題' : '▶ 朗讀本段') : c.play.textContent;
     controls.pause.textContent = c.pause.textContent;
     controls.pause.disabled = c.pause.disabled;
     controls.stop.disabled = c.stop.disabled;
@@ -507,11 +540,11 @@
   }
   controls.mode.addEventListener('change',()=>{
     if (!dockOwner) return;
-    if(dockStudy?.type==='verse'){dockStudy.mode.value=controls.mode.value;scheduleDock();return;}
+    if(bilingualStudy(dockStudy)){dockStudy.mode.value=controls.mode.value;scheduleDock();return;}
     dockOwner.mode.value=controls.mode.value;
     dockOwner.mode.dispatchEvent(new Event('change'));
   });
-  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;if(a.study.type==='verse')startVerse(dockOwner,a.study);else startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else if(dockStudy?.type==='verse')startVerse(dockOwner,dockStudy);else start(dockOwner);});
+  controls.play.addEventListener('click',()=>{if(!dockOwner)return;if(active?.control===dockOwner && active.study){const a=active;if(bilingualStudy(a.study))startVerse(dockOwner,a.study);else startStudy(dockOwner,a.study,a.studyKind,a.studyTexts,a.studyButton);}else if(bilingualStudy(dockStudy))startVerse(dockOwner,dockStudy);else start(dockOwner);});
   controls.selected.addEventListener('pointerdown',captureSelection);
   controls.selected.addEventListener('mousedown',e=>e.preventDefault());
   controls.selected.addEventListener('click',()=>{if(dockOwner)start(dockOwner,true);});
