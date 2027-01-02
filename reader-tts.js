@@ -181,7 +181,8 @@
   function resetStudy(a, message = '') {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = bilingualStudy(s) ? (s.type==='section' ? '▶ 朗讀本專題' : '▶ 朗讀本段') : '▶ 朗讀英文短文';
+    s.play.textContent = bilingualStudy(s) ? '▶ 朗讀本段' : '▶ 朗讀英文短文';
+    if(s.previous) s.previous.disabled=true; if(s.next) s.next.disabled=true;
     s.pause.disabled = true; s.pause.textContent = '暫停'; s.stop.disabled = true;
     s.status.textContent = message;
     if (a.studyButton) { a.studyButton.classList.remove('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','false'); }
@@ -189,7 +190,8 @@
   function syncStudy(a) {
     if (!a?.study) return;
     const s = a.study;
-    s.play.textContent = bilingualStudy(s) ? (s.type==='section' ? '↻ 重讀本專題' : '↻ 重讀本段') : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
+    s.play.textContent = bilingualStudy(s) ? '↻ 重讀本段' : a.studyKind === 'reading' ? '↻ 重讀英文短文' : '▶ 朗讀英文短文';
+    if(s.previous) s.previous.disabled=a.index===0; if(s.next) s.next.disabled=a.index+1>=a.queue.length;
     s.pause.disabled = false; s.pause.textContent = a.paused ? '繼續' : '暫停'; s.stop.disabled = false;
     if (a.studyButton) { a.studyButton.classList.add('atlas-word-speaking'); a.studyButton.setAttribute('aria-pressed','true'); }
   }
@@ -431,15 +433,17 @@
       const panel=document.createElement('div');
       panel.className='atlas-study-tools atlas-verse-tools';
       panel.setAttribute('role','group');
-      panel.setAttribute('aria-label','本專題中英文朗讀');
-      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="專題朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><button type="button" data-verse-read>▶ 朗讀本專題</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
-      const study={type:'section',section,units:[section],panel,mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
+      panel.setAttribute('aria-label','本段中英文朗讀');
+      panel.innerHTML='<div class="atlas-study-actions"><select data-verse-mode aria-label="本段朗讀語言"><option value="both">中英交替</option><option value="zh">中文</option><option value="en">English</option></select><button type="button" data-verse-read>▶ 朗讀本段</button><button type="button" data-study-prev disabled aria-label="上一小段">上一段</button><button type="button" data-study-next disabled aria-label="下一小段">下一段</button><button type="button" data-verse-pause disabled>暫停</button><button type="button" data-verse-stop disabled>停止</button></div><div class="atlas-study-status" role="status" aria-live="polite"></div>';
+      const study={type:'section',section,units:[section],panel,previous:panel.querySelector('[data-study-prev]'),next:panel.querySelector('[data-study-next]'),mode:panel.querySelector('[data-verse-mode]'),play:panel.querySelector('[data-verse-read]'),pause:panel.querySelector('[data-verse-pause]'),stop:panel.querySelector('[data-verse-stop]'),status:panel.querySelector('[role="status"]')};
       study.mode.value=control.mode.value;
       control.bilingualStudies.push(study);
-      const heading=section.querySelector('h2');
+      const heading=section.querySelector('h2,h3,h4');
       if(heading)heading.after(panel);else section.prepend(panel);
       study.play.addEventListener('click',()=>startVerse(control,study));
-      study.mode.addEventListener('change',()=>{if(active?.study===study)startVerse(control,study);scheduleDock();});
+      study.mode.addEventListener('change',()=>{for(const other of control.bilingualStudies)other.mode.value=study.mode.value;if(active?.study===study)startVerse(control,study);scheduleDock();});
+      study.previous.addEventListener('click',()=>{if(active?.study===study&&active.index>0)playAt(active.index-1);});
+      study.next.addEventListener('click',()=>{if(active?.study===study&&active.index+1<active.queue.length)playAt(active.index+1);});
       study.pause.addEventListener('click',()=>{if(active?.study===study)control.pause.click();});
       study.stop.addEventListener('click',()=>{if(active?.study===study)stop('已停止');});
       if(!supported){study.play.disabled=true;study.mode.disabled=true;}
@@ -528,7 +532,7 @@
     if (!show) return;
     controls.mode.value = bilingualStudy(study) ? study.mode.value : study ? 'en' : c.mode.value;
     controls.mode.disabled = !!(study && active?.study===study);
-    controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : study.type==='section' ? '▶ 朗讀本專題' : '▶ 朗讀本段') : c.play.textContent;
+    controls.play.textContent = study ? (active?.study===study ? '↻ 重新朗讀' : '▶ 朗讀本段') : c.play.textContent;
     controls.pause.textContent = c.pause.textContent;
     controls.pause.disabled = c.pause.disabled;
     controls.stop.disabled = c.stop.disabled;
